@@ -1,0 +1,12 @@
+[
+  {
+    "registry": "weapons",
+    "entries": {
+      "plasma_carbine_mk2": {"base": "neon_arsenal:plasma_carbine", "TextName": "PLASMA CARBINE MK2", "AttrDMG": 52,
+        "Desc": "Neon Arsenal Plus: the carbine with a cooler core.", "UnlockLevel": 5}
+    },
+    "patches": {
+      "neon_arsenal:plasma_carbine": {"AttrRPM": 500}
+    }
+  }
+]

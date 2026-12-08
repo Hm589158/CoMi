@@ -1,0 +1,50 @@
+{
+ "Map010_Net": [
+  "CoM_Halo_fashejing01_Collider_sky",
+  "Halo_fashejing01/pengzhuang/pengzhuang01",
+  "Halo_fashejing01/pengzhuang/pengzhuang02",
+  "Halo_fashejing01/pengzhuang/pengzhuang03"
+ ],
+ "Map010_Net_ModeKOH": [
+  "CoM_Halo_fashejing01_Collider_sky",
+  "Halo_fashejing01/pengzhuang/pengzhuang01",
+  "Halo_fashejing01/pengzhuang/pengzhuang02",
+  "Halo_fashejing01/pengzhuang/pengzhuang03"
+ ],
+ "Map011_Net": [
+  "CoM_Halo_cliff_Collider_sky"
+ ],
+ "Map011_Net_ModeKOH": [
+  "CoM_Halo_cliff_Collider_sky"
+ ],
+ "Map012_Net": [
+  "CoM_Halo_yuenshuqiao_01/Collider/Collider 1",
+  "CoM_Halo_yuenshuqiao_01/Collider/Collider 2",
+  "CoM_Halo_yuenshuqiao_01/Collider/Collider01",
+  "CoM_Halo_yuenshuqiao_01/Collider/Collider02",
+  "CoM_Halo_yuenshuqiao_01/Collider/Collider04",
+  "CoM_Halo_yuenshuqiao_01_Collider_sky"
+ ],
+ "Map014_Net": [
+  "CoM_Halo_cliff_Collider/CoM_Halo_cliff_ColliderB01",
+  "CoM_Halo_cliff_Collider/CoM_Halo_cliff_ColliderB02",
+  "CoM_Halo_cliff_Collider/CoM_Halo_cliff_ColliderB03",
+  "CoM_Halo_cliff_Collider/CoM_Halo_cliff_ColliderB04",
+  "CoM_Halo_cliff_Collider/CoM_Halo_cliff_ColliderB05"
+ ],
+ "Map015_Net_ModeBOMB": [
+  "CoM_Halo_Arena_level01_Collider_sky"
+ ],
+ "Map016_Net_ModeBOMB": [
+  "CoM_Halo_Arena_level02_Collider_sky"
+ ],
+ "Map017_Net_ModeBOMB": [
+  "CoM_Halo_Arena_level03_Collider_sky"
+ ],
+ "Map_Learn": [
+  "InvisibleObstacle"
+ ],
+ "Map_Train": [
+  "InvisibleObstacle"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "Map010_Net_ModeKOH": {
+  "radius": 15.0,
+  "area": "KOH_Position",
+  "tower": "KOHTower",
+  "positions": [
+   "pos1",
+   "pos2",
+   "pos3"
+  ],
+  "positions_root": "KOH_Positions"
+ },
+ "Map011_Net_ModeKOH": {
+  "positions": [
+   "pos1"
+  ],
+  "positions_root": "KOH_Positions",
+  "radius": 15.0,
+  "area": "KOH_Position",
+  "tower": "KOHTower"
+ },
+ "Map013_Net_ModeKOH": {
+  "positions": [
+   "pos1"
+  ],
+  "positions_root": "KOH_Positions",
+  "radius": 15.0,
+  "area": "KOH_Position",
+  "tower": "KOHTower"
+ }
+}

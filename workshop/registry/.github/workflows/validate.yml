@@ -1,0 +1,55 @@
+name: Validate registry
+
+# Runs on every pull request that adds or changes a mod, and on main. It checks the files against
+# the schemas and the registry's rules, downloads the new packages, checks their size, SHA-256 and
+# contents, then checks them again with the game's own validator (the CoMI Mod SDK).
+# Passing it means the listing is well formed and matches its package. It does NOT mean that a
+# script mod's code is safe: that is what the review (review.status) and players' trust are for.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GAME_REPO: "Hm589158/CoMi"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Schemas, rules, index.json up to date
+        run: |
+          pip install --quiet jsonschema
+          python3 tools/registry.py check
+
+      - name: Packages (only versions this pull request adds or changes)
+        run: |
+          base=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then base="origin/${{ github.base_ref }}"; fi
+          python3 tools/registry.py packages "$RUNNER_TEMP/pkgs" ${base:+--base "$base"}
+
+      - name: The game's validator (CoMI Mod SDK)
+        run: |
+          if [ ! -s "$RUNNER_TEMP/pkgs/packages.txt" ]; then echo "no new packages"; exit 0; fi
+          git clone --depth 1 --filter=blob:none --sparse "https://github.com/${GAME_REPO}.git" "$RUNNER_TEMP/game"
+          git -C "$RUNNER_TEMP/game" sparse-checkout set sdk
+          mkdir -p ~/godot && cd ~/godot
+          curl -sSL -o g.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q g.zip && G=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64
+          $G --headless --path "$RUNNER_TEMP/game/sdk" --import > /dev/null 2>&1 || true
+          cd "$GITHUB_WORKSPACE"
+          fail=0
+          $G --headless --path "$RUNNER_TEMP/game/sdk" --script tools/mod_cli.gd -- registry-check "$GITHUB_WORKSPACE" || fail=1
+          while read -r p; do
+            $G --headless --path "$RUNNER_TEMP/game/sdk" --script tools/mod_cli.gd -- validate "$p" || fail=1
+          done < "$RUNNER_TEMP/pkgs/packages.txt"
+          exit $fail

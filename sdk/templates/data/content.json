@@ -1,0 +1,15 @@
+[
+  {
+    "registry": "weapons",
+    "entries": {
+      "rifle": {"base": "weapon_005", "TextName": "{{name}} RIFLE", "AttrDMG": 40}
+    },
+    "patches": {
+      "weapon_001": {"AttrRPM": 520}
+    }
+  },
+  {
+    "registry": "levels",
+    "patches": {"2": {"exp": 150}}
+  }
+]

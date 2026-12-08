@@ -1,0 +1,16 @@
+{
+  "manifest_version": 1,
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "version": "1.0.0",
+  "type": "content",
+  "description": "A content mod: data plus assets (images, sounds, models, text scenes without scripts). No code.",
+  "authors": ["You"],
+  "license": "CC0-1.0",
+  "game_version": "{{game_min}}",
+  "api_version": "{{api}}",
+  "data": ["content.json"],
+  "icon": "icon.png",
+  "network": "content",
+  "tags": ["content"]
+}

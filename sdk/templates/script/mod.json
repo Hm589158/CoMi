@@ -1,0 +1,19 @@
+{
+  "manifest_version": 1,
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "version": "1.0.0",
+  "type": "script",
+  "description": "A script mod: GDScript that takes part in the game through hooks, events and the API.",
+  "authors": ["You"],
+  "license": "MIT",
+  "game_version": "{{game_min}}",
+  "api_version": "{{api}}",
+  "entry": "main.gd",
+  "network": "client",
+  "settings": [
+    {"key": "speed_bonus", "type": "float", "default": 0.1, "min": 0.0, "max": 0.5, "step": 0.05, "label": "Extra speed"},
+    {"key": "announce", "type": "bool", "default": true, "label": "Announce kills"}
+  ],
+  "tags": ["gameplay"]
+}

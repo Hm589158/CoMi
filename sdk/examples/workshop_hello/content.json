@@ -1,0 +1,9 @@
+[
+  {
+    "registry": "weapons",
+    "entries": {
+      "hello_rifle": {"base": "weapon_001", "TextName": "HELLO RIFLE", "AttrDMG": 48, "AttrRPM": 470,
+        "Desc": "Workshop Hello 1.1: updated from the Workshop.", "UnlockLevel": 1}
+    }
+  }
+]

@@ -1,0 +1,218 @@
+name: Android APK
+
+# Builds the offline Android APKs (arm64, debug-signed) with Godot 4.7.2: Classic and Extended (G25).
+# main: published as the single GitHub Release "latest" (Releases page; the old one is replaced),
+#       which does not use the Actions artifact storage quota.
+# pull requests: a 1-day artifact on the run page (Actions tab -> run -> Artifacts -> CoMI-APK).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # replace the "latest" release on main
+      actions: write   # prune superseded APK artifacts
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache Godot and export templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-android
+
+      - name: Download Godot and Android export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          mkdir -p ~/godot && cd ~/godot
+          base=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
+          curl -sSL -o g.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q g.zip && rm g.zip
+          curl -sSL -o tpl.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          D=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$D"
+          unzip -q -o -j tpl.tpz templates/android_debug.apk templates/android_release.apk templates/version.txt -d "$D"
+          rm tpl.tpz
+
+      - name: Import project (also writes the default editor settings)
+        run: |
+          sudo ln -sf ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          godot --headless --path . --import > import.log 2>&1 || (tail -50 import.log; exit 1)
+          grep -c "ERROR" import.log || true
+
+      - name: Configure Godot (Android SDK, Java, debug keystore)
+        env:
+          # A fixed signing key lets each new APK install over the old one and keep the save.
+          # Repository secret: base64 of a keystore with alias androiddebugkey, passwords "android".
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          set -e
+          if [ -n "$ANDROID_KEYSTORE_B64" ]; then
+            echo "$ANDROID_KEYSTORE_B64" | base64 -d > ~/debug.keystore
+            echo "signing with the fixed key from the ANDROID_KEYSTORE_B64 secret"
+          else
+            echo "::warning::ANDROID_KEYSTORE_B64 is not set: this APK gets a new key and cannot update an installed one"
+            keytool -genkeypair -keystore ~/debug.keystore -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          # point the editor settings written by the import at the runner's SDK/JDK
+          F=$(ls ~/.config/godot/editor_settings-*.tres 2>/dev/null | head -1)
+          if [ -z "$F" ]; then
+            mkdir -p ~/.config/godot; F=~/.config/godot/editor_settings-4.7.tres
+            printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\n' > "$F"
+          fi
+          echo "editor settings: $F"
+          sed -i '/^export\/android\/\(android_sdk_path\|java_sdk_path\|debug_keystore\|debug_keystore_user\|debug_keystore_pass\) =/d' "$F"
+          cat >> "$F" <<EOF
+          export/android/android_sdk_path = "$ANDROID_SDK_ROOT"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/debug_keystore = "$HOME/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+          grep -n "export/android" "$F"
+
+      - name: Check scripts compile
+        run: |
+          godot --headless --path . --script tools/check_scripts.gd 2>&1 | tee check.log
+          grep -q "0 bad" check.log
+
+      # Modding: the SDK (sdk/, its own Godot project) must match the game it was generated from,
+      # and its tools must work
+      - name: Modding SDK
+        run: |
+          godot --headless --path . --script tools/gen_mod_sdk.gd -- --check 2>&1 | tee sdkcheck.log
+          grep -q "SDK CHECK: PASS" sdkcheck.log
+          godot --headless --path sdk --import > sdk_import.log 2>&1 || (tail -30 sdk_import.log; exit 1)
+          godot --headless --path sdk --script tests/sdk_test.gd 2>&1 | tee sdk.log
+          grep -q "SDK TEST: PASS" sdk.log
+
+      # Workshop: the registry template's tools (schemas, rules, package checks) and the game's
+      # Workshop (index, downloads, integrity, installs, rollback, blocklist) against a local server
+      - name: Workshop
+        run: |
+          pip install --quiet jsonschema
+          python3 workshop/registry/tools/registry.py check
+          (cd workshop/registry && python3 -m unittest discover -s tests)
+          godot --headless --path . --script tools/workshop_test.gd 2>&1 | tee workshop.log
+          grep -q "WORKSHOP TEST: PASS" workshop.log
+          godot --headless --path . --script tools/workshop_ui_test.gd 2>&1 | tee workshop_ui.log
+          grep -q "WORKSHOP UI TEST: PASS" workshop_ui.log
+          godot --headless --path sdk --script tools/mod_cli.gd -- registry-check "$PWD/workshop/registry" 2>&1 | tee wreg.log
+          grep -q "REGISTRY (game rules): PASS" wreg.log
+
+      # Modding: the exported Classic pack runs, imports the Zombies mod .pck, plays it, removes it;
+      # then installs, updates and rolls back Workshop mods in the same build
+      - name: Exported build with the Zombies mod pack and the Workshop
+        run: tools/exported_build_test.sh godot
+
+      - name: Export APK
+        run: |
+          set -e
+          VERSION=$(grep -m1 '^version/name=' export_presets.cfg | cut -d'"' -f2)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          mkdir -p build/android
+          # G25: two separate apps from one project: Classic (the original game) and Extended
+          # (custom feature "extended": new modes such as Zombies; its own package, installs beside Classic)
+          godot --headless --path . --export-debug "Android" "build/android/CoMI_${VERSION}.apk" 2>&1 | tee export.log
+          godot --headless --path . --export-debug "Android Extended" "build/android/CoMI_Extended_${VERSION}.apk" 2>&1 | tee export_ext.log
+          BT=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -1)
+          for apk in "build/android/CoMI_${VERSION}.apk" "build/android/CoMI_Extended_${VERSION}.apk"; do
+            test -s "$apk"
+            "$BT/apksigner" verify "$apk"
+          done
+          # Classic must not carry the Extended-only content
+          if unzip -l "build/android/CoMI_${VERSION}.apk" | grep -q "mods/comi_zombies/"; then
+            echo "::error::the Classic APK contains mods/comi_zombies/"; exit 1
+          fi
+          unzip -l "build/android/CoMI_Extended_${VERSION}.apk" | grep -c "mods/comi_zombies/"
+          # the SDK is its own project (sdk/.gdignore): never inside the game
+          if unzip -l "build/android/CoMI_${VERSION}.apk" | grep -q " sdk/"; then
+            echo "::error::the APK contains sdk/"; exit 1
+          fi
+          # Zombies as a mod pack for Classic players (imported on the main map: MODS > IMPORT)
+          godot --headless --path . --script tools/export_mod.gd -- comi_zombies "build/android/CoMI_Zombies_mod_${VERSION}.pck" 2>&1 | tee zpack.log
+          test -s "build/android/CoMI_Zombies_mod_${VERSION}.pck"
+          ls -la build/android
+
+      # Actions storage is limited (0.5 GB on the free plan) and every APK is ~75 MB. main
+      # publishes to Releases instead, so a main / manual run deletes every CoMI-APK artifact,
+      # and a PR run deletes its own branch's older APKs (1-day retention is a backstop).
+      - name: Prune superseded APK artifacts
+        uses: actions/github-script@v7
+        continue-on-error: true
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const all = await github.paginate(github.rest.actions.listArtifactsForRepo,
+              {owner, repo, per_page: 100});
+            const apks = all.filter(a => a.name.startsWith('CoMI-APK-') && !a.expired)
+              .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            let doomed;
+            if (context.eventName === 'pull_request') {
+              const branch = context.payload.pull_request.head.ref;
+              doomed = apks.filter(a => a.workflow_run && a.workflow_run.head_branch === branch);
+            } else {
+              doomed = apks;
+            }
+            for (const a of doomed) {
+              await github.rest.actions.deleteArtifact({owner, repo, artifact_id: a.id});
+              core.info(`deleted ${a.name} #${a.id} (${a.workflow_run && a.workflow_run.head_branch})`);
+            }
+
+      # On a PR the build + apksigner check above is the real test, so a full storage quota
+      # does not fail it.
+      - name: Upload APK (pull requests)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: CoMI-APK-${{ env.VERSION }}
+          path: |
+            build/android/*.apk
+            build/android/*.pck
+          compression-level: 0
+          retention-days: 1
+
+      # One release only: delete the previous "latest" release and its tag, then publish this
+      # build. Download: Releases page, or releases/latest/download/CoMI_<version>.apk.
+      - name: Publish APK release (main)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          SHORT=${GITHUB_SHA::7}
+          SUBJECT=$(git log -1 --format=%s "$GITHUB_SHA")
+          gh release delete latest --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/latest" 2>/dev/null || true
+          gh release create latest "build/android/CoMI_${VERSION}.apk" "build/android/CoMI_Extended_${VERSION}.apk" "build/android/CoMI_Zombies_mod_${VERSION}.pck" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "CoMI ${VERSION} (main ${SHORT})" \
+            --notes "Offline Android APKs (arm64, debug-signed) built from main ${GITHUB_SHA}: ${SUBJECT}. CoMI_<version>.apk is Classic (the original game); CoMI_Extended_<version>.apk is Extended (new modes, e.g. Zombies) and installs as a separate app. CoMI_Zombies_mod_<version>.pck is Zombies as a mod for Classic: the MODS card of the main map > IMPORT, TRUST & ENABLE, restart."
+          gh release view latest --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'

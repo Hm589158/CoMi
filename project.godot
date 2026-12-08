@@ -1,0 +1,56 @@
+config_version=5
+
+[application]
+config/name="Call of Mini Infinity (Godot Port)"
+config/version="0.19.0"
+config/icon="res://icon.png"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/show_image=true
+boot_splash/image="res://game/ui/boot_splash.png"
+boot_splash/fullsize=true
+boot_splash/stretch_mode=2
+boot_splash/use_filter=true
+run/main_scene="res://game/ui/screens/intro.tscn"
+config/quit_on_go_back=false
+run/max_fps=60
+config/features=PackedStringArray("4.7", "Mobile")
+
+[rendering]
+
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=1
+lights_and_shadows/directional_shadow/size.mobile=1024
+
+[autoload]
+
+Mods="*res://game/modding/mods.gd"
+Game="*res://game/core/game.gd"
+Profile="*res://game/core/profile.gd"
+Diag="*res://game/core/diag.gd"
+Perf="*res://game/core/perf.gd"
+Net="*res://game/net/net.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+
+[physics]
+
+common/physics_ticks_per_second=60
+common/physics_interpolation=true
+common/physics_jitter_fix=0.0
+3d/physics_engine="Jolt Physics"
+
+[debug]
+
+file_logging/enable_file_logging=true

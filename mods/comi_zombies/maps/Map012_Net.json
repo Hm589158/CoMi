@@ -1,0 +1,284 @@
+{
+	"_doc": "G25 Zombies layout of Map012_Net (New Cassandra), map units (the arena sits at y 10000). Zones are flat rectangles [x0, z0, x1, z1] with a height band; doors are force-field barriers bought with points. A barrier links zone a and zone b; pa / pb are points just inside each side (the zombies' waypoints through it). Bridge edges measured with rays: walls at z -37.6 / -26.9 and 15.6 / 26.4, glass floor at y 10002 from x -9 to 38. Z2 stations: pos [x, z] and yaw (degrees; 0 faces +z) of the station's front; the game drops each onto the floor and backs it against the wall behind it (zombie_stations.gd place). Plaza walls: north z -25.2, south z 14.0, west x -73.7, east x 103.",
+	"base_y": 10000.0,
+	"y_band": [
+		-2.0,
+		6.0
+	],
+	"start": "west",
+	"zones": {
+		"west": {
+			"name": "WEST WING",
+			"rects": [
+				[
+					-95.0,
+					-65.0,
+					-8.6,
+					55.0
+				]
+			]
+		},
+		"north": {
+			"name": "NORTH SKYBRIDGE",
+			"rects": [
+				[
+					-8.6,
+					-45.0,
+					37.6,
+					-20.0
+				]
+			]
+		},
+		"south": {
+			"name": "SOUTH SKYBRIDGE",
+			"rects": [
+				[
+					-8.6,
+					10.0,
+					37.6,
+					32.0
+				]
+			]
+		},
+		"east": {
+			"name": "EAST WING",
+			"rects": [
+				[
+					37.6,
+					-65.0,
+					125.0,
+					55.0
+				]
+			]
+		}
+	},
+	"doors": [
+		{
+			"id": "north",
+			"name": "NORTH SKYBRIDGE",
+			"cost": 750,
+			"barriers": [
+				{
+					"pos": [
+						-8.0,
+						-32.24
+					],
+					"floor": 10002.0,
+					"width": 10.9,
+					"a": "west",
+					"b": "north",
+					"pa": [
+						-12.0,
+						-32.2
+					],
+					"pb": [
+						-4.0,
+						-32.2
+					]
+				}
+			]
+		},
+		{
+			"id": "south",
+			"name": "SOUTH SKYBRIDGE",
+			"cost": 750,
+			"barriers": [
+				{
+					"pos": [
+						-8.0,
+						21.02
+					],
+					"floor": 10002.0,
+					"width": 10.9,
+					"a": "west",
+					"b": "south",
+					"pa": [
+						-12.0,
+						21.0
+					],
+					"pb": [
+						-4.0,
+						21.0
+					]
+				}
+			]
+		},
+		{
+			"id": "east",
+			"name": "EAST WING",
+			"cost": 1250,
+			"barriers": [
+				{
+					"pos": [
+						37.0,
+						-32.24
+					],
+					"floor": 10002.0,
+					"width": 10.9,
+					"a": "north",
+					"b": "east",
+					"pa": [
+						33.0,
+						-32.2
+					],
+					"pb": [
+						41.0,
+						-32.2
+					]
+				},
+				{
+					"pos": [
+						37.0,
+						21.02
+					],
+					"floor": 10002.0,
+					"width": 10.9,
+					"a": "south",
+					"b": "east",
+					"pa": [
+						33.0,
+						21.0
+					],
+					"pb": [
+						41.0,
+						21.0
+					]
+				}
+			]
+		}
+	],
+	"wall_buys": [
+		{
+			"weapon": "weapon_006",
+			"cost": 500,
+			"pos": [
+				-28.0,
+				-24.6
+			],
+			"yaw": 0
+		},
+		{
+			"weapon": "weapon_001",
+			"cost": 1000,
+			"pos": [
+				-28.0,
+				13.4
+			],
+			"yaw": 180
+		},
+		{
+			"weapon": "weapon_003",
+			"cost": 1200,
+			"pos": [
+				24.0,
+				-27.0
+			],
+			"yaw": 180
+		},
+		{
+			"weapon": "weapon_004",
+			"cost": 1500,
+			"pos": [
+				24.0,
+				15.7
+			],
+			"yaw": 0
+		},
+		{
+			"weapon": "weapon_008",
+			"cost": 2000,
+			"pos": [
+				75.0,
+				13.4
+			],
+			"yaw": 180
+		}
+	],
+	"perks": [
+		{
+			"id": "second_wind",
+			"pos": [
+				-72.5,
+				-5.0
+			],
+			"yaw": 90
+		},
+		{
+			"id": "fleet",
+			"pos": [
+				-48.0,
+				13.4
+			],
+			"yaw": 180
+		},
+		{
+			"id": "titan",
+			"pos": [
+				12.0,
+				-37.15
+			],
+			"yaw": 0
+		},
+		{
+			"id": "reload",
+			"pos": [
+				12.0,
+				25.95
+			],
+			"yaw": 180
+		},
+		{
+			"id": "overclock",
+			"pos": [
+				75.0,
+				-24.6
+			],
+			"yaw": 0
+		}
+	],
+	"forge": {
+		"pos": [
+			101.5,
+			-5.0
+		],
+		"yaw": -90
+	},
+	"box": [
+		{
+			"pos": [
+				-50.0,
+				-24.6
+			],
+			"yaw": 0
+		},
+		{
+			"pos": [
+				4.0,
+				-27.4
+			],
+			"yaw": 180
+		},
+		{
+			"pos": [
+				4.0,
+				16.1
+			],
+			"yaw": 0
+		},
+		{
+			"pos": [
+				90.0,
+				13.4
+			],
+			"yaw": 180
+		},
+		{
+			"pos": [
+				-62.0,
+				13.4
+			],
+			"yaw": 180
+		}
+	],
+	"box_start": 0
+}

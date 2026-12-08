@@ -1,0 +1,29 @@
+{
+  "id": "streak_hud",
+  "name": "Streak HUD",
+  "summary": "Shows your current and best kill streak in matches. Runs code.",
+  "authors": [
+    "CoMI Mod SDK"
+  ],
+  "type": "script",
+  "description": "UI example: a small panel in matches with your current kill streak and your best one. Only on your screen. Runs code: you must trust it.",
+  "license": "MIT",
+  "tags": [
+    "ui",
+    "hud",
+    "example"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-08",
+      "game_version": ">=0.19",
+      "api_version": "^1",
+      "url": "https://raw.githubusercontent.com/Hm589158/CoMI-Mod-Registry/main/packages/streak_hud-1.0.0.zip",
+      "sha256": "fe1d15eef70fd6b62eab946538b3e18bdb54cd0de61b76d3c056c7dd2b807186",
+      "size": 2428,
+      "format": "zip",
+      "changelog": "First release on the Workshop."
+    }
+  ]
+}

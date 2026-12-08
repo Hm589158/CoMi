@@ -1,0 +1,18 @@
+{
+  "manifest_version": 1,
+  "id": "neon_arsenal_plus",
+  "name": "Neon Arsenal Plus",
+  "version": "1.0.0",
+  "type": "data",
+  "description": "Dependency example: needs Neon Arsenal 1.x, adds an upgraded carbine built on its carbine and retunes it. Loads after Hardcore Rules when that is installed.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "CC0-1.0",
+  "game_version": ">=0.19",
+  "api_version": "^1",
+  "data": ["content.json"],
+  "icon": "icon.png",
+  "dependencies": {"neon_arsenal": "^1.0"},
+  "optional_dependencies": {"hardcore": "^1"},
+  "network": "content",
+  "tags": ["weapons", "example"]
+}

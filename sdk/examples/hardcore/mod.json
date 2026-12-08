@@ -1,0 +1,21 @@
+{
+  "manifest_version": 1,
+  "id": "hardcore",
+  "name": "Hardcore Rules",
+  "version": "1.0.0",
+  "type": "script",
+  "description": "System example: changes the combat rules of every mode. Everyone takes more damage, shields can be switched off, and wins pay more gold. Runs code: you must trust it.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "MIT",
+  "game_version": ">=0.19",
+  "api_version": "^1",
+  "entry": "main.gd",
+  "replaces": ["damage_rules"],
+  "network": "content",
+  "settings": [
+    {"key": "damage_taken", "type": "float", "default": 1.5, "min": 1.0, "max": 3.0, "step": 0.1, "label": "Damage taken x"},
+    {"key": "no_shields", "type": "bool", "default": false, "label": "No shields"},
+    {"key": "gold_bonus", "type": "float", "default": 0.5, "min": 0.0, "max": 2.0, "step": 0.1, "label": "Extra gold for a win"}
+  ],
+  "tags": ["rules", "example"]
+}

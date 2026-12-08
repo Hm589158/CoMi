@@ -1,0 +1,444 @@
+{
+	"_doc": "G25 Zombies layout of Map011_Net (Spaceport), map units (the station sits at y 10000). The run starts in the pool hall (floor y -2, ramps up to y 0 at its four exits) and opens outwards: the west and east wings (the side corridors and their pods), the north and south decks (the long corridors, the corner pods and the end pods). Zones are flat rectangles [x0, z0, x1, z1]; doors are force-field barriers bought with points. A barrier links zone a and zone b; pa / pb are points just inside each side (the zombies' waypoints through it). axis x: the passage runs along x (the field spans z); axis z: along z. Measured with rays (tools/_probe): pool exit door frames x -33..-31.3 and 29.9..31.3 (z -2.2..2.0), z -38 / 38 (x -2.5..1.7); side corridors x -44.8..-35.0 and 33.9..43.7; long corridors z -50.7..-40.9 and 40.9..50.7; pods at floor 2.17. Stations: pos [x, z] and yaw (degrees; 0 faces +z) of the station's front; the game drops each onto the floor and backs it against the wall behind it. player_start: [x, z, yaw] (yaw 0 looks towards -z). no_rise: circles [x, z, radius] where no zombie rises: the pool's glass floor does not hide what is under it, so a climbing zombie's legs would show through. box: Z8, the Mystery Box's spots, all in the start zone (the pool hall): it moves among them at random whatever doors are open, so it never lands behind a shut barrier (mystery_box.gd keeps only start-zone spots).",
+	"base_y": 10000.0,
+	"y_band": [
+		-4.0,
+		8.0
+	],
+	"start": "pool",
+	"player_start": [
+		0.0,
+		14.0,
+		0.0
+	],
+	"zones": {
+		"pool": {
+			"name": "POOL HALL",
+			"rects": [
+				[
+					-31.9,
+					-38.0,
+					30.4,
+					38.0
+				]
+			]
+		},
+		"west": {
+			"name": "WEST WING",
+			"rects": [
+				[
+					-130.0,
+					-35.5,
+					-31.9,
+					35.5
+				]
+			]
+		},
+		"east": {
+			"name": "EAST WING",
+			"rects": [
+				[
+					30.4,
+					-35.5,
+					130.0,
+					35.5
+				]
+			]
+		},
+		"north": {
+			"name": "NORTH DECK",
+			"rects": [
+				[
+					-130.0,
+					-130.0,
+					130.0,
+					-38.0
+				],
+				[
+					-130.0,
+					-38.0,
+					-31.9,
+					-35.5
+				],
+				[
+					30.4,
+					-38.0,
+					130.0,
+					-35.5
+				]
+			]
+		},
+		"south": {
+			"name": "SOUTH DECK",
+			"rects": [
+				[
+					-130.0,
+					38.0,
+					130.0,
+					130.0
+				],
+				[
+					-130.0,
+					35.5,
+					-31.9,
+					38.0
+				],
+				[
+					30.4,
+					35.5,
+					130.0,
+					38.0
+				]
+			]
+		}
+	},
+	"doors": [
+		{
+			"id": "west",
+			"name": "WEST WING",
+			"cost": 750,
+			"barriers": [
+				{
+					"pos": [
+						-31.9,
+						-0.1
+					],
+					"floor": 10000.0,
+					"width": 4.8,
+					"a": "pool",
+					"b": "west",
+					"pa": [
+						-28.5,
+						0.0
+					],
+					"pb": [
+						-35.5,
+						0.0
+					]
+				}
+			]
+		},
+		{
+			"id": "east",
+			"name": "EAST WING",
+			"cost": 750,
+			"barriers": [
+				{
+					"pos": [
+						30.4,
+						-0.1
+					],
+					"floor": 10000.0,
+					"width": 4.8,
+					"a": "pool",
+					"b": "east",
+					"pa": [
+						27.5,
+						0.0
+					],
+					"pb": [
+						34.5,
+						0.0
+					]
+				}
+			]
+		},
+		{
+			"id": "north",
+			"name": "NORTH DECK",
+			"cost": 1000,
+			"barriers": [
+				{
+					"pos": [
+						-0.4,
+						-38.0
+					],
+					"floor": 10000.0,
+					"width": 4.8,
+					"a": "pool",
+					"b": "north",
+					"pa": [
+						-0.3,
+						-34.0
+					],
+					"pb": [
+						-0.3,
+						-42.0
+					],
+					"axis": "z"
+				}
+			]
+		},
+		{
+			"id": "south",
+			"name": "SOUTH DECK",
+			"cost": 1000,
+			"barriers": [
+				{
+					"pos": [
+						-0.4,
+						38.0
+					],
+					"floor": 10000.0,
+					"width": 4.8,
+					"a": "pool",
+					"b": "south",
+					"pa": [
+						-0.3,
+						34.0
+					],
+					"pb": [
+						-0.3,
+						42.0
+					],
+					"axis": "z"
+				}
+			]
+		},
+		{
+			"id": "nw",
+			"name": "NORTHWEST",
+			"cost": 1250,
+			"barriers": [
+				{
+					"pos": [
+						-39.94,
+						-35.5
+					],
+					"floor": 10000.0,
+					"width": 10.4,
+					"a": "west",
+					"b": "north",
+					"pa": [
+						-39.94,
+						-31.5
+					],
+					"pb": [
+						-39.94,
+						-42.0
+					],
+					"axis": "z"
+				}
+			]
+		},
+		{
+			"id": "ne",
+			"name": "NORTHEAST",
+			"cost": 1250,
+			"barriers": [
+				{
+					"pos": [
+						38.79,
+						-35.5
+					],
+					"floor": 10000.0,
+					"width": 10.4,
+					"a": "east",
+					"b": "north",
+					"pa": [
+						38.79,
+						-31.5
+					],
+					"pb": [
+						38.79,
+						-42.0
+					],
+					"axis": "z"
+				}
+			]
+		},
+		{
+			"id": "sw",
+			"name": "SOUTHWEST",
+			"cost": 1250,
+			"barriers": [
+				{
+					"pos": [
+						-39.94,
+						35.5
+					],
+					"floor": 10000.0,
+					"width": 10.4,
+					"a": "west",
+					"b": "south",
+					"pa": [
+						-39.94,
+						31.5
+					],
+					"pb": [
+						-39.94,
+						42.0
+					],
+					"axis": "z"
+				}
+			]
+		},
+		{
+			"id": "se",
+			"name": "SOUTHEAST",
+			"cost": 1250,
+			"barriers": [
+				{
+					"pos": [
+						38.79,
+						35.5
+					],
+					"floor": 10000.0,
+					"width": 10.4,
+					"a": "east",
+					"b": "south",
+					"pa": [
+						38.79,
+						31.5
+					],
+					"pb": [
+						38.79,
+						42.0
+					],
+					"axis": "z"
+				}
+			]
+		}
+	],
+	"wall_buys": [
+		{
+			"weapon": "weapon_006",
+			"cost": 500,
+			"pos": [
+				-24.0,
+				-7.5
+			],
+			"yaw": 90
+		},
+		{
+			"weapon": "weapon_001",
+			"cost": 1000,
+			"pos": [
+				23.5,
+				7.5
+			],
+			"yaw": -90
+		},
+		{
+			"weapon": "weapon_003",
+			"cost": 1200,
+			"pos": [
+				-35.4,
+				18.0
+			],
+			"yaw": -90
+		},
+		{
+			"weapon": "weapon_004",
+			"cost": 1500,
+			"pos": [
+				34.2,
+				18.0
+			],
+			"yaw": 90
+		},
+		{
+			"weapon": "weapon_008",
+			"cost": 2000,
+			"pos": [
+				-8.0,
+				50.4
+			],
+			"yaw": 180
+		}
+	],
+	"perks": [
+		{
+			"id": "second_wind",
+			"pos": [
+				-16.2,
+				16.2
+			],
+			"yaw": 135
+		},
+		{
+			"id": "fleet",
+			"pos": [
+				-44.5,
+				-18.0
+			],
+			"yaw": 90
+		},
+		{
+			"id": "overclock",
+			"pos": [
+				43.3,
+				-18.0
+			],
+			"yaw": -90
+		},
+		{
+			"id": "titan",
+			"pos": [
+				-20.0,
+				-50.4
+			],
+			"yaw": 0
+		},
+		{
+			"id": "reload",
+			"pos": [
+				20.0,
+				50.4
+			],
+			"yaw": 180
+		}
+	],
+	"forge": {
+		"pos": [
+			0.0,
+			-92.4
+		],
+		"yaw": 0
+	},
+	"box": [
+		{
+			"pos": [
+				16.2,
+				-16.2
+			],
+			"yaw": -45
+		},
+		{
+			"pos": [
+				-16.2,
+				-16.2
+			],
+			"yaw": 45
+		},
+		{
+			"pos": [
+				16.2,
+				16.2
+			],
+			"yaw": -135
+		},
+		{
+			"pos": [
+				-24.0,
+				7.5
+			],
+			"yaw": 90
+		},
+		{
+			"pos": [
+				23.5,
+				-7.5
+			],
+			"yaw": -90
+		}
+	],
+	"box_start": 0,
+	"no_rise": [
+		[
+			0.0,
+			0.0,
+			21.0
+		]
+	]
+}

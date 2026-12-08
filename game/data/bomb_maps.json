@@ -1,0 +1,113 @@
+{
+ "Map015_Net_ModeBOMB": {
+  "strongholds": [
+   {
+    "group": 1,
+    "path": "GameData_Map015/BlueStronghold",
+    "radius": 2.5,
+    "explode_points": [
+     "GameData_Map015/BlueStronghold/BombExplode/Point1",
+     "GameData_Map015/BlueStronghold/BombExplode/Point2",
+     "GameData_Map015/BlueStronghold/BombExplode/Point3",
+     "GameData_Map015/BlueStronghold/BombExplode/Point4",
+     "GameData_Map015/BlueStronghold/BombExplode/Point5",
+     "GameData_Map015/BlueStronghold/BombExplode/Point6",
+     "GameData_Map015/BlueStronghold/BombExplode/Point7"
+    ]
+   },
+   {
+    "group": 2,
+    "path": "GameData_Map015/RedStronghold",
+    "radius": 3.54,
+    "explode_points": [
+     "GameData_Map015/RedStronghold/BombExplode/Point1",
+     "GameData_Map015/RedStronghold/BombExplode/Point2",
+     "GameData_Map015/RedStronghold/BombExplode/Point3",
+     "GameData_Map015/RedStronghold/BombExplode/Point4",
+     "GameData_Map015/RedStronghold/BombExplode/Point5",
+     "GameData_Map015/RedStronghold/BombExplode/Point6",
+     "GameData_Map015/RedStronghold/BombExplode/Point7"
+    ]
+   }
+  ],
+  "bomb": "Bomb",
+  "bomb_radius": 0.9,
+  "born": "GameData_Map015/BombBornPos",
+  "fire_point": "Bomb/zhadan/All/Inside",
+  "shield_point": "GameData_Map015/ShieldPos"
+ },
+ "Map016_Net_ModeBOMB": {
+  "strongholds": [
+   {
+    "group": 1,
+    "path": "GameData_Map016/BlueStronghold",
+    "radius": 2.5,
+    "explode_points": [
+     "GameData_Map016/BlueStronghold/BombExplode/Point1",
+     "GameData_Map016/BlueStronghold/BombExplode/Point2",
+     "GameData_Map016/BlueStronghold/BombExplode/Point3",
+     "GameData_Map016/BlueStronghold/BombExplode/Point4",
+     "GameData_Map016/BlueStronghold/BombExplode/Point5",
+     "GameData_Map016/BlueStronghold/BombExplode/Point6",
+     "GameData_Map016/BlueStronghold/BombExplode/Point7"
+    ]
+   },
+   {
+    "group": 2,
+    "path": "GameData_Map016/RedStronghold",
+    "radius": 3.54,
+    "explode_points": [
+     "GameData_Map016/RedStronghold/BombExplode/Point1",
+     "GameData_Map016/RedStronghold/BombExplode/Point2",
+     "GameData_Map016/RedStronghold/BombExplode/Point3",
+     "GameData_Map016/RedStronghold/BombExplode/Point4",
+     "GameData_Map016/RedStronghold/BombExplode/Point5",
+     "GameData_Map016/RedStronghold/BombExplode/Point6",
+     "GameData_Map016/RedStronghold/BombExplode/Point7"
+    ]
+   }
+  ],
+  "bomb": "Bomb",
+  "bomb_radius": 0.9,
+  "born": "GameData_Map016/BombBornPos",
+  "fire_point": "Bomb/zhadan/All/Inside",
+  "shield_point": "GameData_Map016/ShieldPos"
+ },
+ "Map017_Net_ModeBOMB": {
+  "strongholds": [
+   {
+    "group": 1,
+    "path": "GameData_Map017/BlueStronghold",
+    "radius": 2.5,
+    "explode_points": [
+     "GameData_Map017/BlueStronghold/BombExplode/Point1",
+     "GameData_Map017/BlueStronghold/BombExplode/Point2",
+     "GameData_Map017/BlueStronghold/BombExplode/Point3",
+     "GameData_Map017/BlueStronghold/BombExplode/Point4",
+     "GameData_Map017/BlueStronghold/BombExplode/Point5",
+     "GameData_Map017/BlueStronghold/BombExplode/Point6",
+     "GameData_Map017/BlueStronghold/BombExplode/Point7"
+    ]
+   },
+   {
+    "group": 2,
+    "path": "GameData_Map017/RedStronghold",
+    "radius": 3.54,
+    "explode_points": [
+     "GameData_Map017/RedStronghold/BombExplode/Point1",
+     "GameData_Map017/RedStronghold/BombExplode/Point2",
+     "GameData_Map017/RedStronghold/BombExplode/Point3",
+     "GameData_Map017/RedStronghold/BombExplode/Point4",
+     "GameData_Map017/RedStronghold/BombExplode/Point5",
+     "GameData_Map017/RedStronghold/BombExplode/Point6",
+     "GameData_Map017/RedStronghold/BombExplode/Point7"
+    ]
+   }
+  ],
+  "bomb": "Bomb",
+  "bomb_radius": 0.9,
+  "born": "GameData_Map017/BombBornPos",
+  "fire_point": "Bomb/zhadan/All/Inside",
+  "shield_point": "GameData_Map017/ShieldPos"
+ }
+}

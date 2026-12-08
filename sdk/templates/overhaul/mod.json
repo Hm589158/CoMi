@@ -1,0 +1,18 @@
+{
+  "manifest_version": 1,
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "version": "1.0.0",
+  "type": "overhaul",
+  "description": "An overhaul: a new play mode with its own rules, on the deathmatch maps.",
+  "authors": ["You"],
+  "license": "MIT",
+  "game_version": "{{game_min}}",
+  "api_version": "{{api}}",
+  "entry": "main.gd",
+  "network": "mode",
+  "settings": [
+    {"key": "heal_on_kill", "type": "int", "default": 50, "min": 0, "max": 200, "label": "Health per kill"}
+  ],
+  "tags": ["mode"]
+}

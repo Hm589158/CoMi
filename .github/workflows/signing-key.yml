@@ -1,0 +1,40 @@
+name: Make signing key (run once by hand)
+
+# Run this once from the Actions tab (Run workflow). It makes a fixed APK signing key and puts its
+# base64 text in a DRAFT release named "signing-key" (Releases page; drafts are visible only to
+# people with write access and make no tag). The Actions artifact storage quota is not used, so a
+# full quota does not stop it. Download ANDROID_KEYSTORE_B64.txt from that draft, copy the whole
+# line into Settings > Secrets and variables > Actions > New repository secret named
+# ANDROID_KEYSTORE_B64, then delete the draft release. From then on every APK is signed with that key.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write  # create the draft release
+
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Generate the keystore (alias androiddebugkey, passwords "android")
+        run: |
+          set -e
+          keytool -genkeypair -keystore comi.keystore -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 20000 -dname "CN=CoMI Offline,O=CoMI,C=US"
+          base64 -w0 comi.keystore > ANDROID_KEYSTORE_B64.txt
+          rm comi.keystore
+      - name: Put it in a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh release delete signing-key --repo "$GITHUB_REPOSITORY" --yes || true
+          gh release create signing-key ANDROID_KEYSTORE_B64.txt --repo "$GITHUB_REPOSITORY" --draft \
+            --title "signing-key (delete after adding the secret)" \
+            --notes "Copy the whole line of ANDROID_KEYSTORE_B64.txt into the repository secret ANDROID_KEYSTORE_B64, then delete this draft."
+          rm ANDROID_KEYSTORE_B64.txt
+          echo "::notice::Releases page -> draft 'signing-key' -> ANDROID_KEYSTORE_B64.txt"

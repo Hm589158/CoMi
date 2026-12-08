@@ -1,0 +1,19 @@
+; The CoMI Mod SDK: a Godot project for making mods for Call of Mini Infinity (Godot port).
+; Open this folder (sdk/) in Godot 4.7. The game's project ignores it (sdk/.gdignore).
+
+config_version=5
+
+[application]
+
+config/name="CoMI Mod SDK"
+config/description="Make, check and export mods for Call of Mini Infinity."
+config/version="1.0.0"
+config/features=PackedStringArray("4.7")
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/comi_mod_creator/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="mobile"

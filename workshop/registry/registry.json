@@ -1,0 +1,9 @@
+{
+  "name": "CoMI community mods",
+  "description": "The community registry of mods for CoMI. Every mod and version is added by a pull request and checked by CI; see README.md.",
+  "repository": "Hm589158/CoMI-Mod-Registry",
+  "branch": "main",
+  "guide": "https://github.com/Hm589158/CoMI-Mod-Registry#publishing-a-mod",
+  "report_template": "report-mod.yml",
+  "download_hosts": []
+}

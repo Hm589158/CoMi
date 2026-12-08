@@ -1,0 +1,45 @@
+name: Report a mod
+description: A mod in the registry is broken, malicious, stolen, or breaks the rules. The game's REPORT button fills this in.
+title: "[report] "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Moderators read every report. A mod that harms players is withdrawn or put on the
+        blocklist (blocklist.json), which every game checks at its next start.
+        If it is about **your own** work being copied, say what it is copied from.
+  - type: input
+    id: mod-id
+    attributes:
+      label: Mod id
+      description: The mod's id (its file in mods/, without .json).
+    validations:
+      required: true
+  - type: input
+    id: mod-version
+    attributes:
+      label: Version
+      description: The version you have (or "all").
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - Malicious or harmful code
+        - Crashes or breaks the game
+        - Does not match its description
+        - Stolen or unlicensed content
+        - Offensive content
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened
+      description: Steps, what you saw, the log (Settings, Mods, the mod, LOG) if you have it.
+    validations:
+      required: false

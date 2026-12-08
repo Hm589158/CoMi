@@ -1,0 +1,40 @@
+{
+  "id": "workshop_hello",
+  "name": "Workshop Hello",
+  "summary": "The Workshop's demo: one rifle, two versions, to try install, update and rollback.",
+  "authors": [
+    "CoMI Mod SDK"
+  ],
+  "type": "data",
+  "description": "Workshop example: a data mod published to the community registry to show the whole flow, from publish to install, update and rollback. Adds one rifle built on the base rifle.",
+  "license": "CC0-1.0",
+  "tags": [
+    "weapons",
+    "example"
+  ],
+  "icon": "https://raw.githubusercontent.com/Hm589158/CoMI-Mod-Registry/main/icons/workshop_hello.png",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "released": "2026-12-08",
+      "game_version": ">=0.19",
+      "api_version": "^1",
+      "url": "https://raw.githubusercontent.com/Hm589158/CoMI-Mod-Registry/main/packages/workshop_hello-1.1.0.zip",
+      "sha256": "cb2e5dfa709c175948834f895f663eb3b38376dd6a74c594202b7034cbe7f016",
+      "size": 3215,
+      "format": "zip",
+      "changelog": "HELLO RIFLE: damage 44 to 48, fire rate 470, new description."
+    },
+    {
+      "version": "1.0.0",
+      "released": "2026-12-08",
+      "game_version": ">=0.19",
+      "api_version": "^1",
+      "url": "https://raw.githubusercontent.com/Hm589158/CoMI-Mod-Registry/main/packages/workshop_hello-1.0.0.zip",
+      "sha256": "d673bcc276e1815e5bf89ab248fdd41943f5050125a00a7b3f13554256e7791c",
+      "size": 3209,
+      "format": "zip",
+      "changelog": "First release on the Workshop."
+    }
+  ]
+}

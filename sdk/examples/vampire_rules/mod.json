@@ -1,0 +1,19 @@
+{
+  "manifest_version": 1,
+  "id": "vampire_rules",
+  "name": "Vampire Deathmatch",
+  "version": "1.0.0",
+  "type": "overhaul",
+  "description": "Gameplay example: a new play mode. Team deathmatch where every kill heals the killer and every hit drains a share of its damage back to the shooter. Runs code: you must trust it.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "MIT",
+  "game_version": ">=0.19",
+  "api_version": "^1",
+  "entry": "main.gd",
+  "network": "mode",
+  "settings": [
+    {"key": "heal_on_kill", "type": "int", "default": 60, "min": 0, "max": 200, "label": "Health per kill"},
+    {"key": "lifesteal", "type": "float", "default": 0.25, "min": 0.0, "max": 1.0, "step": 0.05, "label": "Share of damage drained"}
+  ],
+  "tags": ["mode", "example"]
+}

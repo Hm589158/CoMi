@@ -1,0 +1,22 @@
+[
+  {
+    "registry": "weapons",
+    "entries": {
+      "plasma_carbine": {"base": "weapon_001", "TextName": "PLASMA CARBINE", "AttrDMG": 46, "AttrRPM": 480,
+        "Desc": "Neon Arsenal: a carbine that trades a little range for a faster, hotter stream.",
+        "BuyMoney": "0;2400;5200;10400;20800;0;0", "UnlockLevel": 1},
+      "arc_pistol": {"base": "weapon_002", "TextName": "ARC PISTOL", "AttrDMG": 34,
+        "Desc": "Neon Arsenal: a sidearm with a short arc.", "UnlockLevel": 1}
+    },
+    "patches": {
+      "weapon_001": {"AttrACC": 74}
+    }
+  },
+  {
+    "registry": "avatars",
+    "entries": {
+      "neon_suit": {"base": "epuip_002", "TextName": "NEON SUIT", "HP": 210, "Shield": 160,
+        "Desc": "Neon Arsenal: a light suit with a brighter shield.", "UnlockLevel": 1}
+    }
+  }
+]

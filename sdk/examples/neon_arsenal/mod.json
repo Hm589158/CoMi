@@ -1,0 +1,16 @@
+{
+  "manifest_version": 1,
+  "id": "neon_arsenal",
+  "name": "Neon Arsenal",
+  "version": "1.0.0",
+  "type": "content",
+  "description": "Content example: two new weapons and a suit built on original rows, a tuned rifle, a loading-screen tip file and an icon of its own. No code.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "CC0-1.0",
+  "game_version": ">=0.19",
+  "api_version": "^1",
+  "data": ["content.json"],
+  "icon": "icon.png",
+  "network": "content",
+  "tags": ["weapons", "armour", "example"]
+}

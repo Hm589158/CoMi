@@ -1,0 +1,15 @@
+{
+  "manifest_version": 1,
+  "id": "my_first_mod",
+  "name": "My First Mod",
+  "version": "1.0.0",
+  "type": "data",
+  "description": "Say what the mod does. Players read this before they install it.",
+  "authors": ["your-github-name"],
+  "license": "CC0-1.0",
+  "game_version": ">=0.19",
+  "api_version": "^1",
+  "data": ["content.json"],
+  "network": "content",
+  "tags": ["weapons"]
+}

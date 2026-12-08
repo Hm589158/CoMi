@@ -1,0 +1,35 @@
+{
+  "id": "neon_arsenal_plus",
+  "name": "Neon Arsenal Plus",
+  "summary": "An upgraded plasma carbine; needs Neon Arsenal 1.x.",
+  "authors": [
+    "CoMI Mod SDK"
+  ],
+  "type": "data",
+  "description": "Dependency example: needs Neon Arsenal 1.x, adds an upgraded carbine built on its carbine and retunes it. Loads after Hardcore Rules when that is installed.",
+  "license": "CC0-1.0",
+  "tags": [
+    "weapons",
+    "example"
+  ],
+  "icon": "https://raw.githubusercontent.com/Hm589158/CoMI-Mod-Registry/main/icons/neon_arsenal_plus.png",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-08",
+      "game_version": ">=0.19",
+      "api_version": "^1",
+      "url": "https://raw.githubusercontent.com/Hm589158/CoMI-Mod-Registry/main/packages/neon_arsenal_plus-1.0.0.zip",
+      "sha256": "1f63d38a49ac3a7120bbd4a33cc6ed0f4939ac7218cd814e0272825b4665fe46",
+      "size": 2732,
+      "format": "zip",
+      "dependencies": {
+        "neon_arsenal": "^1.0"
+      },
+      "optional_dependencies": {
+        "hardcore": "^1"
+      },
+      "changelog": "First release on the Workshop."
+    }
+  ]
+}

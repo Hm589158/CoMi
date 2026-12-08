@@ -1,0 +1,50 @@
+{
+  "api_version": "1.0.0",
+  "cancellable": [
+    "combat.damage_taken",
+    "match.bot_spawn"
+  ],
+  "events": [
+    "actor.damaged",
+    "actor.died",
+    "actor.spawned",
+    "game.ready",
+    "match.ended",
+    "match.started",
+    "mods.loaded",
+    "player.level_up",
+    "profile.changed",
+    "screen.opened",
+    "weapon.fired"
+  ],
+  "game_id": "comi",
+  "game_version": "0.19.0",
+  "hooks": [
+    "actor.max_hp",
+    "actor.max_shield",
+    "actor.speed",
+    "combat.damage_dealt",
+    "combat.damage_taken",
+    "match.bot_spawn",
+    "match.rewards",
+    "progression.exp_gain",
+    "shop.price",
+    "weapon.stats"
+  ],
+  "loader_version": "1.0.0",
+  "registries": [
+    "avatars",
+    "explosions",
+    "hero_skills",
+    "levels",
+    "maps",
+    "modes",
+    "play_modes",
+    "professions",
+    "props",
+    "skills",
+    "talents",
+    "tasks",
+    "weapons"
+  ]
+}

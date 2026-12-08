@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="FontFile" path="res://game/ui/fonts/BN Elements.ttf" id="1"]
+
+[node name="DamageNumber" type="Label"]
+layout_direction = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.015, 0.02, 0.03, 1)
+theme_override_constants/outline_size = 7
+text = "40"
+text_direction = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+

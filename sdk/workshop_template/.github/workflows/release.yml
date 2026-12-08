@@ -1,0 +1,54 @@
+name: Release the mod
+
+# Push a tag like v1.0.0 (the same version as mod/mod.json): this exports the mod with the CoMI Mod
+# SDK, checks it with the game's validator, and attaches <id>-<version>.zip to the GitHub release.
+# Its link is what you give `mod_cli.gd -- publish --url=...` for the registry pull request.
+# It uses the repository's own GITHUB_TOKEN (given by Actions); the game never needs any token.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GAME_REPO: "Hm589158/CoMi"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The CoMI Mod SDK and Godot
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse "https://github.com/${GAME_REPO}.git" "$RUNNER_TEMP/game"
+          git -C "$RUNNER_TEMP/game" sparse-checkout set sdk
+          mkdir -p ~/godot && cd ~/godot
+          curl -sSL -o g.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q g.zip
+          echo "G=$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Export and validate
+        run: |
+          ID=$(python3 -c "import json;print(json.load(open('mod/mod.json'))['id'])")
+          VER=$(python3 -c "import json;print(json.load(open('mod/mod.json'))['version'])")
+          if [ "v$VER" != "${GITHUB_REF_NAME}" ]; then echo "::error::the tag ${GITHUB_REF_NAME} is not v$VER (mod/mod.json)"; exit 1; fi
+          SDK="$RUNNER_TEMP/game/sdk"
+          mkdir -p "$SDK/mods" && cp -r mod "$SDK/mods/$ID"
+          $G --headless --path "$SDK" --import > /dev/null 2>&1 || true
+          $G --headless --path "$SDK" --script tools/mod_cli.gd -- validate "mods/$ID"
+          $G --headless --path "$SDK" --script tools/mod_cli.gd -- export "mods/$ID" zip
+          cp "$SDK/build/$ID-$VER.zip" .
+          sha256sum "$ID-$VER.zip"
+          echo "PKG=$ID-$VER.zip" >> "$GITHUB_ENV"
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "See the changelog."
+          gh release upload "$GITHUB_REF_NAME" "$PKG" --clobber
+          echo "Package: https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${PKG}"

@@ -1,0 +1,9 @@
+[
+  {
+    "registry": "weapons",
+    "entries": {
+      "first_rifle": {"base": "weapon_001", "TextName": "FIRST RIFLE", "AttrDMG": 45,
+        "Desc": "My first Workshop mod.", "UnlockLevel": 1}
+    }
+  }
+]

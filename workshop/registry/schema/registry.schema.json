@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://comi.mods/schema/registry.schema.json",
+  "title": "CoMI Workshop registry description",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "repository"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 64},
+    "description": {"type": "string", "maxLength": 512},
+    "repository": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "branch": {"type": "string", "pattern": "^[A-Za-z0-9_./-]{1,64}$"},
+    "guide": {"type": "string", "maxLength": 512, "pattern": "^https://[^\\s]+$"},
+    "report_template": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+\\.ya?ml$"},
+    "download_hosts": {"type": "array", "maxItems": 16, "items": {"type": "string", "pattern": "^[a-z0-9.-]+$"}}
+  }
+}

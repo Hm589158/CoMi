@@ -1,0 +1,13444 @@
+{
+ "weapon_066_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_066_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "role_017_head_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_017_head_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "xiangzi_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/xiangzi_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/yinyingtietu.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_cliff_6": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_6.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_065_03_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_96.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.41044778,
+   0.92579055,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_065_01_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.16050343,
+   0.97761196,
+   0.94332767,
+   0.105882354
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "jiantou": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/jiantou.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_Copernicus_3": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_3.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "machine_004_02_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_26.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_073_fire_charge_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.14922144,
+   0.3269149,
+   0.8455882,
+   0.39215687
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_062_02_0": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_07.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6940298,
+   0.6940298,
+   0.6940298,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Grenade_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_26.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.49253732,
+   0.49253732,
+   0.49253732,
+   0.43137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Copernicus-4": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_02_a01_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_Lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "weapon_062_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_46.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6940298,
+   0.6940298,
+   0.6940298,
+   0.12156863
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_03_01_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_08.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.60839164,
+   0.0,
+   0.54901963
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Shadow1": {
+  "shader": "AB_COL_OFFSET",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_16.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.51620924,
+   0.6911765,
+   0.49297145,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_07_0": {
+  "shader": "COL_LM_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_07_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "machine_005_006_m": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/machine_005_006_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_08": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_08.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/lm.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "dizhuan_01": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/dizhuan_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/yinyingtietu.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_07_03_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_65.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.82089555,
+   0.12252172,
+   0.12252172,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_006_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_006_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "machine_004_02_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_08.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_004_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_004_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "toumingguanban_01": {
+  "shader": "COL_LM_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/toumingguanban_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/lm.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_053_03_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_27.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.41267544,
+   0.85319674,
+   0.9701493,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_06_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_06_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_072_fire_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_78.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.60294116,
+   0.41236126,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "role_024_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_024_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "dababan_01": {
+  "shader": "COL_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/dababan_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_051_03_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_72.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.45611495,
+   0.9402985,
+   0.6761984,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_009_010_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_009_010_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_051_03_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_75.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.48507464,
+   0.8919737,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_a_sky01": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_a_sky01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "toumingguanban_01_0": {
+  "shader": "COL_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/toumingguanban_01_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "fashejing_04": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/fashejing_04.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/Halo_fashejing01_light.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "fashejing_01": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/fashejing_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.41568628,
+   0.39215687,
+   0.5686275,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Copernicus-7": {
+  "shader": "COL_LM_DO_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_5.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   0.5882353
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "weapon_064_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_27.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.76865673,
+   0.76865673,
+   0.76865673,
+   0.5137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_072_fire_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_30_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6838235,
+   0.35855654,
+   0.010056238,
+   0.36862746
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_05_03_06": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_55.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.46268654,
+   0.46268654,
+   0.46268654,
+   0.5137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_morning_sky02": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_morning_sky02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_Copernicus-1": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_Lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Space_1": {
+  "shader": "COL_LM_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Space_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_051_02_02_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_77.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.25874138,
+   0.0,
+   1.0,
+   0.79607844
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Vampire_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Electric saw_blood_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.54901963,
+   0.05490196,
+   0.0627451,
+   0.7372549
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_064_11": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_55.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5298507,
+   0.5298507,
+   0.5298507,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "role_023_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_023_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_071_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_071_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_065_02_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_55.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.723992,
+   0.8048969,
+   0.9701493,
+   0.12156863
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_003_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_003_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_064_08": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_74.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_070_Fire_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Ginger man_weapon_bullet_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.9632353,
+   0.2989351,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_051_02_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.17955,
+   0.7761194,
+   0.27550167,
+   0.58431375
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shueilihuqiang_01": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/shueilihuqiang_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/Halo_fashejing01_light.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_068_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_068_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Grenade_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_25.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.49253732,
+   0.49253732,
+   0.49253732,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_07_03_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_86.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.10489518,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_065": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_065.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_01_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_46.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.7607843,
+   0.34509805,
+   0.0,
+   0.043137256
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Hunter_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/Hunter_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_060_06": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_89.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.19648029,
+   0.40974292,
+   0.9402985,
+   0.49803922
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_04": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_04.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_a_LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.71421576,
+   0.71421576,
+   0.71421576,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_Copernicus-5": {
+  "shader": "COL_LM_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_5.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "Ginger man_weapon_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_070_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "dimian": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/dimian.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/Halo_fashejing01_light.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_065_01_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_50.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.16417909,
+   0.8246529,
+   1.0,
+   0.8980392
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_070_Fire_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/5_batter_04_01_04.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.9338235,
+   0.5024652,
+   0.2609213,
+   0.15686275
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "kejidimian_01": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/kejidimian_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/lm.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "role_020_effect_m": {
+  "shader": "COL_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/role_020_effect_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_060_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_88.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.19648029,
+   0.40974292,
+   0.9402985,
+   0.49803922
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helloween_012_weapon_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_012_weapon_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_070_Fire_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/XM1014_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.46323532,
+   0.17899865,
+   0.051092125,
+   0.39215687
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_070_Fire_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/AK47_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5,
+   0.11947262,
+   0.007352948,
+   0.34509805
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Space_2": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Space_2.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "kejiqiangmian_02": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/kejiqiangmian_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/yinyingtietu.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_03_03_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_50.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.9411765,
+   0.5058824,
+   0.09803922,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Copernicus_3_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_3_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "zhaxiang_01": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/zhaxiang_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/yinyingtietu.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_009_010_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_009_010_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_070_Fire_07": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/AAFF.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.6294118,
+   0.07352942,
+   0.27058825
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_01_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_45.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.38431373
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_07_03_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_69.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.92537314,
+   0.2925536,
+   0.055246167,
+   0.15686275
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_004_fire_01_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_26.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.8731343,
+   0.80015594,
+   0.71675205,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_05_01_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_53.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.8134328,
+   0.699666,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helloween_012_pet_Bullet_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.7794118,
+   0.61815417,
+   0.19485295,
+   0.078431375
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_073_fire_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_30_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.41657653,
+   0.41953522,
+   0.8455882,
+   0.36862746
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_065_02_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_95.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.49821785,
+   0.86610305,
+   0.9402985,
+   0.27450982
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_064_07": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_34.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_004_fire_01_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_09.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.5333334,
+   0.0,
+   0.5921569
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "role_001_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/role_001_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_062_02_bullet": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_062_02_bullet_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_level_04_05_1": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_05_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "equip_014_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_014.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_072_m 1": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_072_m_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_05_03_07": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_63.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.23712511,
+   0.23674537,
+   0.29104477,
+   0.4392157
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Copernicus-2": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_Lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "equip_010_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_010_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_072_fire_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_46.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.7794118,
+   0.43539557,
+   0.0,
+   0.22745098
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_053_03_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_78.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.12029406,
+   0.6027786,
+   0.89552236,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "zhadan_Bullet_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_48_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.20036764,
+   0.22938646,
+   0.8014706,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_04_01_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_47.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.7990815,
+   0.42537314,
+   0.8039216
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_013_02": {
+  "shader": "AAAB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_110.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.79021025,
+   1.0,
+   0.28627452
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_05_03_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_62.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.95522386,
+   0.5717925,
+   0.18534195,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_051_02_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_77.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.9160838,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_070_attack_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/hand gun_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5808823,
+   0.24887,
+   0.11959343,
+   0.5921569
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_04_03_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_53.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.880597,
+   0.7566445,
+   0.49944308,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_051_03_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_34.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5516819,
+   0.9477612,
+   0.74833655,
+   0.16470589
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "huduenD_1": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/huduenD_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_02_a01_01": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_02_a01_01.png",
+   "st": [
+    30.0,
+    30.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "weapon_05_01_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_47.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.76119405,
+   0.6227951,
+   0.0,
+   0.7647059
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_05_02_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_55.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.76119405,
+   0.76119405,
+   0.76119405,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_013_m": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/machine_013_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "Ginger man_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/Ginger man_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "CoM_Halo_Space_3": {
+  "shader": "COL_LM_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Space_3.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Space_LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "texfile22": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/texfile22.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/yinyingtietu.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "machine_004_02_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_07.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.86567163,
+   0.465137,
+   0.465137,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_064_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_120.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.76865673,
+   0.76865673,
+   0.76865673,
+   0.5137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_07": {
+  "shader": "COL_LM_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_07.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_a_LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.71421576,
+   0.71421576,
+   0.71421576,
+   0.627451
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "kejidimian_01_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/kejidimian_01_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/yinyingtietu.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_062_01_0": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_98.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.48235294
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_053_03_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_14.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.24760763,
+   0.880597,
+   0.24314992,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_005_006_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_005_006_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "helmet_001_002_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_001_002_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_062_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_47.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6940298,
+   0.6940298,
+   0.6940298,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_001_002_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_001_002_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_051_02_02_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_76.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.43403056,
+   0.17955,
+   0.7761194,
+   0.58431375
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_017_bullet": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_017.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "role_020_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_020_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "CoM_Halo_level_02_a01_06": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_02_a01_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/lm.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_cliff_8": {
+  "shader": "COL_LM_DO_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_8.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_morning_sky01_0": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_morning_sky01_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "skill_role_20_06": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_27.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.052238822,
+   0.60233796,
+   1.0,
+   0.54901963
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_065_01_06": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_14.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.34929833,
+   0.8026833,
+   0.95522386,
+   0.4117647
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_05_03_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_13.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.26953468,
+   0.029850721,
+   0.19607843
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "huduenD_2": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/huduenD_2.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Vampire_05": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/combo_level_03_02_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.7794118,
+   0.0573097,
+   0.06877159,
+   0.7372549
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Grenade_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_07.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.49253732,
+   0.49253732,
+   0.49253732,
+   0.24313726
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_03_01_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_51.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.8792402,
+   0.3358209,
+   0.79607844
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Grenade_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_08.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   0.23137255,
+   0.07058824
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helmet_005_006_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_005_006_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_054_055_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_054_055_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_064_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_119.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.47761196,
+   0.47761196,
+   0.47761196,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_053_03_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_77.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.06799954,
+   0.54122955,
+   0.8283582,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_052_053_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_052_053_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "fashejing_02": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/fashejing_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/Halo_fashejing01_light.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_morning_sky02_0": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_morning_sky02_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_05_03_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_27.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6567164,
+   0.45108554,
+   0.06861214,
+   0.5137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_07_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_102.png",
+   "st": [
+    1.0,
+    0.25,
+    0.0,
+    0.75
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.41044778,
+   0.41044778,
+   0.41044778,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_06": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_06_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_a_LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.71421576,
+   0.71421576,
+   0.71421576,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "role_017_body_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_017_body_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_070_Fire_06": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/mp05_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.9029851,
+   0.47359362,
+   0.0,
+   0.39607844
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "skill_role_20_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.052238822,
+   0.60233796,
+   1.0,
+   0.54901963
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Copernicus-8": {
+  "shader": "COL_LM_DO_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_8.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   0.5882353
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "machine_013_10": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_118.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.7902098,
+   1.0,
+   0.31764707
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_07_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_95.png",
+   "st": [
+    1.0,
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_062": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_062.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "kejiqiangmian_03": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/kejiqiangmian_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/yinyingtietu.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_08_01_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_44.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.8334202,
+   0.37313432,
+   0.74509805
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_002_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_002_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_053_02_02_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_14.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   1.0,
+   0.41258717,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_073_fire_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_78.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5441177,
+   0.5441177,
+   0.5441177,
+   0.31764707
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_005_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_005_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "fashejing_01_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/fashejing_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/Halo_fashejing01_light.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_02_03_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_53.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.89552236,
+   0.79681957,
+   0.45444417,
+   0.72156864
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Tech Sniper_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/Tech Sniper_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_08_01_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.9098039,
+   0.68235296,
+   0.05490196,
+   0.21568628
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_02_02_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_48.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.91764706,
+   0.6246255,
+   0.39944634,
+   0.6862745
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_064_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_60.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_01_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_07_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_64.png",
+   "st": [
+    1.0,
+    0.25,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.4029851,
+   0.4029851,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helmet_021_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_021_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_060_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_87.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.3560078,
+   0.3351526,
+   0.76119405,
+   0.49019608
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_073_fire_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Gradient_002.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.14922144,
+   0.3269149,
+   0.8455882,
+   0.27450982
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_013_02_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_013_02_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "CoM_Halo_cliff_1": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_02_a01_01_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_02_a01_01_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_051_02_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_76.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.17955,
+   0.4256869,
+   0.7761194,
+   0.58431375
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_04_01_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_44.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.8563824,
+   0.35820895,
+   0.79607844
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_053_02_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_34.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.42804632,
+   0.59640896,
+   0.9402985,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "skill_role_20_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.18039216
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_007_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_007_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "CoM_Halo_level_04_02": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_02_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_a_LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.71421576,
+   0.71421576,
+   0.71421576,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "role_018_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_018_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "machine_004_01_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/machine_004_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_level_04_02_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_065_03_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_35.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.49253732,
+   0.8296629,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_053_02_02_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_74.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.2085097,
+   0.34743518,
+   0.7761194,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_073_attack_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_07_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5190311,
+   0.67915523,
+   0.9411765,
+   0.7294118
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_061": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_017.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_05_01_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_27.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.29411766,
+   0.0,
+   0.2
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "com_halo_level_04_a_sky01": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_a_sky01_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_level_04_05": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_05.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/lm.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_01_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_44.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.89719766,
+   0.32835823,
+   0.8156863
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_03_01_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_55.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.53378826,
+   0.17164177,
+   0.22352941
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_064_09": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_25+.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_050_051_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_050_051_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_064_06": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.76865673,
+   0.76865673,
+   0.76865673,
+   0.5137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "role_022_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_022_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_062_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_68.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_01": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_01_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_a_LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.71421576,
+   0.71421576,
+   0.71421576,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_08_01_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_47.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.8352047,
+   0.380597,
+   0.78039217
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_morning_sky01": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_morning_sky01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "shanyan": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/shanyan.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/Halo_fashejing01_light.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_cliff_4": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_4.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_03": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_a_LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.71421576,
+   0.71421576,
+   0.71421576,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Vampire_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/blood_01_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.54901963,
+   0.05490196,
+   0.0627451,
+   0.7372549
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "jiantou 1": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/jiantou_w.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.09019608,
+   0.58431375,
+   0.015686275,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_060_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_91.png",
+   "st": [
+    1.0,
+    1.5,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.43529412,
+   0.0,
+   0.9254902,
+   0.5647059
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_003_004_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_003_004_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "CoM_Halo_Space_7_0": {
+  "shader": "COL_LM_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Space_7_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_Space_7": {
+  "shader": "COL_LM_DO_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Space_7.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "weapon_065_01_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_96.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.3087547,
+   0.9566977,
+   0.98507464,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_064_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.76865673,
+   0.76865673,
+   0.76865673,
+   0.5137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_02_01_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_47.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.98507464,
+   0.946416,
+   0.29405212,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_060_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_90.png",
+   "st": [
+    1.0,
+    1.5,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.2901961,
+   0.67058825,
+   0.44705883,
+   0.5568628
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "fashejing_03": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/fashejing_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/Halo_fashejing01_light.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_064_12": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.47058824
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helloween_012_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_012_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_013_014_m": {
+  "shader": "COL_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_013_014_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_051_03_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_78.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.41089326,
+   0.8880597,
+   0.8079758,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_051_02_02_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.60784316,
+   0.18039216,
+   0.7764706,
+   0.5019608
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_05_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_05_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_a_LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.71421576,
+   0.71421576,
+   0.71421576,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_05_02_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_60.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.5568628,
+   0.0,
+   0.5137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_08_03_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_53.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.86567163,
+   0.8280848,
+   0.6977055,
+   0.7294118
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "zhadan_attack_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_07_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.24740498,
+   0.22577855,
+   0.85294116,
+   0.7294118
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_072_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_072_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_007_008_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_007_008_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "role_021_m_0": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_021_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "CoM_Halo_Copernicus-6": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_02_a01_04.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_Lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "weapon_04_01_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_57.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.61960787,
+   0.0,
+   0.03529412
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_08_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_08_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_a_LightingMap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.71421576,
+   0.71421576,
+   0.71421576,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_064_10": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_121.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helloween_012_pet_Bullet_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_73.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.88235295,
+   0.5579585,
+   0.071366794,
+   0.09411765
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_08_01_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_55.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.9098039,
+   0.68235296,
+   0.05490196,
+   0.21568628
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_08_03_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_50.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.82089555,
+   0.5338691,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Weapon_060_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/Weapon_060_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "role_021_weapon_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_021_weapon_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_01_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_47.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.8602443,
+   0.23134327,
+   0.7019608
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "15": {
+  "shader": "COL_DO_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_15_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "Christmas_1": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/Christmas_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/Christmas_Lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "equip_009_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_009_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "skill_role_20_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_123.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_02_01_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_51.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.9133702,
+   0.380597,
+   0.78039217
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_04_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_04_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_053_02_02_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_34.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.30980393,
+   0.6971617,
+   0.8,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_004_fire_01_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_07.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.95522386,
+   0.6292122,
+   0.25662732,
+   0.95686275
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_065_03_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_55.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6689686,
+   0.8259164,
+   0.98507464,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_060_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_87.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.35645723,
+   0.33370462,
+   0.79850745,
+   0.3254902
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_02_a01_08": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_02_a01_08.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/lm.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "skill_role_20_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_122.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.5411765
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_01_03_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_07.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.86567163,
+   0.8280848,
+   0.6977055,
+   0.7294118
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shanyan_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/shanyan_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/yinyingtietu.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_007_008_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_007_008_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_05_03_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_61.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.8507463,
+   0.5005383,
+   0.11427936,
+   0.18039216
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Christmas_2": {
+  "shader": "COL_LM_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/Christmas_2.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/Christmas_Lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_065_02_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_99.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.38761416,
+   0.89552236,
+   0.8955221,
+   0.67058825
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_065_01_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_97.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_013_09": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_27.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.7902098,
+   1.0,
+   0.31764707
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Vampire_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/blood_01_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.54901963,
+   0.05490196,
+   0.0627451,
+   0.7372549
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Copernicus-3": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_3_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Copernicus_Lightingmap.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_level_04_03_0": {
+  "shader": "COL_LM",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_level_04_03_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_065_01_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_41.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.3436734,
+   0.62137365,
+   0.9029851,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_073_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_073_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_065_02_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_98.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.3431165,
+   0.75373137,
+   0.73650277,
+   0.53333336
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Shadow": {
+  "shader": "AB_COL_OFFSET",
+  "main": {
+   "path": "res://Assets/Texture2D/Shadow.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helmet_003_004_01_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_003_004_01_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_065_03_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_97.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "skill_role_20_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_39.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_07_03_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_85.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.7238806,
+   0.40682736,
+   0.1944754,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_013_08": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_74.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.7902098,
+   1.0,
+   0.31764707
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_07_02_0": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_60.png",
+   "st": [
+    1.0,
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_053_02_02_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.28770328,
+   0.61194026,
+   0.61194026,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_070_attack_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/xm1014_attack_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.111940324,
+   0.111940324,
+   0.111940324,
+   0.12156863
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_064_1": {
+  "shader": "COL_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_064_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "helloween_012_pet_Bullet_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.9558824,
+   0.6994616,
+   0.1475995,
+   0.6784314
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_064": {
+  "shader": "COL_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_064.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "CoM_Halo_cliff_7": {
+  "shader": "COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_7.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "qdd_b": {
+  "shader": "2COL_2TEX_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/qdd_b.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "blend",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "qdd_r": {
+  "shader": "2COL_2TEX_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/qdd_r.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "blend",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Victory_point_B_02": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Victory_point_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.79021025,
+   1.0,
+   0.8627451
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Victory_point_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_119.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.49803922
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Victory_point_B_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Victory_point_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.11280339,
+   0.072900414,
+   0.8880597,
+   0.40784314
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Victory_point_R_02": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Victory_point_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.51492536,
+   0.972863,
+   0.8627451
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "qdd_g": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/qdd_g.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.56078434,
+   0.56078434,
+   0.56078434,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Victory_point_R_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Victory_point_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "qdd_b_0": {
+  "shader": "2COL_2TEX_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/qdd_b.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "blend",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "supplybox_blue_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/supplybox_blue_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "supplybox_red_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/supplybox_red_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "energybox_effect_m": {
+  "shader": "COL_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/energybox_effect_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "blend",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "energybox_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/energybox_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "energybox_m_red": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/energybox_m_red.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "hp_up_totem_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_08.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.22749321,
+   0.6268657,
+   0.11695257,
+   0.45490196
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "hp_up_totem_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/add hp_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.22749321,
+   0.6268657,
+   0.11695257,
+   0.62352943
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_004_02_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/machine_004_02_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "machine_004_03_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/machine_004_03_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "machine_007_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/machine_007_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "machine_013_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.7548272,
+   0.95522386,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_013_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_54.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.7548272,
+   0.95522386,
+   0.15686275
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_013_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_115.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.7548272,
+   0.95522386,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_013_06": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_115.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_013_m_0": {
+  "shader": "COL_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/machine_013_m_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "shield_big_in_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_36.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.09411894,
+   0.34528834,
+   0.9701493,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_in_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_37.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0052350145,
+   0.2048612,
+   0.70149255,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_in_03_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_38.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.08208954,
+   0.8459449,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_in_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_39.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.25729564,
+   0.46595943,
+   0.98507464,
+   0.20784314
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_in_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_39.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.25729564,
+   0.46595943,
+   0.98507464,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_in_06": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_33.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.043272454,
+   0.26836684,
+   0.8283582,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_in_07": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.043272454,
+   0.26836684,
+   0.8283582,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_keep_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_37.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.20717306,
+   0.30590612,
+   0.6940298,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_keep_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_39.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.16395633,
+   0.3954928,
+   0.6865672,
+   0.27450982
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_keep_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_38.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.87412596,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_out_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_14.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.3356538,
+   0.6491767,
+   0.91791046,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_out_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.7062938,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_out_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_37.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.05079083,
+   0.31371334,
+   0.8507463,
+   0.44705883
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shield_big_out_07": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_39.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.16395633,
+   0.3954928,
+   0.6865672,
+   0.5921569
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "machine_013_01": {
+  "shader": "Foam_add",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_112.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   1.0,
+   0.7902098,
+   0.5882353
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "Send_Smoke_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_55.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.2794118,
+   0.2794118,
+   0.2794118,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Iaido_Chopped_01": {
+  "shader": "AA_COL_DO_FADE_P2",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_127.png",
+   "st": [
+    1.0,
+    1.0,
+    0.1,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.32352942,
+   0.3561867,
+   1.0,
+   0.3529412
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "Ninja_avatar_01": {
+  "shader": "ModelEdge_Alphe",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_021_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.2794118,
+   0.20544985,
+   0.20544985,
+   0.5764706
+  ],
+  "mode": "blend",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "saw_Attack_4_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/xuanfengzhan_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.8602941,
+   0.1797369,
+   0.10121106,
+   0.47058824
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "saw_Attack_4_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/saw_Attack_4_02_F.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.71323526,
+   0.3222028,
+   0.10488755,
+   0.30980393
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Send_Smoke_05": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_01_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.20149255,
+   0.20149255,
+   0.20149255,
+   0.70980394
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "smoke_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_01_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.061851226,
+   0.06828244,
+   0.08088237,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Will_frenzy_05": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/zhentou01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.9632353,
+   0.9632353,
+   0.65882355
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "muzhuang_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/muzhuang_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "Will_frenzy_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_08.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.8014706,
+   0.24206689,
+   0.14732915,
+   0.1254902
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Will_frenzy_03": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_09.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.99264705,
+   0.23738964,
+   0.109483115,
+   0.29411766
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "houjiao_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/floor_04_F.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.46268654,
+   0.46268654,
+   0.46268654,
+   0.8156863
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Iaido_Chopped_02": {
+  "shader": "AA_COL_DO_FADE_P2",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_01_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.32352942,
+   0.3561867,
+   1.0,
+   0.3529412
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "Will_frenzy_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_09.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.875,
+   0.7244929,
+   0.6691176,
+   0.5019608
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "cannon_out_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_25.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_069": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_069_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "floor_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/floor_01_F.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.97761196,
+   0.30764014,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Send_Smoke_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_127.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.27205884,
+   0.27205884,
+   0.27205884,
+   0.27058825
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Will_frenzy_02": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_107.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5661765,
+   0.10310042,
+   0.03746756,
+   0.53333336
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ninja_avatar_02": {
+  "shader": "ModelEdge_Alphe",
+  "main": {
+   "path": "res://Assets/Texture2D/role_021_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.2794118,
+   0.20544985,
+   0.20544985,
+   0.5764706
+  ],
+  "mode": "blend",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "cannon_out_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_26.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.29104477,
+   0.29104477,
+   0.29104477,
+   0.49019608
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ninja_avatar_weapon": {
+  "shader": "ModelEdge_Alphe",
+  "main": {
+   "path": "res://Assets/Texture2D/role_021_weapon_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   0.47843137
+  ],
+  "mode": "blend",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Send_Smoke_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/fury_single03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.0,
+   0.0,
+   0.4862745
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "wanou_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/wanou_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "Flames_sprint_Burst_06_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_06_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.8076401,
+   0.2761194,
+   0.91764706
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ghost_pumpkin_Burst_06_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_06_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.94333607,
+   0.78676474,
+   0.91764706
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ghost_pumpkin_Burst_05_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_06_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.9852941,
+   0.9390894,
+   0.81141865,
+   0.91764706
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helloween_012_boom_m": {
+  "shader": "COL_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_012_boom_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "blend",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Energy_Cannon_BOOM_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_121.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_Cannon_BOOM_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.44917822,
+   0.47505972,
+   0.9852941,
+   0.47058824
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ghost_pumpkin_Burst_05_07": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/floor_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.20784314,
+   0.0,
+   0.49803922
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_Cannon_BOOM_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_27.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.76865673,
+   0.76865673,
+   0.76865673,
+   0.5137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Flames_sprint_Burst_05_07": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/floor_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.20784314,
+   0.0,
+   0.49803922
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Shaped_Protoss_06": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/SF4_dds_0078\u526f\u672c.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.0,
+   0.0,
+   0.26666668
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ghost_pumpkin_Burst_05_06": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_06_L.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.31468529,
+   0.0,
+   0.3764706
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Flames_sprint_Burst_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/fatcook_skill01_ring_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5735294,
+   0.25872806,
+   0.016868528,
+   0.36862746
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ghost_pumpkin_Burst_05_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_04.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.23880595,
+   0.23880595,
+   0.23880595,
+   0.19607843
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ghost_pumpkin_Burst_07": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/lightning005_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.8602941,
+   0.76431817,
+   0.22772492,
+   0.14509805
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_Cannon_02_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_74.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Shaped_Protoss_04": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.4340174,
+   0.38494807,
+   0.58823526,
+   0.9254902
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Flames_sprint_Burst_05_03_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.20091847,
+   0.014925361,
+   0.39607844
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Flames_sprint_Burst_06_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_06_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.8076401,
+   0.2761194,
+   0.91764706
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Shaped_Protoss_08": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_60.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.11764705,
+   0.11764705,
+   0.11764705,
+   0.6784314
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Flames_sprint_start_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/yan.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.36764705,
+   0.36764705,
+   0.36764705,
+   0.1764706
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ghost_pumpkin_Burst_05_08": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_08.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.104477584,
+   0.104477584,
+   0.104477584,
+   0.47058824
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Shaped_Protoss_07": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Shaped_Protoss2.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.006936082,
+   0.006650093,
+   0.007352948,
+   0.24313726
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Flames_sprint_Burst_05_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_04.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.23880595,
+   0.23880595,
+   0.23880595,
+   0.19607843
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_Burst_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_122.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6454358,
+   0.44117647,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Shaped_Protoss_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_60.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.61165136,
+   0.525519,
+   0.88235295,
+   0.5529412
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_Cannon_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_119.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.47761196,
+   0.47761196,
+   0.47761196,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Shaped_Protoss_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Mc_sword_shieldstrike_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6015429,
+   0.4817798,
+   0.97794116,
+   0.63529414
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Shaped_Protoss_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Shaped_Protoss2.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.4068966,
+   0.0,
+   1.0,
+   0.24313726
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_Cannon_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.76865673,
+   0.76865673,
+   0.76865673,
+   0.5137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ghost_pumpkin_Burst_05_03_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.18881118,
+   0.0,
+   0.39607844
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_Cannon_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_34.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.42381573,
+   0.40138406,
+   0.4705882,
+   0.61960787
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Flames_sprint_tailing_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/{E3BE4A04-7A91-4826-9CA4-85B09092BE68}.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.30147058,
+   0.20363022,
+   0.07980104,
+   0.6039216
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_Cannon_BOOM_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_25+.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Flames_sprint_Burst_05_06": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_06_L.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.31468529,
+   0.0,
+   0.3764706
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Shaped_Protoss_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Shaped_Protoss3.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6015429,
+   0.4817798,
+   0.97794116,
+   0.63529414
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Flames_sprint_Burst_05_08": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_08.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.104477584,
+   0.104477584,
+   0.104477584,
+   0.47058824
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_Cannon_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.76865673,
+   0.76865673,
+   0.76865673,
+   0.5137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ghost_pumpkin_Lightning_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/lightning005_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.625,
+   0.55704874,
+   0.009191185,
+   0.49411765
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "mark_arrows_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/01L_a.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.0,
+   0.0,
+   0.5529412
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_017_018_m_red": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_017_018_m_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Ginger man_boom_09": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/714-1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.22388059,
+   0.16137347,
+   0.04511027,
+   0.27450982
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_shield_sniper_Start_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.043272454,
+   0.26836684,
+   0.8283582,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ginger man_boom_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/Ginger man_boom_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Strafe_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/fury_single03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.10942905,
+   0.3714411,
+   0.6764706,
+   0.38431373
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Strafe_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/AAFF.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5955882,
+   0.39238763,
+   0.087586515,
+   0.5529412
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "feixingqi02": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/feixingqi02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "weapon_072_fire_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_78.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6691177,
+   0.3371937,
+   0.034439873,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ginger man_boom_08": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_08.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.104477584,
+   0.104477584,
+   0.104477584,
+   0.6431373
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "front_sight_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/02L_zhunxing.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6544118,
+   0.6544118,
+   0.6544118,
+   0.2784314
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Sentinel_bombing_09": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_09.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.20328718,
+   0.40853712,
+   0.6911765,
+   0.62352943
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_shield_sniper_Start_01": {
+  "shader": "AA_COL_DO_FADE_P2",
+  "main": {
+   "path": "res://Assets/Texture2D/Relentless_03.png",
+   "st": [
+    2.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.20220588,
+   0.3820994,
+   0.8088235,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "Ginger man_boom_10": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/Ginger man_boom_m_0.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Sentinel_bombing_08": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/floor_01_F.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.19528547,
+   0.3610697,
+   0.63235295,
+   0.62352943
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ginger man_boom_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.8030477,
+   0.619403,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_shield_sniper_04": {
+  "shader": "AA_COL_DO_FADE_P2",
+  "main": {
+   "path": "res://Assets/Texture2D/Relentless_03.png",
+   "st": [
+    2.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.17290226,
+   0.4503714,
+   0.9044118,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "ginger man_skateboard_trailing_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_124.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.45588237,
+   0.27352944,
+   0.0,
+   0.58431375
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Sentinel_bombing_10": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_04.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.4044118,
+   0.60567963,
+   1.0,
+   0.1254902
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "mark_arrows_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/monsters_04_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.1635843,
+   0.35294116,
+   0.054498278,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ginger man_boom_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_05.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.5479595,
+   0.47014928,
+   0.60784316
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "feixingqi02_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_30.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.78676474,
+   0.56972617,
+   0.0,
+   0.36862746
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "feixingqi02_pfb_Standby_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_34.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5955882,
+   0.33753356,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "feixingqi02_red": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/feixingqi02_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "mark_arrows_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/01L.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ginger man_boom_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.7411765
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ginger man_boom_06": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.31468529,
+   0.0,
+   0.7529412
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "ginger man_skateboard_trailing_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/bingganpan.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5368915,
+   0.13738108,
+   0.8897059,
+   0.039215688
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "feixingqi02_pfb_fly_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_94_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.77205884,
+   0.49275517,
+   0.07379972,
+   0.6431373
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ginger man_boom_04_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_04.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.23880595,
+   0.23880595,
+   0.23880595,
+   0.49411765
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "ginger man_skateboard_trailing_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_124.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5368915,
+   0.13738108,
+   0.8897059,
+   0.58431375
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Tech Sniper_feixingqi_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/Tech Sniper_feixingqi_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Ginger man_boom_03_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.15958665,
+   0.014925361,
+   0.72156864
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "mark_arrows_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/monsters_04_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.41176468,
+   0.01987833,
+   0.50980395
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Energy_shield_sniper_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_hammer_hit_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.20274651,
+   0.29661575,
+   0.9191176,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Strafe_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/03Lquanquan.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.10942905,
+   0.3714411,
+   0.6764706,
+   0.2784314
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Sentinel_bombing_12": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/chongjibo17_05_.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.1764706
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Sentinel_bombing_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/guangzhu1.png",
+   "st": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.418577,
+   0.4456538,
+   0.7205882,
+   0.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Sentinel_bombing_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/guangzhu1.png",
+   "st": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0566609,
+   0.1379398,
+   0.9632353,
+   0.06361623
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_017_018_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_017_018_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "feixingqi02_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_46.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.9701493,
+   0.7647353,
+   0.09411894,
+   0.13725491
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ginger man_boom_03_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.20091847,
+   0.014925361,
+   0.39607844
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Sentinel_bombing_13": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/hole.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.41176468,
+   0.41176468,
+   0.41176468,
+   0.4117647
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "feixingqi02_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_78.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.78676474,
+   0.5380812,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "weapon_072_fire_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_30_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6838235,
+   0.27491644,
+   0.010056238,
+   0.36862746
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ginger man_boom_07": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.21907946,
+   0.03731346,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Sentinel_bombing_11": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Mc_sword_shieldstrike_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.23529412
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "mark_arrows_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/n_05_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.08331642,
+   0.22794116,
+   0.0,
+   0.4862745
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Ginger man_skateboard_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/Ginger man_skateboard_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Sentinel_bombing_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/guangq1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.102941155,
+   0.2947261,
+   1.0,
+   0.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Spider_mines_burrow_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/floor_04.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5441177,
+   0.4360943,
+   0.4360943,
+   0.3529412
+  ],
+  "mode": "blend",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Sentinel_bombing_07": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.102941155,
+   0.2947261,
+   1.0,
+   0.023250243
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Absorb_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Fire_001.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.0,
+   0.0,
+   0.5019608
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Absorb_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/xx_A+_a.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.0,
+   0.0,
+   0.5019608
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Acidic_Bomb_continued_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/venom_attack_01_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5671642,
+   0.46439856,
+   0.30474493,
+   0.2509804
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Acidic_Bomb_continued_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/venom_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6567164,
+   0.4861094,
+   0.014702594,
+   0.5647059
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Acidic_Bomb_continued_04": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/disperse_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6567164,
+   0.4861094,
+   0.014702594,
+   0.5647059
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Acidic_Bomb_continued_05": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/venom_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   0.97035795,
+   0.47014928,
+   0.5058824
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Acidic_Bomb_continued_BOOM_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/monsters_03_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.8235294,
+   0.65172416,
+   0.09083044,
+   0.36862746
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Acidic_Bomb_continued_BOOM_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_06_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.7407158,
+   0.8308824,
+   0.17717347,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Acidic_Bomb_continued_BOOM_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_hammer_hit_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5257727,
+   0.8235294,
+   0.12716265,
+   0.7372549
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Acidic_Bomb_continued_BOOM_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Burst_D_04.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.50461465,
+   0.6838235,
+   0.0,
+   0.45882353
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Acidic_Bomb_continued_BOOM_05": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_06_L.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6049606,
+   0.75735295,
+   0.06682528,
+   0.59607846
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Acidic_Bomb_continued_BOOM_06": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Rebound_03_h.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.66913253,
+   0.9411765,
+   0.15224911,
+   0.11764706
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Acidic_Bomb_continued_BOOM_07": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Burst_D_07.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.9485294,
+   0.8561776,
+   0.11159169,
+   0.16078432
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Attack_up_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/ATK.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.22794116,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Attack_up_01_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/level_up_n_01_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.63235295,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Attack_up_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/ATK.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.66176474,
+   0.0,
+   0.0,
+   0.2509804
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Attack_up_02_01": {
+  "shader": "AA_COL_DO_ZTA",
+  "main": {
+   "path": "res://Assets/Texture2D/level_up_n_05_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.97794116,
+   0.35804942,
+   0.0790982,
+   0.60784316
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Attack_up_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.66176474,
+   0.0,
+   0.0,
+   0.2509804
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Attack_up_03_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.7941176,
+   0.0,
+   0.0,
+   0.16078432
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Crit_up_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/cri.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.85294116,
+   0.4411765,
+   0.0,
+   0.16078432
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Crit_up_01_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/level_up_n_01_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.8308824,
+   0.5745392,
+   0.11607917,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Crit_up_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/cri.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.7205882,
+   0.3130831,
+   0.0,
+   0.21960784
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Crit_up_02_01": {
+  "shader": "AA_COL_DO_ZTA",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.7205882,
+   0.43235293,
+   0.0,
+   0.09411765
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Crit_up_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.47794116,
+   0.2867647,
+   0.0,
+   0.21568628
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Crit_up_03_01": {
+  "shader": "AA_COL_DO_ZTA",
+  "main": {
+   "path": "res://Assets/Texture2D/level_up_n_05_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.8014706,
+   0.3968336,
+   0.02946581,
+   0.60784316
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Devil_Life_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/dcw68.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.42657328,
+   0.0,
+   1.0,
+   0.3764706
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Devil_Life_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/dcw31.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.42657328,
+   0.0,
+   1.0,
+   0.21568628
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Devil_Life_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/dcw57.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.2033953,
+   0.3128502,
+   0.83823526,
+   0.5529412
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Devil_Life_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/dcw20.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.21678305,
+   0.0,
+   1.0,
+   0.83137256
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Devil_Life_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_29.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.36918324,
+   0.8161765,
+   0.0060013034,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "HP_up_01_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/level_up_n_01_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.053849496,
+   0.17281348,
+   0.6102941,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "HP_up_02_01": {
+  "shader": "AA_COL_DO_ZTA",
+  "main": {
+   "path": "res://Assets/Texture2D/level_up_n_05_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0790982,
+   0.27126455,
+   0.97794116,
+   0.60784316
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "HP_up_03_01": {
+  "shader": "AA_COL_DO_ZTA",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.20263678,
+   0.7941176,
+   0.16078432
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Prop_001_hp_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/eye_lwy_t_sun_29_single.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.4529628,
+   0.62741613,
+   0.86764705,
+   0.49411765
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Prop_001_hp_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.2647059,
+   0.3322515,
+   0.5294118,
+   0.63529414
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Prop_001_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/Prop_001_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Prop_001hp_up_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.19669119,
+   0.567013,
+   0.78676474,
+   0.3529412
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Prop_001hp_up_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/eye_lwy_t_sun_29_single.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.19215684,
+   0.40662605,
+   0.7019608,
+   0.5882353
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Prop_001hp_up_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_29_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.19215684,
+   0.46991217,
+   0.7019608,
+   0.4392157
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Prop_001hp_up_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.18539144,
+   0.28346214,
+   0.9338235,
+   0.4392157
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Prop_002_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/Prop_002_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Prop_003_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/Prop_003_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Prop_004_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/Prop_004_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Prop_004_trailing_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.625,
+   0.5366379,
+   0.24816178,
+   0.078431375
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Prop_005_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/Prop_005_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Sickle_smoke_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_01_A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Speed_up_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/spd.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.15181659,
+   0.56713086,
+   0.8602941,
+   0.16078432
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Speed_up_01_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/level_up_n_01_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.081531115,
+   0.6294984,
+   0.85294116,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Speed_up_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/spd.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.34426993,
+   0.6838235,
+   0.2509804
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Speed_up_02_01": {
+  "shader": "AA_COL_DO_ZTA",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_05_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.39259624,
+   0.7205882,
+   0.09411765
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Speed_up_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.056444637,
+   0.32560563,
+   0.85294116,
+   0.2509804
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Speed_up_03_01": {
+  "shader": "AA_COL_DO_ZTA",
+  "main": {
+   "path": "res://Assets/Texture2D/level_up_n_05_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5,
+   0.75172424,
+   1.0,
+   0.60784316
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Vampireghost_baby_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/venom_attack_01_03-A.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.41911763,
+   0.08705409,
+   0.030817477,
+   0.25882354
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Vampireghost_baby_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.33572364,
+   0.8308824,
+   0.14051686,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Vampireghost_baby_03": {
+  "shader": "AB_COL_DO_ZTA",
+  "main": {
+   "path": "res://Assets/Texture2D/ghost.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.7058823,
+   0.4401383,
+   0.041522488,
+   0.36078432
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Vampireghost_baby_04": {
+  "shader": "AB_COL_DO_ZTA",
+  "main": {
+   "path": "res://Assets/Texture2D/ghost.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.75,
+   0.37887928,
+   0.09375,
+   0.15686275
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "Wing01": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/Wing01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Wing7": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/Wing7.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "Yeti_helmet_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/floor_04_F.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.2547578,
+   0.58552694,
+   0.9117647,
+   0.43137255
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_008_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_008_equip_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "equip_011_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_011_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "equip_BJopera_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_BJopera_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "equip_Frankenstein_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/lightning005(1).png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5017301,
+   0.5332178,
+   0.85294116,
+   0.99215686
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_Frankenstein_02": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/lightning005(1).png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5017301,
+   0.5332178,
+   0.85294116,
+   0.99215686
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_Frankenstein_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_Frankenstein_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "equip_death_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_death_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "equip_divingsuit_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_39.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.39711288,
+   0.56164616,
+   0.8308824,
+   0.6862745
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_divingsuit_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_39.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.32763842,
+   0.36484596,
+   0.74264705,
+   0.15294118
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_divingsuit_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_39.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.39711288,
+   0.56164616,
+   0.8308824,
+   0.3254902
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "equip_divingsuit_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/equip_divingsuit_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "gallipot_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/gallipot_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "helloween_001_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_001_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_002_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_002_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_003_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_003_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_004_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_004_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_005_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_005_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_006_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_006_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_007_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_007_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_008_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_008_helmet_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_009_helmet_Gas_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/floor_04_F.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.53676474,
+   0.5008353,
+   0.015787214,
+   0.50980395
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helloween_009_helmet_Gas_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/floor_04_F.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.79881585,
+   0.8088235,
+   0.08326123,
+   0.4509804
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helloween_010_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_010_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_011_equip_01": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_39.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.39705884,
+   0.1252386,
+   0.002919553,
+   0.6862745
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helloween_011_equip_02": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Blood.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.52205884,
+   0.1836207,
+   0.0,
+   0.23529412
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helloween_011_equip_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_011_equip_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_011_helmet_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_011_helmet_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_012_pet_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_012_pet_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_equip_009_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_009_equip_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helloween_helmet_009_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helloween_009_helmet_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_BJopera_m": {
+  "shader": "COL_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_BJopera_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_Bear_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_Bear_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_Christmastree_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_Christmastree_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_Frankenstein_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/lightning005(1).png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.5017301,
+   0.5332178,
+   0.85294116,
+   0.99215686
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helmet_Frankenstein_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_Frankenstein_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "helmet_antlers_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_antlers_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_claw_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_claw_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_death_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_death_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "helmet_divingsuit_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/jianb 1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.46683717,
+   0.5147059,
+   0.018922998,
+   0.27058825
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helmet_divingsuit_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6985294,
+   0.6819518,
+   0.09758868,
+   0.21960784
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helmet_divingsuit_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_divingsuit_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "helmet_fire_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6865672,
+   0.33687004,
+   0.061483618,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helmet_fire_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.42537314,
+   0.27894992,
+   0.117453784,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helmet_fire_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.6865672,
+   0.33687004,
+   0.061483618,
+   0.2
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "helmet_giftbox_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_giftbox_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_horn_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_horn_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_leifengmao_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_leifengmao_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_limao_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_limao_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "helmet_niuzaimao_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/helmet_niuzaimao_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "mianju_m": {
+  "shader": "COL_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/mianju_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "role_021_flag_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_021_flag_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "role_021_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/role_021_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "scrawl_sickle_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Fire_001.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "scrawl_sickle_02": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/burst_08.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.0,
+   0.0,
+   0.30980393
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "scrawl_sickle_03": {
+  "shader": "AB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_09.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.04411763,
+   0.04411763,
+   0.04411763,
+   0.101960786
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shine01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.30368677,
+   0.7324118,
+   0.9925373,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "shine02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.13232346,
+   0.8777354,
+   0.98507464,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "sickle_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/sickle_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "sword_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/floor_01_F.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.62352943
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "sword_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_09.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.62352943
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "sword_03": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_04.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.9264706,
+   0.95131844,
+   1.0,
+   0.1254902
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "sword_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/Mc_sword_shieldstrike_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.23529412
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "sword_05": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/chongjibo17_05_.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   0.1764706
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "sword_m": {
+  "shader": "COL_2S",
+  "main": {
+   "path": "res://Assets/Texture2D/sword_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": true,
+  "mul": 1.0
+ },
+ "weapon_067": {
+  "shader": "2COL_2TEX_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/weapon_067_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "wine_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_81.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.98507464,
+   0.4784002,
+   0.4190243,
+   0.2509804
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "wine_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_83.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "wine_03_L": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/attack_up_06.png",
+   "st": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.12029404,
+   0.3744257,
+   0.80597013,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "wing_02": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_06.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.0,
+   0.8741257,
+   1.0,
+   0.2509804
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level03-level03_4": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_4_b.png",
+   "st": [
+    20.0,
+    20.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level01-level01_6": {
+  "shader": "COL_DO_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_6.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level02-level02_8": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_3.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level02-level02_7": {
+  "shader": "COL_DO_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_15.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level01-level01_3": {
+  "shader": "COL_LM_DO_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_3.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level01-level01_7": {
+  "shader": "COL_DO_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_15.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "Energy_shield_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.07819112,
+   0.80597013,
+   0.28685507,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level02-level02_3": {
+  "shader": "COL_LM_DO_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_3.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level03-level03_1": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "zhadan_electricity_03": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/add hp_03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.13927336,
+   0.38749558,
+   0.6764706,
+   0.40392157
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "zhadan_electricity_01": {
+  "shader": "ABAA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/shield_scense_keep_01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.21983135,
+   0.4817937,
+   0.78676474,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level02-level02_6": {
+  "shader": "COL_DO_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_6.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level01-level01_8": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_3.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level03-level03_7": {
+  "shader": "COL_DO_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_cliff_15.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "zhadan_m": {
+  "shader": "COL",
+  "main": {
+   "path": "res://Assets/Texture2D/zhadan_m.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 1.0
+ },
+ "CoM_Halo_Arena_level03-level03_8": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_3.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level01-level01_1": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level03-level03_2": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_2.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level03-level03_6": {
+  "shader": "COL_DO_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_6.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level02-level02_1": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_1.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.5882353,
+   0.5882353,
+   0.5882353,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level02-level02_4": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_4_b.png",
+   "st": [
+    20.0,
+    20.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level02-level02_2": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_2.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level02.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "Energy_shield_02": {
+  "shader": "AAAB_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_110.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.08019604,
+   0.5970149,
+   0.11995136,
+   0.28627452
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level01-level01_4": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_4_b.png",
+   "st": [
+    20.0,
+    20.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "zhadan_Beam_01": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_91_H.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.11894465,
+   0.2949826,
+   0.8088235,
+   0.27058825
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level03-level03_3": {
+  "shader": "COL_LM_DO_2S_AB",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_3.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level03.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ },
+ "CoM_Halo_Arena_level01-level01_2": {
+  "shader": "COL_LM_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_2.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": {
+   "path": "res://Assets/Texture2D/CoM_Halo_Arena_lightingmap_level01.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "color": [
+   0.588,
+   0.588,
+   0.588,
+   1.0
+  ],
+  "mode": "opaque",
+  "cull_off": false,
+  "mul": 2.0
+ },
+ "Energy_shield_04": {
+  "shader": "AA_COL_DO",
+  "main": {
+   "path": "res://Assets/Texture2D/halo_54.png",
+   "st": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "lm": null,
+  "color": [
+   0.1247494,
+   0.47761196,
+   0.29994684,
+   0.09803922
+  ],
+  "mode": "add",
+  "cull_off": true,
+  "mul": 2.0
+ }
+}

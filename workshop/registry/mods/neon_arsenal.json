@@ -1,0 +1,30 @@
+{
+  "id": "neon_arsenal",
+  "name": "Neon Arsenal",
+  "summary": "Two neon weapons and a light suit with a brighter shield.",
+  "authors": [
+    "CoMI Mod SDK"
+  ],
+  "type": "content",
+  "description": "Content example: two new weapons and a suit built on original rows, a tuned rifle, a loading-screen tip file and an icon of its own. No code.",
+  "license": "CC0-1.0",
+  "tags": [
+    "weapons",
+    "armour",
+    "example"
+  ],
+  "icon": "https://raw.githubusercontent.com/Hm589158/CoMI-Mod-Registry/main/icons/neon_arsenal.png",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-08",
+      "game_version": ">=0.19",
+      "api_version": "^1",
+      "url": "https://raw.githubusercontent.com/Hm589158/CoMI-Mod-Registry/main/packages/neon_arsenal-1.0.0.zip",
+      "sha256": "02065719c1963cf317abe1b902cfc8c80734d38d42bf35f65e4b699170733120",
+      "size": 3413,
+      "format": "zip",
+      "changelog": "First release on the Workshop."
+    }
+  ]
+}

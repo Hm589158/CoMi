@@ -1,0 +1,15 @@
+{
+  "manifest_version": 1,
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "version": "1.0.0",
+  "type": "data",
+  "description": "A data mod: new and changed entries of the game's tables, from JSON. No code.",
+  "authors": ["You"],
+  "license": "CC0-1.0",
+  "game_version": "{{game_min}}",
+  "api_version": "{{api}}",
+  "data": ["content.json"],
+  "network": "content",
+  "tags": ["weapons"]
+}

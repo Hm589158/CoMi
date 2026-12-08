@@ -1,0 +1,19 @@
+{
+  "manifest_version": 1,
+  "id": "veteran_ranks",
+  "name": "Veteran Ranks",
+  "version": "1.1.0",
+  "type": "script",
+  "description": "Progression example: ranks earned by kills over all your matches. Each rank pays crystals once and adds 5% experience. Its own save, migrated from version 1.0. Runs code: you must trust it.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "MIT",
+  "game_version": ">=0.19",
+  "api_version": "^1",
+  "entry": "main.gd",
+  "save_version": 2,
+  "network": "client",
+  "settings": [
+    {"key": "exp_per_rank", "type": "float", "default": 0.05, "min": 0.0, "max": 0.2, "step": 0.01, "label": "Extra experience per rank"}
+  ],
+  "tags": ["progression", "example"]
+}

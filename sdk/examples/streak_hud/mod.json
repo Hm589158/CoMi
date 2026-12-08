@@ -1,0 +1,20 @@
+{
+  "manifest_version": 1,
+  "id": "streak_hud",
+  "name": "Streak HUD",
+  "version": "1.0.0",
+  "type": "script",
+  "description": "UI example: a small panel in matches with your current kill streak and your best one. Only on your screen. Runs code: you must trust it.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "MIT",
+  "game_version": ">=0.19",
+  "api_version": "^1",
+  "entry": "main.gd",
+  "network": "client",
+  "settings": [
+    {"key": "corner", "type": "enum", "options": ["top_center", "top_left", "top_right"], "default": "top_center", "label": "Position"},
+    {"key": "color", "type": "color", "default": "#ffd24aff", "label": "Text colour"},
+    {"key": "show_best", "type": "bool", "default": true, "label": "Show best streak"}
+  ],
+  "tags": ["ui", "hud", "example"]
+}
