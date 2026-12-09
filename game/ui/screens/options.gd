@@ -2,8 +2,6 @@ extends Screen
 ## Original OptionUI: sound / music toggles, change name, credits, keyboard help.
 
 var _name_edit: LineEdit
-var _developer_option: Control
-var _developer_toggle: CheckButton
 var _graphics_option: Control
 const GRAPHICS_DESC := {"auto": "Sharpness adapts to hold %d FPS", "low": "Fastest: 540p 3D, no AA, fewer effects",
 	"medium": "Balanced: 720p 3D, 2x AA", "high": "Sharpest: 1080p 3D, 4x AA, every effect"}
@@ -17,12 +15,6 @@ func _ready() -> void:
 	for p in ["Button_Country", "Image_Country", "SelectStage1", "SelectStage2"]:
 		view.show_node(view.find_path("Panel - SetNameAndCountry/" + p), false)
 	_refresh_toggles()
-	_developer_option = preload("res://game/ui/developer_option.tscn").instantiate()
-	view.node(view.find_path("Panel - Buttons")).add_child(_developer_option)
-	_developer_toggle = _developer_option.get_node("Content/Toggle")
-	_developer_toggle.toggled.connect(Profile.set_developer_mode)
-	Profile.changed.connect(_refresh_developer_mode)
-	_refresh_developer_mode()
 	# G16/G21: graphics quality, frame rate and the FPS readout (Perf autoload), a port addition on
 	# the free right side of the screen
 	_graphics_option = preload("res://game/ui/graphics_option.tscn").instantiate()
@@ -48,9 +40,6 @@ func _refresh_graphics() -> void:
 	var desc: String = GRAPHICS_DESC.get(Perf.mode, "")
 	if Perf.mode == "auto": desc = desc % fps
 	_graphics_option.get_node("Content/Description").text = desc
-
-func _refresh_developer_mode() -> void:
-	_developer_toggle.set_pressed_no_signal(Profile.developer_mode)
 
 func _refresh_toggles() -> void:
 	view.set_sprite(view.find_path("Button_Sound/SoundStatus"), "OptionUI", "O" if Game.settings.get("sound", true) else "X")
