@@ -1,11 +1,13 @@
 extends SceneTree
 ## G22: the original PreStartUI intro (Halo_PreStartUI.cs).
 ##  - the game starts on it and plays the original movie with its own sound;
-##  - a touch skips it (CancelOnInput) to the title; the lobby switches to Mus_menu;
+##  - a touch skips it (CancelOnInput) to the title; the lobby is silent (no menu music);
 ##  - the movie playing to its end also leads to the title;
 ##  - without the movie file the game goes straight to the title.
 ## The intro music (Mus_intro, after the movie and on the title) was removed from this public
 ## repository at the owner's request: the intro still asks for it, finds nothing and stays silent.
+## The menu music (Mus_menu, with the unused Mus_shop and Mus_living) was removed the same way: the
+## menus stop whatever plays (the end screen's win or lose music) and play nothing.
 ##   godot --headless --path . --script tools/intro_test.gd
 const PROBE := "res://tools/fixtures/intro_probe.ogv"   # a 1.2 s stand-in clip
 var failures := 0
@@ -47,10 +49,23 @@ func _init() -> void:
 	root.push_input(up)   # the skipping finger lifts on the title: no TAP TO START
 	for i in 3: await process_frame
 	check(current_scene.scene_file_path == "res://game/ui/screens/title.tscn", "lifting that finger does not start the game")
+	check(Sfx.stream("Mus_menu") == null and Sfx.stream("Mus_shop") == null and Sfx.stream("Mus_living") == null, "the menu music is not in this repository (removed)")
+	game.play_music("Mus_win")   # the end screen's music, as before going back to the menus
+	check(game._music and game._music.playing, "the end screen's music plays")
 	game.goto("lobby")
 	await scene_changed
 	for i in 3: await process_frame
-	check(game._music_family == "Mus_menu", "the lobby switches to the menu music")
+	check(game._music_family == "" and not game._music.playing, "the lobby stops it and plays no music")
+	# the lucky wheel is gone: no FREE badge, and the EVENT card says it needs the online server
+	var lobby = current_scene
+	check(lobby.find_child("WheelFree", true, false) == null and not ResourceLoader.exists("res://game/ui/screens/wheel.tscn"), "no lucky wheel (screen or FREE badge)")
+	lobby._on_click("Button_Event", lobby.view.find_path("Button_Event"))
+	var pop: NPopup = null
+	for c in lobby.get_children():
+		if c is NPopup: pop = c
+	var desc = pop.widgets.get(pop.find_path("CommonPopPanel/Label_Desc")) if pop else null
+	check(desc != null and "online server" in str(desc.text) and lobby == current_scene, "EVENT says it needs the online server, and stays on the map")
+	if pop: pop.free()
 
 	# the movie ends by itself
 	game.stop_music()

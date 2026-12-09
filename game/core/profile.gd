@@ -846,151 +846,6 @@ func apply_zombies(survived: int, k: int, reached: int) -> Dictionary:
 	_save_changed()
 	return {"gold": int(r.gold), "exp": int(r.exp), "crystal": int(r.crystal), "levels": ups, "best": best}
 
-# ---------------------------------------------------------------- G23 lucky wheel (port addition)
-## A daily prize wheel the owner asked for. The original's prize draws were seasonal stocking
-## lotteries (HalloweenGiftUI / ChristmasGiftUI, LotteryCfg normal + IsRare, 30 crystals a draw, the
-## UI_bonus_spin_lp roulette sound); this one is a wheel with one free spin a day, then
-## WHEEL_SPIN_CRYSTAL crystals a spin.
-## Eight slots in five tiers (WHEEL_LAYOUT); a slot's chance is its tier weight over the total, so
-## common 25.9 % each, uncommon 15.5 %, rare 6.9 %, epic 2.6 %, legendary 0.9 %.
-## Item tiers rank shop items by their worth in gold (item_value, prop_value): rare up to
-## WHEEL_RARE_MAX, epic up to WHEEL_EPIC_MAX, legendary above it and every hero. The slots are drawn
-## once a day (seeded by the date); an item the player owns leaves the wheel for another unowned
-## item of its tier, or for the tier's currency prize once the tier is all owned.
-## Economy: with every item owned a paid spin returns about 1340 gold of currency for 1500 (5
-## crystals at the BANK rate), 1.25 crystals of it, so spinning never farms the bank (wheel_test).
-const WHEEL_SPIN_CRYSTAL := 5
-const WHEEL_TIERS := ["legendary", "epic", "rare", "uncommon", "common"]
-const WHEEL_WEIGHT := {"common": 30, "uncommon": 18, "rare": 8, "epic": 3, "legendary": 1}
-const WHEEL_LAYOUT := ["common", "rare", "uncommon", "epic", "common", "rare", "uncommon", "legendary"]
-const WHEEL_CURRENCY := {
-	"common": [["gold", 300], ["gold", 500], ["gold", 800]],
-	"uncommon": [["gold", 1500], ["crystal", 3]],
-	"rare": [["gold", 2500], ["crystal", 6]],
-	"epic": [["crystal", 15], ["obsidian", 2]],
-	"legendary": [["crystal", 40], ["obsidian", 5]],
-}
-const WHEEL_ITEM_TIERS := ["rare", "epic", "legendary"]
-const WHEEL_RARE_MAX := 10000
-const WHEEL_EPIC_MAX := 50000
-const OBSIDIAN_GOLD := 6000   # BANK: 100 crystals -> 5 obsidian, 20 crystals x CRYSTAL_GOLD
-var wheel_day := ""           # the day today's slots were drawn for
-var wheel_slots := []         # [{tier, kind: weapon|avatar|prop|hero|gold|crystal|obsidian, id, amount}]
-var wheel_free_day := ""      # the day the free spin was used
-var wheel_spins := 0
-var wheel_date_override := ""   # tests: pretend today is this date
-
-func wheel_date() -> String:
-	return wheel_date_override if wheel_date_override != "" else Time.get_date_string_from_system()
-
-## An accessory's worth in gold (its price; crystals and obsidian at the BANK rates).
-func prop_value(t: String) -> int:
-	var p := prop_price(t)
-	return int(p[0]) + int(p[1]) * CRYSTAL_GOLD + price_obsidian(p) * OBSIDIAN_GOLD
-
-static func wheel_tier_of(value: int) -> String:
-	if value <= WHEEL_RARE_MAX: return "rare"
-	return "epic" if value <= WHEEL_EPIC_MAX else "legendary"
-
-func wheel_slot_owned(s: Dictionary) -> bool:
-	match str(s.get("kind", "")):
-		"weapon": return weapons.has(s.id)
-		"avatar": return avatars.has(s.id)
-		"prop": return props.has(s.id)
-		"hero": return professions.has(s.id)
-	return false
-
-## Unowned items of an item tier: [{kind, id}] in the configs' order (stable for the daily seed).
-func wheel_pool(tier: String) -> Array:
-	var out := []
-	if not tier in WHEEL_ITEM_TIERS: return out
-	for id in shop_weapons():
-		if not weapons.has(id) and wheel_tier_of(item_value(id)) == tier: out.append({"kind": "weapon", "id": id})
-	for id in shop_avatars():
-		if not avatars.has(id) and wheel_tier_of(item_value(id)) == tier: out.append({"kind": "avatar", "id": id})
-	for t in DB.PROPS:
-		if not props.has(t) and wheel_tier_of(prop_value(t)) == tier: out.append({"kind": "prop", "id": t})
-	if tier == "legendary":
-		for t in DB.PROFESSIONS:
-			if not professions.has(t): out.append({"kind": "hero", "id": t})
-	return out
-
-func wheel_chance(i: int) -> float:
-	var total := 0
-	for t in WHEEL_LAYOUT: total += int(WHEEL_WEIGHT[t])
-	return float(WHEEL_WEIGHT[WHEEL_LAYOUT[i]]) / total
-
-## Today's slots: drawn on the first look each day, owned items swapped out.
-func wheel_today() -> Array:
-	var today := wheel_date()
-	var dirty := false
-	if wheel_day != today or wheel_slots.size() != WHEEL_LAYOUT.size():
-		wheel_day = today
-		wheel_slots = []
-		wheel_slots.resize(WHEEL_LAYOUT.size())
-		dirty = true
-	for i in WHEEL_LAYOUT.size():
-		var s = wheel_slots[i]
-		if not s is Dictionary or s.is_empty() or wheel_slot_owned(s):
-			wheel_slots[i] = _wheel_draw(i)
-			dirty = true
-	if dirty: save_data()
-	return wheel_slots
-
-func _wheel_draw(i: int) -> Dictionary:
-	var tier: String = WHEEL_LAYOUT[i]
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("%s|%d|%d" % [wheel_day, i, wheel_spins])
-	var pool := wheel_pool(tier).filter(func(e):
-		for s in wheel_slots:
-			if s is Dictionary and s.get("kind", "") == e.kind and s.get("id", "") == e.id: return false
-		return true)
-	if not pool.is_empty():
-		var e: Dictionary = pool[rng.randi_range(0, pool.size() - 1)]
-		return {"tier": tier, "kind": e.kind, "id": e.id, "amount": 1}
-	var c: Array = WHEEL_CURRENCY[tier][rng.randi_range(0, WHEEL_CURRENCY[tier].size() - 1)]
-	return {"tier": tier, "kind": c[0], "id": "", "amount": int(c[1])}
-
-func wheel_free() -> bool:
-	return wheel_free_day != wheel_date()
-
-func wheel_can_spin() -> bool:
-	return wheel_free() or crystal >= WHEEL_SPIN_CRYSTAL
-
-## Spins the wheel: the free spin of the day first, then WHEEL_SPIN_CRYSTAL crystals. `pick` forces
-## the slot (tests). Returns {index, prize, slots (as they stood for the spin), free} or {error}.
-func wheel_spin(pick := -1) -> Dictionary:
-	var slots: Array = wheel_today().duplicate(true)
-	var free := wheel_free()
-	if not free and crystal < WHEEL_SPIN_CRYSTAL: return {"error": "Not enough crystals"}
-	if free: wheel_free_day = wheel_date()
-	else: crystal -= WHEEL_SPIN_CRYSTAL
-	var i := pick if pick >= 0 and pick < slots.size() else _wheel_roll()
-	var prize: Dictionary = slots[i]
-	_wheel_grant(prize)
-	wheel_spins += 1
-	_save_changed()
-	return {"index": i, "prize": prize, "slots": slots, "free": free}
-
-func _wheel_roll() -> int:
-	var total := 0
-	for t in WHEEL_LAYOUT: total += int(WHEEL_WEIGHT[t])
-	var r := randi_range(1, total)
-	for i in WHEEL_LAYOUT.size():
-		r -= int(WHEEL_WEIGHT[WHEEL_LAYOUT[i]])
-		if r <= 0: return i
-	return 0
-
-func _wheel_grant(s: Dictionary) -> void:
-	match str(s.kind):
-		"weapon": weapons[s.id] = 1
-		"avatar": avatars[s.id] = 1
-		"prop": props[s.id] = 1
-		"hero": professions[s.id] = {"a": 0, "w": 0}
-		"gold": gold += int(s.amount)
-		"crystal": crystal += int(s.amount)
-		"obsidian": obsidian += int(s.amount)
-
 func kd() -> String:
 	return "%.2f" % (float(kills) / maxi(1, deaths))
 
@@ -1018,7 +873,7 @@ func save_data() -> void:
 	for k in ["gold", "crystal", "obsidian", "level", "exp", "weapons", "avatars", "equip", "avatar",
 			"slot_unlocked", "kills", "deaths", "wins", "matches", "player_name",
 			"train_day", "train_runs", "train_best", "skills", "skill_equip", "skill_slot2", "talents", "evolve", "bought_talent_points", "professions", "hero_sets", "hero_set2", "battle_set", "props", "prop_sets", "bomb_guide_times", "mode_tasks", "daily_day", "bot_form", "challenge_day", "challenge_wins",
-			"wheel_day", "wheel_slots", "wheel_free_day", "wheel_spins", "zombie_best", "zombie_overlord", "parked"]:
+			"zombie_best", "zombie_overlord", "parked"]:
 		cf.set_value("p", k, get(k))
 	cf.save(PATH)
 
@@ -1038,7 +893,7 @@ func load_data() -> void:
 	for k in ["gold", "crystal", "obsidian", "level", "exp", "weapons", "avatars", "equip", "avatar",
 			"slot_unlocked", "kills", "deaths", "wins", "matches", "player_name",
 			"train_day", "train_runs", "train_best", "skills", "skill_equip", "skill_slot2", "talents", "evolve", "bought_talent_points", "professions", "hero_sets", "hero_set2", "battle_set", "props", "prop_sets", "bomb_guide_times", "mode_tasks", "daily_day", "bot_form", "challenge_day", "challenge_wins",
-			"wheel_day", "wheel_slots", "wheel_free_day", "wheel_spins", "zombie_best", "zombie_overlord", "parked"]:
+			"zombie_best", "zombie_overlord", "parked"]:
 		set(k, cf.get_value("p", k, get(k)))
 	_level_seen = level
 	var from_version := int(cf.get_value("meta", "save_version", 1))
@@ -1061,6 +916,5 @@ func reset() -> void:
 	talents = {}; evolve = {}; bought_talent_points = 0
 	professions = {}; hero_sets = [{"prof": "", "skill": ""}, {"prof": "", "skill": ""}]; hero_set2 = false; battle_set = 0
 	props = {}; prop_sets = [[], [], []]
-	wheel_day = ""; wheel_slots = []; wheel_free_day = ""; wheel_spins = 0
 	load_data()
 	changed.emit()

@@ -56,9 +56,6 @@ func _init() -> void:
 	check(absf(cr.position.y - br.position.y) < 2.0 and cr.position.x > br.end.x and cr.position.x - br.end.x < br.size.x * 0.6, "...beside BASE, in its row (%s vs %s)" % [cr, br])
 	check(lobby.mods_badge() == "!" and lobby._mods_badge != null and lobby._mods_badge.text == "!", "...with a \"!\" badge while a code mod waits for trust")
 	check(lobby._mods_badge.get_global_rect().intersects(cr), "...the badge sits on the card (%s)" % lobby._mods_badge.get_global_rect())
-	if lobby._badge:   # the EVENT card's FREE badge was mirrored off its card in Arabic too
-		var er: Rect2 = (lobby.view.widgets[lobby.view.find_path("MainMap/MainGroup/Button_Event") + "/Background"] as Control).get_global_rect()
-		check(lobby._badge.get_global_rect().intersects(er), "the EVENT card's FREE badge sits on its card")
 	await _shot("1_map_card")
 	lobby._on_click(lobby.MODS_CARD, card)
 	for i in 10: await process_frame

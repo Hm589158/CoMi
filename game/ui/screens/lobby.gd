@@ -45,45 +45,10 @@ func _ready() -> void:
 	var img := view.find_path("Middle_Task/Image_Middle_MapImg")
 	if img != "": view.add_hit(img, Vector2(view.data[img].widget.w, view.data[img].widget.h))
 	view.show_node(view.find_path("MapPopPanel/TaskInfo"), false)   # shown per mode in _show_map_pop
-	_wheel_badge()
 	_mods_card()
 	if Game.has_meta("open_submap"):
 		Game.remove_meta("open_submap")
 		_show_sub(true)
-
-## G23: a pulsing FREE starburst (ShopUI "Free") on the EVENT card while today's free spin is unused.
-var _badge: TextureRect
-
-func _wheel_badge() -> void:
-	var card := view.find_path("Button_Event")
-	if card == "" or not Profile.wheel_free(): return
-	_badge = TextureRect.new()
-	_badge.layout_direction = Control.LAYOUT_DIRECTION_LTR   # before placing it: Arabic mirrors inherited controls
-	_badge.name = "WheelFree"
-	_badge.texture = NGUIView.sprite_tex("ShopUI", "Free")
-	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_badge.z_as_relative = false
-	_badge.z_index = 1900   # over the card's widgets (absolute z from NGUIView), under pop-ups (3000)
-	_badge.size = Vector2(73, 75)
-	_badge.pivot_offset = _badge.size * 0.5
-	_badge.position = Vector2(62, -112)
-	var l := Label.new()
-	l.layout_direction = Control.LAYOUT_DIRECTION_LTR
-	l.text = "FREE"
-	l.add_theme_font_override("font", NGUIView.font("res://game/ui/fonts/BN Elements.ttf"))
-	l.add_theme_font_size_override("font_size", 17)
-	l.add_theme_color_override("font_outline_color", Color(0.02, 0.15, 0.3))
-	l.add_theme_constant_override("outline_size", 5)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.rotation = -0.2
-	l.size = _badge.size
-	l.pivot_offset = l.size * 0.5
-	_badge.add_child(l)
-	view.node(card).add_child(_badge)
-	var tw := _badge.create_tween().set_loops()
-	tw.tween_property(_badge, "scale", Vector2(1.12, 1.12), 0.5).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_badge, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_SINE)
 
 ## Modding: the MODS card in the original's empty event slot beside BASE (Button_Halloween, hidden in
 ## the original), with the port's card art (tools/gen_mods_card.gd) and a badge when the mods need
@@ -319,10 +284,9 @@ func _on_click(name: String, path: String) -> void:
 		"Button_OK":
 			if path.contains("MapPopPanel"): _start()
 		"Button_Cancel": view.show_node(view.find_path("MapPopPanel"), false)
-		"Button_Event": Game.goto("wheel")   # G23: the lucky wheel
 		MODS_CARD: Game.goto("mods")   # modding: the Mod Manager
 		"Button_SearchRoom": Game.goto("lan")   # N1: LAN play
-		"Button_Guild", "Button_TeamBattle", "Button_Glory", "Button_Mail", "Button_Support", "Button_KamcordVideo":
+		"Button_Event", "Button_Guild", "Button_TeamBattle", "Button_Glory", "Button_Mail", "Button_Support", "Button_KamcordVideo":
 			offline_only(view.data[path].name.trim_prefix("Button_"))
 		"Button":
 			match owner:
