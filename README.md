@@ -1,76 +1,76 @@
-# CoMI — Call of Mini Infinity, Godot port
+# Call of Mini Infinity — Godot Port
 
-An offline port of **Call of Mini Infinity** (Unity 5.4, Triniti) to **Godot 4.7.2** in typed
-GDScript: matches against bots in Team Deathmatch, Duel, Shooting Range, King of the Hill and Drop
-the Bomb, on the original maps, characters, weapons and sounds. Android (arm64, Vulkan Mobile) and PC.
+[![Android APK](https://github.com/Hm589158/CoMi/actions/workflows/android-apk.yml/badge.svg?branch=main)](https://github.com/Hm589158/CoMi/actions/workflows/android-apk.yml)
+[![Release](https://img.shields.io/github/v/release/Hm589158/CoMi?label=download)](https://github.com/Hm589158/CoMi/releases/latest)
 
-New modes come as mods from the Workshop (MAP > MODS > WORKSHOP), starting with **Zombies
-Survival**, whose source and package are in
-[CoMI-Mod-Registry](https://github.com/Hm589158/CoMI-Mod-Registry/tree/main/sources/comi_zombies).
+An offline port of **Call of Mini Infinity** to **Godot 4.7.2**, written in typed GDScript.
+It keeps the original maps, characters, weapons and sounds, and runs on Android and PC.
 
-Arabic notes, the project log and design decisions are in [README_AR.md](README_AR.md).
+## Download
 
-## Run it
+**[Download the latest Android APK](https://github.com/Hm589158/CoMi/releases/latest)**: open the
+release page and install the `.apk` file under **Assets** (arm64 devices; allow installs from unknown
+sources if Android asks).
+
+A new build is published to that release automatically after every change to `main`.
+
+## Features
+
+- **Game modes:** Team Deathmatch, Duel, Shooting Range, King of the Hill and Drop the Bomb, against bots.
+- **Progression:** weapons, armour, heroes, skills, talents and accessories, each with upgrade levels.
+- **Offline first:** no account or server needed; local network (LAN) rooms for playing together.
+- **Mods and Workshop:** browse, install and apply mods in game, with no restart needed
+  (**MAP → MODS → WORKSHOP**).
+
+## Mods
+
+Mods are listed in the community registry,
+[CoMI-Mod-Registry](https://github.com/Hm589158/CoMI-Mod-Registry). Official mods:
+
+| Mod | Description |
+| --- | --- |
+| **Zombies Survival** | Wave survival against the undead, with perks, squad bots and LAN co-op. |
+| **Max Everything** | Unlocks and maxes all items, skills, talents and levels, and sets currencies to 999,999. |
+
+To make your own mod, start with the [Mod SDK](sdk/README.md) and the
+[Workshop guide](sdk/WORKSHOP_GUIDE.md).
+
+## Build from source
 
 1. Install [Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/) (standard build).
-2. Open `project.godot`, or run from the command line:
+2. Clone this repository and open `project.godot` in Godot, or run:
 
+   ```sh
+   godot --headless --path . --import   # first import
+   godot --path .                       # run the game
    ```
-   godot --path .                     # the game
-   godot --headless --path . --import # first import, e.g. on CI
-   ```
 
-3. Android APKs: the `Android APK` workflow builds the APK on every push to `main` and publishes
-   it as the `latest` release. Export presets are in `export_presets.cfg`.
-
-## Modding and the Workshop
-
-| | |
-| --- | --- |
-| [sdk/](sdk/) | The Mod SDK (its own Godot project): templates, examples, API reference, CLI, Mod Creator panel. Start with [sdk/README.md](sdk/README.md). |
-| [sdk/WORKSHOP_GUIDE.md](sdk/WORKSHOP_GUIDE.md) | Publish and update a mod on the community Workshop. |
-| [docs/modding/](docs/modding/) | The mod system's architecture, and the Workshop's design, security model and limits. |
-| [Hm589158/CoMI-Mod-Registry](https://github.com/Hm589158/CoMI-Mod-Registry) | The community registry the in-game Workshop reads. Its CI checks packages with this repository's SDK. |
-
-## Layout
-
-| Folder | What |
-| --- | --- |
-| `game/` | The port: core gameplay, bots, modes, UI screens (NGUI layouts rebuilt in Godot), data, networking (LAN), modding API. |
-| `Assets/` | The original game's assets, converted from the Unity project (meshes, materials, textures, animations, scenes, sounds). |
-| `addons/modkit/` | The mod runtime and the Workshop client. `addons/unidot_importer/` keeps only the one runtime script two converted maps use. |
-| `sdk/` | The Mod SDK. |
-| `workshop/registry/` | The template the community registry was made from. |
-| `tools/` | Tests, checks, the exported-build test, and generators that work on this project (the SDK generator, the mod exporter). |
-| `docs/` | Modding docs and QA notes. |
+3. Export presets for Android, Windows and Linux are in `export_presets.cfg`.
 
 ## Tests
 
-[AGENTS.md](AGENTS.md) §5 lists every test and what it covers. The usual quick set:
-
-```
-godot --headless --path . --script tools/check_scripts.gd     # every script compiles
-godot --headless --path . --script tools/regression_g46.gd    # core match regression
-godot --headless --path . --script tools/modkit_test.gd       # mod runtime
-godot --headless --path . --script tools/workshop_test.gd     # Workshop client
-tools/exported_build_test.sh godot                            # exported build, mods and Workshop inside it
+```sh
+godot --headless --path . --script tools/check_scripts.gd    # every script compiles
+godot --headless --path . --script tools/regression_g46.gd   # core match regression
+godot --headless --path . --script tools/modkit_test.gd      # mod runtime
+godot --headless --path . --script tools/workshop_test.gd    # Workshop client
 ```
 
-## What is not in this repository
+The full list is in [AGENTS.md](AGENTS.md).
 
-This public repository was made from the owner's private development repository, with a new history.
-It does not hold the following, which stay private:
-- the Unity recovery kit (the decompiled original project, its C# and configs, the original APK files);
-- the Unity conversion tools that read it (Unidot import, data / FX / material / animation / map extractors);
-- the QA screenshot archive.
+## Project layout
 
-The converted results those tools produced (`Assets/`, `game/data/`) are here, and are what the game uses.
+| Folder | Contents |
+| --- | --- |
+| `game/` | Gameplay, bots, modes, UI screens, data, LAN networking and the modding API. |
+| `Assets/` | The original game's assets, converted from Unity. |
+| `addons/modkit/` | Mod runtime and Workshop client. |
+| `sdk/` | Mod SDK: templates, examples, API reference and CLI. |
+| `docs/` | Modding architecture and Workshop design. |
+| `tools/` | Tests and build tools. |
 
-## Rights and licences
+## Rights
 
-- **The original game's assets and texts** (in `Assets/`, the UI atlases, sounds, music, fonts and
-  configs) belong to the original game's rights holders. This project does not license them.
-- **The port's own code** (`game/`, `addons/modkit/`, `sdk/`, `tools/`): licence not chosen yet.
-- **Third-party code** keeps its own licence: Godot Engine is MIT; the Unidot runtime script is MIT (`addons/unidot_importer/LICENSE.txt`).
-
-[sdk/LICENSING.md](sdk/LICENSING.md) has the details, including what a mod may contain.
+The original game's assets, texts, music and fonts belong to their respective rights holders and are
+not licensed by this project. Third-party code keeps its own licence (Godot Engine: MIT). See
+[sdk/LICENSING.md](sdk/LICENSING.md) for details, including what a mod may contain.
