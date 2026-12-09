@@ -74,8 +74,22 @@ jobs:
         run: |
           set -e
           if [ -n "$ANDROID_KEYSTORE_B64" ]; then
-            echo "$ANDROID_KEYSTORE_B64" | base64 -d > ~/debug.keystore
+            printf '%s' "$ANDROID_KEYSTORE_B64" | tr -d ' \r\n\t' | base64 -d > ~/debug.keystore \
+              || { echo "::error::ANDROID_KEYSTORE_B64 is not valid base64"; exit 1; }
+            # a value encoded twice (the base64 of a base64 text file) decodes to base64 text: once more
+            if python3 -c "import re,sys; sys.exit(0 if re.fullmatch(rb'[A-Za-z0-9+/=\s]+', open(sys.argv[1],'rb').read()) else 1)" ~/debug.keystore; then
+              tr -d ' \r\n\t' < ~/debug.keystore | base64 -d > ~/ks.tmp && mv ~/ks.tmp ~/debug.keystore
+              echo "::warning::ANDROID_KEYSTORE_B64 was base64-encoded twice; decoded it twice"
+            fi
+            # fail here with the reason, not deep inside the export (the file's type and size only, never its content)
+            if ! keytool -list -keystore ~/debug.keystore -storepass android -alias androiddebugkey > ks.log 2>&1; then
+              echo "::error::ANDROID_KEYSTORE_B64 is not a keystore holding the alias androiddebugkey with the password android"
+              echo "decoded file: $(stat -c %s ~/debug.keystore) bytes, $(file -b ~/debug.keystore)"
+              grep -m3 -i "exception\|error\|incorrect\|does not exist" ks.log || true
+              exit 1
+            fi
             echo "signing with the fixed key from the ANDROID_KEYSTORE_B64 secret"
+            keytool -list -v -keystore ~/debug.keystore -storepass android -alias androiddebugkey | grep -m1 "SHA256:" || true
           else
             echo "::warning::ANDROID_KEYSTORE_B64 is not set: this APK gets a new key and cannot update an installed one"
             keytool -genkeypair -keystore ~/debug.keystore -storepass android -alias androiddebugkey -keypass android \
