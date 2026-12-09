@@ -2,6 +2,7 @@ extends SceneTree
 ## G22: the original PreStartUI intro (Halo_PreStartUI.cs).
 ##  - the game starts on it and plays the original movie with its own sound;
 ##  - a touch skips it (CancelOnInput) to the title; the lobby is silent (no menu music);
+##  - the lobby's rank badge follows the player level (one BP badge every two levels);
 ##  - the movie playing to its end also leads to the title;
 ##  - without the movie file the game goes straight to the title.
 ## The intro music (Mus_intro, after the movie and on the title) was removed from this public
@@ -56,6 +57,18 @@ func _init() -> void:
 	await scene_changed
 	for i in 3: await process_frame
 	check(game._music_family == "" and not game._music.playing, "the lobby stops it and plays no music")
+	# the rank badge follows the level (the layout's fixed icon13_3 is replaced)
+	var prof = root.get_node("Profile")
+	var bp: String = current_scene.view.find_path("Image_Top_BP")
+	var badge_of := func(lv: int) -> bool:
+		prof.level = lv
+		prof.changed.emit()
+		var w = current_scene.view.widgets.get(bp)
+		return w != null and w.texture == NGUIView.sprite_tex("BP", prof.rank_icon(lv))
+	check(prof.rank_icon(1) == "icon1_1" and prof.rank_icon(2) == "icon1_1" and prof.rank_icon(3) == "icon2_1"
+		and prof.rank_icon(20) == "icon10_2" and prof.rank_icon(29) == "icon15_3" and prof.rank_icon(31) == "icon15_3",
+		"one rank badge every two levels, 1-2 -> icon1_1 ... 29-31 -> icon15_3")
+	check(bp != "" and badge_of.call(1) and badge_of.call(3) and badge_of.call(31), "the lobby badge changes when the level changes")
 	# the lucky wheel is gone: no FREE badge, and the EVENT card says it needs the online server
 	var lobby = current_scene
 	check(lobby.find_child("WheelFree", true, false) == null and not ResourceLoader.exists("res://game/ui/screens/wheel.tscn"), "no lucky wheel (screen or FREE badge)")

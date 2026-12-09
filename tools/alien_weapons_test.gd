@@ -1,5 +1,6 @@
 extends SceneTree
-## BEAM BAY (WeaponEnemy060), COURTROOM (WeaponEnemy053) and Candy Cane (OnCandyKnifeShoot).
+## BEAM BAY (WeaponEnemy060), COURTROOM (WeaponEnemy053), Candy Cane (OnCandyKnifeShoot) and the
+## Imp Handcannon's hold-to-charge, release-to-fire shot (WeaponEnemy052).
 ##   godot --headless --path . --script tools/alien_weapons_test.gd
 ##   (or Vulkan: ... --script tools/alien_weapons_test.gd -- ar log/QA_FX/ for screenshots)
 var failures := 0
@@ -146,6 +147,45 @@ func _init() -> void:
 	var dmg: float = hp2 - e.hp
 	var base_dmg := float(w.data.AttrDMG)
 	check(dmg > base_dmg * 0.7 * 0.7 and dmg < base_dmg * 0.7 * 1.3 * 1.75, "Candy Cane: the candy hits the enemy 9 m away for ~70 %% damage (%.0f)" % dmg)
+
+	# ---------------------------------------------------------------- Imp Handcannon
+	await equip("weapon_064")
+	w = p.weapon
+	check(w.gather_time > 0.0 and not w.is_auto(), "Handcannon: a hold-to-charge weapon (the controllers pass the held trigger)")
+	var up: float = w.upgrade_mul
+	check(is_equal_approx(w.cannon_bonus(0.4), 0.0) and is_equal_approx(w.cannon_bonus(1.2), 180.0 * up) and is_equal_approx(w.cannon_bonus(9.0), 450.0 * up),
+		"Handcannon: +90 damage per full 0.5 s held, at most 5 steps (AttrDMGEx)")
+	check(w.cannon_bullet(0.5) == "Weapon_052_Bullet_S" and w.cannon_bullet(1.5) == "Weapon_052_Bullet_M" and w.cannon_bullet(2.5) == "Weapon_052_Bullet_B",
+		"Handcannon: small, medium and big bullets by charge time")
+	revive_enemy(base + fwd * 60.0 + Vector3(0, -50, 0))
+	aim(p.eye() + fwd * 20.0)
+	var cb := func(): return p.world.find_children("*", "Projectile", true, false).filter(func(c): return c.weapon_id == "weapon_064")
+	var n0: int = cb.call().size()
+	var ammo0: int = w.ammo
+	await hold(0.6)
+	check(w.charging and cb.call().size() == n0 and w.ammo == ammo0, "Handcannon: holding the trigger charges without firing")
+	check(is_instance_valid(w._charge_fx) and str(w._charge_fx.get_meta("fx_key")).ends_with("#Building"), "Handcannon: the Building glow plays while charging")
+	await shot("handcannon_building.png")
+	await hold(2.1)
+	check(w.charging and is_instance_valid(w._charge_fx) and str(w._charge_fx.get_meta("fx_key")).ends_with("#StateKeeping"), "Handcannon: once full the StateKeeping glow replaces Building")
+	await shot("handcannon_full.png")
+	await hold(0.05, false)
+	var shots_b: Array = cb.call()
+	check(shots_b.size() == n0 + 1 and w.ammo == ammo0 - 1, "Handcannon: releasing fires exactly one bullet")
+	if shots_b.size() == n0 + 1:
+		var big = shots_b[-1]
+		check(big.fx_key == "weaponbullets/Weapon_052_Bullet_B", "Handcannon: a full charge fires the big bullet (%s)" % big.fx_key)
+		check(is_equal_approx(big.damage, float(w.data.AttrDMG) * up + 450.0 * up), "Handcannon: a full charge adds 5 x 90 damage (%.0f)" % big.damage)
+	check(not w.charging and w._charge_fx == null, "Handcannon: firing removes the charge glow")
+	await hold(0.6, false)
+	await hold(0.05)
+	await hold(0.05, false)
+	var shots_s: Array = cb.call()
+	check(shots_s.size() >= 1 and shots_s[-1].fx_key == "weaponbullets/Weapon_052_Bullet_S" and is_equal_approx(shots_s[-1].damage, float(w.data.AttrDMG) * up),
+		"Handcannon: a tap fires the small bullet for base damage")
+	await hold(0.6)
+	w.cancel()
+	check(not w.charging and w._charge_fx == null and not w.tick(0.0, false), "Handcannon: a cancelled charge does not fire and drops its glow")
 
 	for k in saved: game.settings.set(k, saved[k])
 	print("ALIEN WEAPONS TEST: %s (%d failures)" % ["PASS" if failures == 0 else "FAIL", failures])

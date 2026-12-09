@@ -85,7 +85,7 @@ godot --headless --path . --script tools/diagnostic_logger_test.gd
 godot --headless --path . --script tools/hero_skills_810_test.gd
 godot --headless --path . --script tools/hero_skills_7_test.gd
 godot --headless --path . --script tools/unity_fx_test.gd
-godot --headless --path . --script tools/alien_weapons_test.gd
+godot --headless --path . --script tools/alien_weapons_test.gd            # BEAM BAY, COURTROOM, Candy Cane, Imp Handcannon hold-to-charge (+90 per 0.5 s, S/M/B bullet, Building/StateKeeping glow)
 godot --headless --path . --script tools/props_test.gd
 godot --headless --path . --script tools/prop_effects_test.gd
 godot --headless --path . --script tools/top_currency_fit_test.gd
@@ -103,7 +103,7 @@ godot --headless --path . --script tools/legacy_anim_test.gd            # legacy
 godot --headless --path . --script tools/smooth_g19_test.gd            # physics interpolation, room frame/seats, preview size
 godot --headless --path . --script tools/hit_feel_g20_test.gd          # full-screen hit effect, hit camera roll, dead FOV
 godot --headless --path . --script tools/smooth_g21_test.gd           # per-frame camera, look latency, aim through the centre
-godot --headless --path . --script tools/intro_test.gd                 # original PreStartUI intro: movie (the intro music Mus_intro is not in this repository); tap to skip; the menus play no music (Mus_menu removed)
+godot --headless --path . --script tools/intro_test.gd                 # original PreStartUI intro: movie (the intro music Mus_intro is not in this repository); tap to skip; the menus play no music (Mus_menu removed); the top-bar rank badge follows the level (BP icon every two levels)
 godot --headless --path . --script tools/revive_fx_test.gd             # G24 original respawn effects: player chevron, revival ring for the spawn protection
 godot --headless --path . --script tools/train_test.gd                 # shooting range: targets, score, reward 150 + score/75, daily runs
 godot --headless --path . --script tools/modkit_test.gd               # Modding M2 core (addons/modkit): semver/ranges, manifests, resolver (deps, optional, conflicts, cycles, order), events, hooks (before/modify/replace/after, cancel, conditions, owners), registries (namespaces, patch layers, revert), folder/zip/pck packages, traversal/zip bomb/code in content, save store (migration, backups, downgrade read-only), manager (trust, failed mod undone, safe mode, sentinel, import/update/uninstall)

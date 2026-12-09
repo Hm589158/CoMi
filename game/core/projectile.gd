@@ -47,6 +47,7 @@ func snap() -> void:
 
 func launch(from: Vector3, direction: Vector3) -> void:
 	global_position = from
+	reset_physics_interpolation()   # placed, not moved: no interpolated frame from where it was added
 	dir = direction
 	_fx = UnityFX.create(fx_key) if fx_key != "" else null
 	if _fx:

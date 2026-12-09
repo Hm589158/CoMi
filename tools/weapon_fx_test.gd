@@ -112,6 +112,19 @@ func _init() -> void:
 			check(int(UnityFX.spawn_count.get("weaponbullets/" + cs[1], 0)) > 0 and (fx_nodes("/" + cs[1]).size() > 0 or p.world.find_children("*", "UnityTrail", true, false).size() > 0), wid + " shows its bullet " + cs[1])
 		if wid != "weapon_007":
 			check(fx_nodes("#GunFire").size() > 0, wid + " plays its GunFire particles")
+			# a gun's flames keep their cone: no emitter of an aimed GunFire sprays in every direction
+			var wild := []
+			for g in fx_nodes("#GunFire"):
+				for e in g.find_children("*", "CPUParticles3D", true, false):
+					var cone: bool = e.emission_shape in [CPUParticles3D.EMISSION_SHAPE_POINT, CPUParticles3D.EMISSION_SHAPE_RING]   # spheres spray by design
+					if cone and e.spread >= 179.0: wild.append(str(g.get_path_to(e)))
+			check(wild.is_empty(), wid + " GunFire flames follow the barrel (random direction on: %s)" % [wild])
+			# every trail starts at the gun, not at the map origin (one ribbon per shot, not two)
+			var mz: Vector3 = p.weapon.muzzle.global_position
+			var far := []
+			for tr in p.world.find_children("*", "UnityTrail", true, false):
+				if not tr._pts.is_empty() and tr._pts[0][0].distance_to(mz) > 6.0: far.append(tr._pts[0][0])
+			check(far.is_empty(), wid + " bullet trails start at the muzzle (%s)" % [far])
 		await shot("fx_%s_a.png" % wid)
 		var landed := false
 		for i in 30:   # projectiles (30-40 m/s) land within ~1 s

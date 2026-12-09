@@ -94,6 +94,8 @@ func refresh_top() -> void:
 	if view == null: return
 	if currency_strip: currency_strip.set_amounts(Profile.obsidian, Profile.gold, Profile.crystal)
 	_t("Label_Top_Level", "Lv %d" % Profile.level)
+	var badge := view.find_path("Image_Top_BP")   # the layout ships one fixed badge (icon13_3)
+	if badge != "": view.set_sprite(badge, "BP", Profile.rank_icon(Profile.level))
 	var bar := view.find_path("Slider_Top_Exp/Image_Top_Blood")
 	if bar != "": view.set_bar(bar, Profile.exp_fraction())
 
