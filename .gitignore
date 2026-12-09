@@ -34,3 +34,7 @@ log/*
 # Python caches
 __pycache__/
 *.pyc
+
+# A local working copy of a mod (Zombies: CoMI-Mod-Registry sources/comi_zombies). The game ships no
+# built-in mods; exports leave mods/ out too.
+/mods/

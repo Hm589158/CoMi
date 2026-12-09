@@ -4,9 +4,9 @@ An offline port of **Call of Mini Infinity** (Unity 5.4, Triniti) to **Godot 4.7
 GDScript: matches against bots in Team Deathmatch, Duel, Shooting Range, King of the Hill and Drop
 the Bomb, on the original maps, characters, weapons and sounds. Android (arm64, Vulkan Mobile) and PC.
 
-Two apps come from this one project:
-- **Classic**: the original game.
-- **Extended**: new modes, starting with Zombies Survival. Zombies is a built-in mod (`mods/comi_zombies/`).
+New modes come as mods from the Workshop (MAP > MODS > WORKSHOP), starting with **Zombies
+Survival**, whose source and package are in
+[CoMI-Mod-Registry](https://github.com/Hm589158/CoMI-Mod-Registry/tree/main/sources/comi_zombies).
 
 Arabic notes, the project log and design decisions are in [README_AR.md](README_AR.md).
 
@@ -20,8 +20,8 @@ Arabic notes, the project log and design decisions are in [README_AR.md](README_
    godot --headless --path . --import # first import, e.g. on CI
    ```
 
-3. Android APKs: the `Android APK` workflow builds both apps on every push to `main` and publishes
-   them as the `latest` release. Export presets are in `export_presets.cfg`.
+3. Android APKs: the `Android APK` workflow builds the APK on every push to `main` and publishes
+   it as the `latest` release. Export presets are in `export_presets.cfg`.
 
 ## Modding and the Workshop
 
@@ -38,11 +38,10 @@ Arabic notes, the project log and design decisions are in [README_AR.md](README_
 | --- | --- |
 | `game/` | The port: core gameplay, bots, modes, UI screens (NGUI layouts rebuilt in Godot), data, networking (LAN), modding API. |
 | `Assets/` | The original game's assets, converted from the Unity project (meshes, materials, textures, animations, scenes, sounds). |
-| `mods/` | Built-in mods (Zombies). |
 | `addons/modkit/` | The mod runtime and the Workshop client. `addons/unidot_importer/` keeps only the one runtime script two converted maps use. |
 | `sdk/` | The Mod SDK. |
 | `workshop/registry/` | The template the community registry was made from. |
-| `tools/` | Tests, checks, the exported-build test, and generators that work on this project (Blender scripts for the Zombies assets, the SDK generator). |
+| `tools/` | Tests, checks, the exported-build test, and generators that work on this project (the SDK generator, the mod exporter). |
 | `docs/` | Modding docs and QA notes. |
 
 ## Tests

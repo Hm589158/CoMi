@@ -26,7 +26,7 @@ var koh: KOHMode = null             # King of the Hill controller
 var is_koh := false
 var bomb: BombMode = null           # Drop the Bomb controller
 var is_bomb := false
-var zombies = null                  # G25 Zombies controller (Extended edition, res://mods/comi_zombies/)
+var zombies = null                  # G25 Zombies controller (the comi_zombies Workshop mod, when installed)
 var is_zombies := false
 var mod_mode = null                 # Modding: a mod's rules mode (GameModes.is_rules_mode): deathmatch flow + its controller
 var tasks: TaskTracker = null       # G11 mode / loop tasks (not in the Shooting Range)
@@ -58,7 +58,7 @@ func _ready() -> void:
 	is_bomb = not is_training and String(s.map).ends_with("_ModeBOMB")
 	if is_bomb: s.mode = "Drop the Bomb"
 	elif s.get("mode", "") == "Drop the Bomb": s.mode = "Team Deathmatch"
-	# G25 Zombies: Extended edition only, on a map with a zombies layout
+	# G25 Zombies: when the comi_zombies mod is installed, on a map with a zombies layout
 	is_zombies = s.get("mode", "") == ZOMBIES_MODE and GameModes.available(ZOMBIES_MODE) and not (is_training or is_koh or is_bomb) \
 		and ResourceLoader.exists(GameModes.path(ZOMBIES_MODE, "layout", s.map))
 	if s.get("mode", "") == ZOMBIES_MODE and not is_zombies: s.mode = "Team Deathmatch"

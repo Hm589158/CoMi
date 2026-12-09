@@ -98,7 +98,7 @@ func _init() -> void:
 	only.setup({"game_version": mgr.game_version, "api_version": mgr.api_version, "builtin_dir": "res://mods", "user_dir": DIR + "/mods",
 		"data_dir": DIR + "/data2", "allow_user_mods": false, "use_sentinel": false})
 	only.boot(PackedStringArray())
-	check(only.registry.ids() == ["comi_zombies"], "--no-user-mods: only the built-in mods are seen %s" % str(only.registry.ids()))
+	check(only.registry.ids().is_empty(), "--no-user-mods: only the built-in mods are seen (the game ships none) %s" % str(only.registry.ids()))
 	only.shutdown_all()
 	only.free()
 	# ================================================================ performance
@@ -130,7 +130,7 @@ func _init() -> void:
 	t = Time.get_ticks_usec()
 	await _reboot(mgr, DIR + "/bulk", DIR + "/data")
 	var boot_ms := mgr.boot_usec / 1000.0
-	check(DB.WEAPONS.size() == w0 + 800 and mgr.active_ids().size() == 41, "40 data mods, 800 weapons registered (%d active)" % mgr.active_ids().size())
+	check(DB.WEAPONS.size() == w0 + 800 and mgr.active_ids().size() == 40, "40 data mods, 800 weapons registered (%d active)" % mgr.active_ids().size())
 	t = Time.get_ticks_usec()
 	mgr.shutdown_all()
 	var undo_ms := (Time.get_ticks_usec() - t) / 1000.0

@@ -237,7 +237,7 @@ func _apply_shake(delta: float) -> void:
 	cam.global_transform = cam.global_transform.translated_local(off).rotated_local(Vector3.FORWARD, sin(t * 47.0) * 0.025 * k)
 	_shake = maxf(0.0, _shake - delta * 1.6)
 
-## Extended edition: pressed against a wall the camera sits right behind the fighter, whose body
+## Extended builds only (`--extended`; no export makes one): pressed against a wall the camera sits right behind the fighter, whose body
 ## then fills the screen; it fades out instead (Classic keeps the original look).
 const FADE_NEAR := 0.95
 var _faded := 0.0

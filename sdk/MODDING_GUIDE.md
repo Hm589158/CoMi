@@ -7,7 +7,7 @@ below is in [docs/api/](docs/api/); this guide explains how the pieces fit.
 
 A folder (or a `.zip` / `.pck`) with a `mod.json` at its root. The game finds mods in two places:
 
-- `res://mods/<id>/`: mods built into the game (Zombies is one: `comi_zombies`);
+- `res://mods/<id>/`: mods built into the game (the game ships none now; Zombies is a Workshop mod);
 - `user://mods/`: the player's mods, put there by **MAP > MODS > IMPORT** (the MODS card beside BASE on the main map). On a PC `user://` is
   `%APPDATA%\Godot\app_userdata\Call of Mini Infinity (Godot Port)\` (Windows) or
   `~/.local/share/godot/app_userdata/Call of Mini Infinity (Godot Port)/` (Linux); on Android it is
@@ -188,7 +188,8 @@ flow (teams, bots, kill limit, rewards). The match adds your controller (a `Node
 `setup(match) -> bool`; it changes the rules through hooks, events and the API. The lobby offers
 rules modes on the **Fight for Cash** card (several: tap the picture to switch). Rules modes are
 single-player for now (not in LAN rooms). Zombies (`comi_zombies`) is a full mode with its own map
-layouts, controller and bot brain, built as a mod: read it for a large example.
+layouts, controller and bot brain, built as a mod: read it for a large example (its source is in
+[CoMI-Mod-Registry](https://github.com/Hm589158/CoMI-Mod-Registry/tree/main/sources/comi_zombies)).
 
 ## 7. Dependencies, conflicts, order
 

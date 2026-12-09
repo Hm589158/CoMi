@@ -659,9 +659,9 @@ func _update_training() -> void:
 	view.set_text(view.find_path("TopCenterInfo_Train/Label_Hud_TrainTotalScore"), str(int(tr.total)))
 	view.set_bar(view.find_path("TopCenterInfo_Train/Slider_Hud_Score/Image_Hud_LeftScore"), tr.energy_fraction())
 
-# ---------------------------------------------------------------- G25 Zombies (Extended edition)
+# ---------------------------------------------------------------- G25 Zombies (the comi_zombies mod)
 ## The zombies mode brings its own HUD layer (round, points, buy prompt) in place of the team score.
-## `zm` is the mode controller under res://mods/comi_zombies/ (duck-typed: Classic never names it).
+## `zm` is the comi_zombies mod's mode controller (duck-typed: the game never names it).
 func setup_zombies(zm) -> void:
 	for path in view.nodes.keys():
 		var nm: String = view.data[path].name

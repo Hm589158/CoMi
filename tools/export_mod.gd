@@ -1,8 +1,9 @@
 extends SceneTree
 ## Packs a mod of the game's project (res://mods/<id>) into a .pck or .zip players import, with the
 ## imported assets it uses, and checks the result like the game does (ModExporter).
-##   godot --headless --path . --script tools/export_mod.gd -- comi_zombies build/comi_zombies.pck
-## CI packs the built-in Zombies this way for Classic players (release asset).
+##   godot --headless --path . --script tools/export_mod.gd -- <id> build/<id>.pck
+## The game has no built-in mods of its own: a mod's source is copied into res://mods/<id> for
+## this (the registry's sources/comi_zombies/build.sh packs Zombies this way).
 
 func _init() -> void:
 	await process_frame

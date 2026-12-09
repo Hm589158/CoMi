@@ -49,12 +49,12 @@ func _init() -> void:
 	var user0 := mgr.user_dir
 	var data0 := mgr.data_dir
 	var edition = load("res://game/core/edition.gd")
-	edition.force(0)   # Classic: the edition without Zombies, where the mods' modes take its card
+	edition.force(0)   # the game ships one edition; the mods' modes take the extra mode card
 	_rm(DIR)
 	DirAccess.make_dir_recursive_absolute(DIR + "/in")
 	# ---- a run with no player mods: the reference tables
 	await _reboot(mgr, DIR + "/mods", DIR + "/data")
-	check(mgr.active_ids() == ["comi_zombies"] and mgr.fingerprint() == "none", "no player mods: only the built-in Zombies %s" % str(mgr.active_ids()))
+	check(mgr.active_ids().is_empty() and mgr.fingerprint() == "none", "no player mods: nothing runs (the game ships no built-in mods) %s" % str(mgr.active_ids()))
 	var base := _tables(mods)
 	# ---- install: every example as a flat .zip through IMPORT; veteran_ranks first as 1.0.0
 	for id in IDS:
@@ -175,7 +175,7 @@ func _init() -> void:
 	mgr.set_enabled("streak_hud", true)
 	mgr.request_safe_mode()
 	await _reboot(mgr, DIR + "/mods", DIR + "/data")
-	check(mgr.safe_mode and mgr.active_ids() == ["comi_zombies"] and not DB.WEAPONS.has("neon_arsenal:plasma_carbine") and GameModes.rules_modes().is_empty(), "safe mode: none of the player's mods (%s)" % mgr.safe_reason)
+	check(mgr.safe_mode and mgr.active_ids().is_empty() and not DB.WEAPONS.has("neon_arsenal:plasma_carbine") and GameModes.rules_modes().is_empty(), "safe mode: none of the player's mods (%s)" % mgr.safe_reason)
 	await _reboot(mgr, DIR + "/mods", DIR + "/data")
 	check(not mgr.safe_mode and IDS.all(func(id): return _state(mgr, id) == "ready"), "the next start is normal again")
 	# ---- costs

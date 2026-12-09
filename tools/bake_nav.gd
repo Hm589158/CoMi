@@ -3,6 +3,7 @@ extends SceneTree
 # (team spawn points + margin). Output: res://game/maps/<map>_nav.res
 # G25 Z5: `<map>:zombies` bakes the Zombies layout's whole area instead (its zones, every pod and
 # the Power Forge room beyond the deathmatch area): res://mods/comi_zombies/maps/<map>_nav.res
+# (a working copy of the mod from CoMI-Mod-Registry, sources/comi_zombies, copied into mods/)
 func _init():
 	for arg in OS.get_cmdline_user_args():
 		var map: String = arg.get_slice(":", 0)

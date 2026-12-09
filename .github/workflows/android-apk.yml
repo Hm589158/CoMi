@@ -1,6 +1,7 @@
 name: Android APK
 
-# Builds the offline Android APKs (arm64, debug-signed) with Godot 4.7.2: Classic and Extended (G25).
+# Builds the offline Android APK (arm64, debug-signed) with Godot 4.7.2. Zombies is a Workshop mod
+# (Hm589158/CoMI-Mod-Registry, sources/comi_zombies), no longer part of the game.
 # main: published as the single GitHub Release "latest" (Releases page; the old one is replaced),
 #       which does not use the Actions artifact storage quota.
 # pull requests: a 1-day artifact on the run page (Actions tab -> run -> Artifacts -> CoMI-APK).
@@ -126,9 +127,11 @@ jobs:
           godot --headless --path sdk --script tools/mod_cli.gd -- registry-check "$PWD/workshop/registry" 2>&1 | tee wreg.log
           grep -q "REGISTRY (game rules): PASS" wreg.log
 
-      # Modding: the exported Classic pack runs, imports the Zombies mod .pck, plays it, removes it;
-      # then installs, updates and rolls back Workshop mods in the same build
-      - name: Exported build with the Zombies mod pack and the Workshop
+      # Modding: the exported game pack runs, imports a script mod, plays it, removes it; then
+      # installs, updates and rolls back Workshop mods in the same build
+      - name: Exported build with mods and the Workshop
+        env:
+          ZOMBIES_FROM_REGISTRY: "1"   # the registry's Zombies package must keep working with the game
         run: tools/exported_build_test.sh godot
 
       - name: Export APK
@@ -137,27 +140,14 @@ jobs:
           VERSION=$(grep -m1 '^version/name=' export_presets.cfg | cut -d'"' -f2)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           mkdir -p build/android
-          # G25: two separate apps from one project: Classic (the original game) and Extended
-          # (custom feature "extended": new modes such as Zombies; its own package, installs beside Classic)
           godot --headless --path . --export-debug "Android" "build/android/CoMI_${VERSION}.apk" 2>&1 | tee export.log
-          godot --headless --path . --export-debug "Android Extended" "build/android/CoMI_Extended_${VERSION}.apk" 2>&1 | tee export_ext.log
           BT=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -1)
-          for apk in "build/android/CoMI_${VERSION}.apk" "build/android/CoMI_Extended_${VERSION}.apk"; do
-            test -s "$apk"
-            "$BT/apksigner" verify "$apk"
-          done
-          # Classic must not carry the Extended-only content
-          if unzip -l "build/android/CoMI_${VERSION}.apk" | grep -q "mods/comi_zombies/"; then
-            echo "::error::the Classic APK contains mods/comi_zombies/"; exit 1
-          fi
-          unzip -l "build/android/CoMI_Extended_${VERSION}.apk" | grep -c "mods/comi_zombies/"
+          test -s "build/android/CoMI_${VERSION}.apk"
+          "$BT/apksigner" verify "build/android/CoMI_${VERSION}.apk"
           # the SDK is its own project (sdk/.gdignore): never inside the game
           if unzip -l "build/android/CoMI_${VERSION}.apk" | grep -q " sdk/"; then
             echo "::error::the APK contains sdk/"; exit 1
           fi
-          # Zombies as a mod pack for Classic players (imported on the main map: MODS > IMPORT)
-          godot --headless --path . --script tools/export_mod.gd -- comi_zombies "build/android/CoMI_Zombies_mod_${VERSION}.pck" 2>&1 | tee zpack.log
-          test -s "build/android/CoMI_Zombies_mod_${VERSION}.pck"
           ls -la build/android
 
       # Actions storage is limited (0.5 GB on the free plan) and every APK is ~75 MB. main
@@ -195,7 +185,6 @@ jobs:
           name: CoMI-APK-${{ env.VERSION }}
           path: |
             build/android/*.apk
-            build/android/*.pck
           compression-level: 0
           retention-days: 1
 
@@ -211,8 +200,8 @@ jobs:
           SUBJECT=$(git log -1 --format=%s "$GITHUB_SHA")
           gh release delete latest --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/latest" 2>/dev/null || true
-          gh release create latest "build/android/CoMI_${VERSION}.apk" "build/android/CoMI_Extended_${VERSION}.apk" "build/android/CoMI_Zombies_mod_${VERSION}.pck" \
+          gh release create latest "build/android/CoMI_${VERSION}.apk" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
             --title "CoMI ${VERSION} (main ${SHORT})" \
-            --notes "Offline Android APKs (arm64, debug-signed) built from main ${GITHUB_SHA}: ${SUBJECT}. CoMI_<version>.apk is Classic (the original game); CoMI_Extended_<version>.apk is Extended (new modes, e.g. Zombies) and installs as a separate app. CoMI_Zombies_mod_<version>.pck is Zombies as a mod for Classic: the MODS card of the main map > IMPORT, TRUST & ENABLE, restart."
+            --notes "Offline Android APK (arm64, debug-signed) built from main ${GITHUB_SHA}: ${SUBJECT}. Community mods, Zombies Survival among them, install from the game: MAP > MODS > WORKSHOP."
           gh release view latest --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'

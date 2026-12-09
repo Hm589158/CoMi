@@ -317,7 +317,7 @@ func _join(ip: String) -> void:
 		return
 	_refresh()
 
-## The next mode the room can play (a Duel needs two players at most, Zombies the Extended edition
+## The next mode the room can play (a Duel needs two players at most, Zombies the Zombies mod
 ## on every machine): the ones it cannot are skipped.
 func _next_mode() -> void:
 	var l := Net.modes()

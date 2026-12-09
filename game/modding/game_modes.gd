@@ -11,8 +11,8 @@ extends RefCounted
 ##   layout      a path pattern with %s = map id: a map plays this mode when its layout exists
 ##   nav         a path pattern with %s = map id: the mode's own navmesh (else the map's)
 ##   lan         true when the mode can be played in a LAN room
-##   edition     "extended": a copy built into the game shows only in the Extended edition; the same
-##               mod installed by the player shows in either edition
+##   edition     "extended": a copy built into the game shows only in an Extended build (no export
+##               makes one now); the same mod installed by the player always shows
 ##   desc        text for the lobby's mode card pop-up (mod modes)
 ##
 ## A mod mode WITHOUT a layout is a "rules" mode: it plays on the deathmatch maps with the deathmatch

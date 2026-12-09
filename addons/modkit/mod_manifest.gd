@@ -162,7 +162,7 @@ func _check() -> void:
 
 ## Relative path that cannot climb out of the mod (no "..", no drive, no scheme, no backslash).
 static func _safe_rel(p: String) -> bool:
-	if p == "" or p.begins_with("/") or p.contains("\\") or p.contains(":") or p.contains("\u0000"): return false
+	if p == "" or p.begins_with("/") or p.contains("\\") or p.contains(":") or p.contains("\uFFFD"): return false   # U+FFFD: a decoded NUL
 	for seg in p.split("/"):
 		if seg == ".." or seg == "": return false
 	return true
