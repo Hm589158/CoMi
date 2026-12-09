@@ -52,7 +52,7 @@ const FIRE := {
 	"weapon_051": "Weap_alien_051_hg_fire", "weapon_053": "Weap_alien_053_Splitter_fire",
 	"weapon_055": "Weap_alien_055_Plasma_fire", "weapon_009": "Weap_alien_freeze_fire",
 	"weapon_010": "Weap_alien_sugerstick_fire", "weapon_011": "Weap_alien_sugergun_fire",
-	"weapon_064": "Weap_alien_rockmangun_atk01",
+	"weapon_064": "Weap_alien_rockmangun_atk02",
 	# hero weapons: their own clips where the original ships one, else the family of their type
 	"weapon_072": "Hunter_Weapon_Fire", "weapon_073": "Sniper_Weapon_Fire", "weapon_067": "Pumpkinknight_Attack",
 	"weapon_014": "Weap_saber_woosh", "weapon_015": "Weap_saber_woosh", "weapon_070": "Weap_sg_fire",

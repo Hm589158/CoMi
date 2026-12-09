@@ -93,6 +93,18 @@ var charging := false
 var _gather_t := 0.0
 var _shot_mul := 1.0
 var _shot_big := false
+## Imp Handcannon (WeaponEnemy052): pressing starts the charge (Building particles and the
+## rockmangun focus sound), releasing fires one bullet. Every full 0.5 s held adds AttrDMGEx
+## (90, upgraded like AttrDMG) up to 2.5 s; the bullet is Weapon_052_Bullet_S up to 1 s, _M
+## after that and _B once fully charged, when the looping StateKeeping glow replaces Building.
+const CANNON_ID := "weapon_064"
+const CANNON_FULL := 2.5
+const CANNON_STEP := 0.5
+const CANNON_DMG_EX := 90.0
+var _shot_add := 0.0
+var _shot_bullet := ""
+var _charge_fx: UnityFX
+var _charge_full := false
 ## Original effect prefabs (UnityFX): "weapons/<Model>" holds GunFire, bullets fly as
 ## WeaponBullets/<WeaponBullet>, hits spawn WeaponBulletHitParticles/<WeaponHitParticle>.
 var _fx_model := ""
@@ -149,6 +161,7 @@ func setup(weapon_id: String, owner_actor) -> void:
 		_energy_iv = 60.0 / maxf(1.0, float(data.EnergyRestoreAmount))
 	gather_time = float(data.get("GatherTime", 0.0))
 	gather_add = float(data.get("GatherAddPer", 0.0))
+	if id == CANNON_ID: gather_time = CANNON_FULL   # the controllers pass the held trigger to it
 	upgrade_mul = 1.0 + actor.item_bonus(id)
 	var p := Game.prefab_path("weapons", data.Model)
 	if p != "":
@@ -266,6 +279,9 @@ static func warm_fx_of(wid: String, fx_model: String) -> void:
 	if fx_model != "":
 		UnityFX.warm(fx_model, "GunFire")
 		if float(d.get("GatherTime", 0.0)) > 0.0: UnityFX.warm(fx_model, "GunFire_Big")
+		if wid == CANNON_ID:
+			UnityFX.warm(fx_model, "Building")
+			UnityFX.warm(fx_model, "StateKeeping")
 	if str(d.get("WeaponBullet", "")) != "": UnityFX.warm("weaponbullets/" + str(d.WeaponBullet))
 	if str(d.get("WeaponHitParticle", "")) != "": UnityFX.warm("weaponbullethitparticles/" + str(d.WeaponHitParticle))
 	if KNIFE_HIT.has(wid): UnityFX.warm("weaponbullethitparticles/" + KNIFE_HIT[wid])
@@ -274,6 +290,27 @@ static func warm_fx_of(wid: String, fx_model: String) -> void:
 		UnityFX.warm("weaponbullethitparticles/Weapon_011_BulletHitParticle")
 	if wid == "weapon_053":
 		UnityFX.warm("weaponbullets/Weapon_053_Bullet_TimeBomb")
+	if wid == CANNON_ID:
+		for b in ["S", "M", "B"]: UnityFX.warm("weaponbullets/Weapon_052_Bullet_" + b)
+
+## Damage added by `held` seconds of Handcannon charge (WeaponEnemy052.GetAttrDMG).
+func cannon_bonus(held: float) -> float:
+	return clampf(floorf(held / CANNON_STEP), 0.0, CANNON_FULL / CANNON_STEP) * CANNON_DMG_EX * upgrade_mul
+
+## The bullet a Handcannon shot charged for `held` seconds fires (WeaponEnemy052.CreateBullet).
+static func cannon_bullet(held: float) -> String:
+	if held >= CANNON_FULL: return "Weapon_052_Bullet_B"
+	return "Weapon_052_Bullet_M" if held > 1.0 else "Weapon_052_Bullet_S"
+
+## The charge glow on the gun: Building while charging, StateKeeping once full ("" removes it).
+func _set_charge_fx(part: String) -> void:
+	if is_instance_valid(_charge_fx): _charge_fx.stop()
+	_charge_fx = null
+	if part == "" or _fx_model == "" or not is_instance_valid(model): return
+	_charge_fx = UnityFX.create(_fx_model, part)
+	if _charge_fx == null: return
+	model.add_child(_charge_fx)
+	_charge_fx.play()
 
 ## WeaponPlayer.ShowGunFire: a fresh copy of the gun's GunFire particles plays on every shot
 ## (WeaponPlayer020 swaps in GunFire_Big for a charged shot).
@@ -290,6 +327,7 @@ func _gun_fire() -> void:
 		FX.muzzle(muzzle)
 
 func _bullet_name() -> String:
+	if _shot_bullet != "": return _shot_bullet
 	return "Weapon_020_Bullet_Big" if _shot_big else str(data.get("WeaponBullet", ""))
 
 func _hit_name() -> String:
@@ -362,6 +400,7 @@ func cancel() -> void:
 	_update_beam(false)
 	reloading = false
 	charging = false
+	if id == CANNON_ID: _set_charge_fx("")
 	_attack_id += 1
 	_trigger_prev = false
 
@@ -402,13 +441,26 @@ func tick(delta: float, trigger: bool) -> bool:
 	if gather_time > 0.0:
 		if trigger and not _trigger_prev and not charging and not reloading and _cool <= 0.0 and ammo > 0:
 			charging = true; _gather_t = 0.0
-			Sfx.play3d(actor.world, "Sniper_Weapon_PowerUp", global_position, -4.0, 30.0)
+			if id == CANNON_ID:   # WeaponEnemy052.PreStart
+				Sfx.play3d(actor.world, "Weap_alien_rockmangun_atk01", global_position, -4.0, 30.0)
+				_charge_full = false
+				_set_charge_fx("Building")
+			else:
+				Sfx.play3d(actor.world, "Sniper_Weapon_PowerUp", global_position, -4.0, 30.0)
 		if charging: _gather_t += delta
+		if charging and id == CANNON_ID and not _charge_full and _gather_t > CANNON_FULL:
+			_charge_full = true
+			_set_charge_fx("StateKeeping")
 		pressed = charging and not trigger   # fires on release
 		if pressed:
 			charging = false
-			_shot_mul = 1.0 + gather_add * gather_percent()
-			_shot_big = gather_percent() >= 1.0
+			if id == CANNON_ID:
+				_set_charge_fx("")   # WeaponEnemy052.OnDoFire
+				_shot_add = cannon_bonus(_gather_t)
+				_shot_bullet = cannon_bullet(_gather_t)
+			else:
+				_shot_mul = 1.0 + gather_add * gather_percent()
+				_shot_big = gather_percent() >= 1.0
 	_trigger_prev = trigger
 	if not pressed or reloading or _cool > 0.0: return false
 	if mag > 0 and ammo <= 0:
@@ -442,7 +494,7 @@ var upgrade_mul := 1.0
 func damage_roll() -> float:
 	var lo := float(data.DMGMinRangePer)
 	var hi := float(data.DMGMaxRangePer)
-	return float(data.AttrDMG) * upgrade_mul * _shot_mul * (1.0 + (randf_range(lo, hi) if lo <= hi else 0.0))
+	return (float(data.AttrDMG) * upgrade_mul * _shot_mul + _shot_add) * (1.0 + (randf_range(lo, hi) if lo <= hi else 0.0))
 
 func _fire() -> void:
 	shots += 1   # WeaponBase.Fire sets ShotOnce: the HUD pulses the crosshair on it
@@ -468,7 +520,7 @@ func _fire() -> void:
 			tm.one_shot = true; tm.wait_time = PROTOSS_SHOOT_EVENT; tm.autostart = true
 			tm.timeout.connect(_protoss_shoot.bind(tm, _attack_id))
 			add_child(tm)
-		SHOTGUN when id in SINGLE_SHOT:   # WeaponBuilder: category 1003 is a submachine-gun class
+		SHOTGUN when id in SINGLE_SHOT or id == CANNON_ID:   # WeaponBuilder: category 1003 is a submachine-gun class
 			_spawn_projectile(_dir_with_spread(dir, spread_deg()))
 		SHOTGUN when id == "weapon_017":   # Defender L-1: WeaponPlayer012 is an SMG-type single shot
 			_spawn_projectile(_dir_with_spread(dir, spread_deg()))
@@ -481,7 +533,7 @@ func _fire() -> void:
 			if projectile: _spawn_projectile(_dir_with_spread(dir, spread_deg()))
 			else:
 				for b in _bullets_per_shot(): _hitscan(origin, _dir_with_spread(dir, spread_deg()), damage_roll())
-	_shot_mul = 1.0; _shot_big = false
+	_shot_mul = 1.0; _shot_big = false; _shot_add = 0.0; _shot_bullet = ""
 	if AUTO_SPREAD.has(type):
 		bloom = minf(bloom + float(AUTO_SPREAD[type].per_shot), float(AUTO_SPREAD[type].cap))
 	elif type != SNIPER:
@@ -651,6 +703,7 @@ func _spawn_projectile(dir: Vector3) -> void:
 	p.fx_key = "weaponbullets/" + _bullet_name()
 	p.hit_fx = _hit_name()
 	p.tint = shot_tint
+	if id == CANNON_ID: p.hit_sound = "Weap_alien_rockmangun_hit01"   # WeaponEnemy052.OnBulletHit
 	if id == "weapon_053":   # its hit particle is the time bomb's explosion, not a bullet impact
 		p.hit_fx = ""
 		p.time_bomb = true   # WeaponEnemy053.OnBulletHit runs HandleHitInfo where it lands

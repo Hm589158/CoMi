@@ -36,6 +36,11 @@ func _ready() -> void:
 	global_transform = Transform3D.IDENTITY
 	if _target: _pts.append([_head(), _now])
 
+## Start again from where the followed node is now (the effect was just placed and played).
+func restart() -> void:
+	if _detached or not is_instance_valid(_target): return
+	_pts = [[_target.global_position, _now]]
+
 ## Stop following the parent (the bullet arrived); the ribbon fades out and frees itself.
 func detach(world: Node) -> void:
 	if _detached: return

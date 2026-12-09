@@ -642,6 +642,14 @@ func max_player_level() -> int:
 		highest = maxi(highest, int(key))
 	return highest
 
+## The rank badge (BP atlas, BP.txt LV1..LV15) for player level `lv`: a new badge every two
+## levels, so the fifteen badges span the level curve (1-2 -> icon1_1 ... 29-31 -> icon15_3).
+const RANK_ICONS := ["icon1_1", "icon2_1", "icon3_1", "icon4_1", "icon5_1", "icon6_2", "icon7_2", "icon8_2",
+	"icon9_2", "icon10_2", "icon11_3", "icon12_3", "icon13_3", "icon14_3", "icon15_3"]
+
+static func rank_icon(lv: int) -> String:
+	return RANK_ICONS[clampi((lv + 1) / 2, 1, RANK_ICONS.size()) - 1]
+
 func exp_fraction() -> float:
 	var n := exp_to_next()
 	return 1.0 if n <= 0 else clampf(float(exp) / n, 0.0, 1.0)

@@ -184,6 +184,15 @@ func play() -> void:
 		e.emitting = false
 		e.set_meta("fx_started", false)
 	if has_meta("legacy_players"): LegacyAnim.restart(self)   # Animation.playAutomatically on activation
+	# Callers add the effect to the world, then place it, then play it. A trail starts here, where the
+	# effect really is: it recorded its first point when it entered the tree (the world origin before
+	# the move), and physics interpolation would draw the move itself. Without this every bullet's
+	# trail ran from the origin of the map to the gun for its first 0.1 s, a second line from each
+	# shot (most visible on the machine guns).
+	var trails := find_children("*", "UnityTrail", true, false)
+	if not trails.is_empty():
+		reset_physics_interpolation()
+		for tr in trails: tr.restart()
 	set_process(true)
 	_process(0.0)
 
@@ -306,7 +315,7 @@ static func _build(key: String, sub := "") -> UnityFX:
 				go.remove_child(c); c.free()
 		var n: Dictionary = nodes[full]
 		if n.has("ps") and n.has("pr"):
-			var l := _build_particles(go, n.ps, n.pr)
+			var l := _build_particles(go, n.ps, n.pr, key.begins_with("weapons/") or key.begins_with("weaponbullets/"))
 			life = -1.0 if l < 0.0 or life < 0.0 else maxf(life, l)
 			var dur := float(n.ps.duration) + _avg(n.ps.delay)
 			any_dur = maxf(any_dur, dur)
@@ -456,7 +465,9 @@ static func _material(m, mode: int, tiles: Vector2i, length_scale := 2.0, vel_le
 	return sm
 
 ## One Shuriken ParticleSystem -> CPUParticles3D emitters. Returns how long the effect lives.
-static func _build_particles(go: Node3D, ps: Dictionary, pr: Dictionary) -> float:
+## `aimed`: the effect is oriented by what carries it (a gun's GunFire, a flying bullet), so its cones
+## keep their own direction (see _shape).
+static func _build_particles(go: Node3D, ps: Dictionary, pr: Dictionary, aimed := false) -> float:
 	var mods: Dictionary = ps.modules
 	var life := _range(ps.lifetime)
 	var speed := _range(ps.start_speed)
@@ -513,7 +524,7 @@ static func _build_particles(go: Node3D, ps: Dictionary, pr: Dictionary) -> floa
 		cp.angle_max = rad_to_deg(rot.y)
 		cp.initial_velocity_min = speed.x
 		cp.initial_velocity_max = speed.y
-		_shape(cp, ps.shape)
+		_shape(cp, ps.shape, aimed)
 		cp.gravity = Vector3(0, -GRAVITY * float(ps.gravity), 0)
 		# start colour
 		var sc: Dictionary = ps.start_color
@@ -570,7 +581,13 @@ static func _build_particles(go: Node3D, ps: Dictionary, pr: Dictionary) -> floa
 	return end
 
 ## ShapeModule -> emission shape; Unity emits along the GameObject's +Z.
-static func _shape(cp: CPUParticles3D, s: Dictionary) -> void:
+## `aimed`: a cone on an oriented effect (gun muzzle flash, bullet) ignores randomDirection. The
+## original's gun flames depend on it: a stretched flame with speed 0.01 is laid along the barrel
+## by its cone's +Z (weapon_01_04, weapon_08_01_03...), and the muzzle sparks have tuned cone
+## angles (22.33, 25.88 degrees). With a random direction each shot drew the flame back along the
+## gun or down at the floor, as if the gun fired two ways. Hit particles, spawned with no
+## orientation, keep the random direction.
+static func _shape(cp: CPUParticles3D, s: Dictionary, aimed := false) -> void:
 	cp.direction = Vector3(0, 0, 1)
 	cp.spread = 0.0
 	if not s.enabled:
@@ -599,4 +616,4 @@ static func _shape(cp: CPUParticles3D, s: Dictionary) -> void:
 			else:
 				cp.emission_shape = CPUParticles3D.EMISSION_SHAPE_POINT
 			cp.spread = clampf(float(s.angle), 0.0, 180.0)
-	if s.random_dir: cp.spread = 180.0
+	if s.random_dir and not (aimed and int(s.type) in [4, 7, 8, 9]): cp.spread = 180.0
