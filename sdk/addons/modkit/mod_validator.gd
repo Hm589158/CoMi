@@ -86,7 +86,14 @@ static func check_package(pkg: ModPackage, m: ModManifest) -> Report:
 		elif ext in TEXT_RES_EXT and not m.runs_code() and int(e.size) <= max_data_file_bytes:
 			if text_resource_has_script(pkg.read_text(p)): r.errors.append("%s carries a script; a %s mod cannot run code" % [p, m.type])
 		if p.ends_with(".import"):
-			for dest in _import_dests(pkg.read_text(p, 65536)): imported_refs[dest] = true
+			# Godot names an import "<file>-<md5 of the path it was imported at>.<ext>" (a pack exported
+			# from the SDK keeps its SDK path's hash): an .import may only point at imports of its own
+			# file. ModLoader also refuses an update that would replace an import the mod did not have.
+			var own := "res://.godot/imported/%s-" % p.trim_suffix(".import").get_file()
+			for dest in _import_dests(pkg.read_text(p, 65536)):
+				if pkg.needs_mount() and not String(dest).begins_with(own):
+					r.errors.append("%s points at %s, which is not an import of %s" % [p, dest, p.trim_suffix(".import").get_file()])
+				else: imported_refs[dest] = true
 		elif ext == "gd" and pkg.kind != ModPackage.Kind.BUILTIN and int(e.size) < 1048576:
 			if pkg.read_text(p).find("\nclass_name ") >= 0 or pkg.read_text(p).begins_with("class_name "):
 				r.warnings.append("%s declares class_name: packs cannot add global classes; load it with preload()" % p)

@@ -11,6 +11,7 @@
     "game.ready",
     "match.ended",
     "match.started",
+    "mods.applied",
     "mods.loaded",
     "player.level_up",
     "profile.changed",

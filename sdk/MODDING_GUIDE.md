@@ -173,7 +173,7 @@ them back when the mod returns. Nothing is deleted.
 - Add nodes with `ctx.add_node(node)` (removed for you) and overlays with `api.ui.add_overlay(ctx, control)`.
 - Input: `api.input.add_action(ctx, "boost", [api.input.key(KEY_G)])` makes `"<id>.boost"`.
 - Errors are charged to your mod (see its LOG in the Mod Manager). After 100 errors in one run its
-  hooks and listeners are switched off until the restart.
+  hooks and listeners are switched off until the mods are applied again (APPLY) or the game restarts.
 
 ## 6. Play modes (overhaul)
 
@@ -214,8 +214,13 @@ Base content can be hidden with `removes` in data, and is restored when the mod 
 1. **Check**: the dock's *Check* or `mod_cli.gd -- validate <id>` runs the game's own checks and
    warns about hook, event and registry names the game does not have.
 2. **Export** `.zip` (flat) or `.pck` (pack). The exported file is checked again.
-3. **Import** it in the game (MAP > MODS > IMPORT), press **TRUST & ENABLE** if it runs code, **RESTART**.
-   Godot cannot unload packs and scripts, so ON/OFF, order, trust and imports apply after a restart.
+3. **Import** it in the game (MAP > MODS > IMPORT) and press **TRUST & ENABLE** if it runs code. The
+   change applies in the same session, no restart: every mod is shut down and loaded again (it also
+   applies by itself back in the menus; APPLY does it at once). During a match or in a LAN room it
+   waits. So `_mod_shutdown` must undo everything your mod did outside `ctx` (nodes it added
+   elsewhere, signals it connected, values it changed): the game runs on afterwards. A new version of
+   a `.pck` is mounted over the old one, and your scripts are read again from disk. The
+   `mods.applied` event tells mods that stay loaded when the set changed.
 4. Problems: the mod's **LOG** in the Mod Manager, `user://mods/logs/<id>.log`, and the state line
    (blocked: why; invalid: what is wrong). If the game cannot start, it falls back to **safe mode**
    (no player mods) after two failed starts; SAFE MODE in the Mod Manager does the same on request.

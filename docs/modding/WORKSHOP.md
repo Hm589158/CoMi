@@ -4,7 +4,7 @@ A Steam-Workshop-like way to find, install, update and roll back community mods 
 game, built on free GitHub infrastructure: no server of ours, no database, no keys in the game.
 It sits on top of the existing mod manager (`addons/modkit`): the Workshop downloads and checks a
 package, then hands it to `ModManager.import_mod`, the same path as IMPORT. Nothing about loading,
-trust, safe mode, saves or restarts changed.
+trust, safe mode, saves or restarts changed (since then: changes apply in the session, below).
 
 ```
  mod author                       community registry (public Git repo)            player's game
@@ -59,7 +59,8 @@ check both against the same cases).
    packages are confirmed together. A mod that runs code shows the warning (below) and installs only
    on TRUST & INSTALL.
 5. The queue downloads (progress, CANCEL, RETRY; a failure cancels the jobs that need it), verifies,
-   installs, and offers RESTART. Changes apply at the next start, as every mod change does.
+   installs, and the change applies in the same session (`Mods.apply_changes`: every mod is reloaded;
+   it waits during a match or in a LAN room). APPLY does it at once.
 6. ENABLE / DISABLE, UNINSTALL (to `.trash`, data kept), older versions from the list, or **RESTORE** a
    copy the mod manager kept at the update (no network).
 7. **REPORT** opens the registry's issue form, filled in (mod, version, reason): the player sends it
@@ -115,7 +116,8 @@ a server of its own in between.
   Workshop is opened, and the blocklist applies from the start after the list that carries it.
 - **GitHub's limits**: raw files are rate-limited per IP; very large registries would want GitHub
   Pages or a CDN (`kind: url`). Release assets have their own size limits.
-- **Restarts**: installs apply at the next start (Godot cannot unload packs or scripts).
+- **No restart**: installs apply in the session. Godot cannot unmount a pack: an updated pack is
+  mounted over the old one, and a removed one stays mounted but unused until the game closes.
 - **Not tested here**: the real HTTPS path to GitHub (the public registry repository does not exist
   yet; tests use a local server, in the editor and in the exported build), and a real Android device
   (the Android build uses the same code and `user://`).

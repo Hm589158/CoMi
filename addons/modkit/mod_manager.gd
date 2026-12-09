@@ -12,6 +12,9 @@ extends Node
 signal mods_loaded
 signal mod_changed(id: String)
 signal restart_required_changed(required: bool)
+## reload() finished: {ok, active, added, removed, updated, failed, usec}. `failed`: the mods that
+## are on but could not load, and did not fail the same way before this reload.
+signal mods_reloaded(summary: Dictionary)
 
 const LOADER_VERSION := "1.0.0"
 const IGNORED_DIRS := ["logs", ".backup", ".trash", ".staging"]
@@ -44,6 +47,10 @@ var restart_required := false
 var booted := false
 var boot_usec := 0
 var mounted_packs := {}            # mod id -> player pack mounted this run (stays mounted: Godot cannot unmount)
+var mounted_hashes := {}           # mod id -> SHA-256 of the pack mounted for it (a new one is mounted over it)
+var mounted_imports := {}          # mod id -> {res://.godot/imported/...: true} its packs brought
+var reloads := 0                   # reload() calls in this run (0: only the start has loaded mods)
+var reloading := false
 ## Workshop: mods withdrawn by a registry's moderators: [{id, versions (range), reason}]. A player's
 ## mod that matches is not loaded (its files and data stay; the Mod Manager says why).
 var blocklist: Array = []
@@ -98,6 +105,64 @@ func boot(args: PackedStringArray = OS.get_cmdline_user_args()) -> void:
 	booted = true
 	boot_usec = Time.get_ticks_usec() - t0
 	_ready_all.call_deferred()
+
+## Applies every change now, in this session: installs, updates, removals, on/off, trust, order and
+## safe mode. All mods shut down (their content, hooks, listeners and nodes are undone), a frame
+## passes so their nodes are freed, then they are discovered, resolved, loaded and readied again,
+## as at a start. A pack that changed is mounted over the old one (Godot cannot unmount one; a pack
+## only ever holds its own files, see ModValidator) and code is read again from disk. It does not
+## count as a start (no boot sentinel). `safe`: run without the player's mods (built-in ones stay).
+## A coroutine: `var s := await mgr.reload()`.
+func reload(safe := safe_mode) -> Dictionary:
+	if reloading: return {"ok": false, "message": "the mods are already being reloaded"}
+	reloading = true
+	# cleared first: a change made while this runs (an install finishing) asks for another reload
+	if restart_required:
+		restart_required = false
+		restart_required_changed.emit(false)
+	var t0 := Time.get_ticks_usec()
+	var before := {}
+	for id in active_ids(): before[id] = registry.get_entry(id).version()
+	var failing_before := {}   # id -> version: these are not news when they fail again unchanged
+	for e: ModEntry in registry.all():
+		if _failing(e): failing_before[e.id] = e.version()
+	shutdown_all()
+	for id in registry.ids(): trap.unwatch_mod(id)
+	for n in _roots.values():
+		if is_instance_valid(n): (n as Node).queue_free()
+	_roots.clear()
+	if is_inside_tree(): await get_tree().process_frame
+	reloads += 1
+	config = ModConfig.new(user_dir)
+	config.load_file()
+	if safe and not safe_mode: safe_reason = "turned on in the Mod Manager"
+	safe_mode = safe
+	config.safe_mode_next = false
+	config.save_file()
+	discover()
+	resolve()
+	load_resolved()
+	booted = true
+	_ready_all()
+	_drain_errors()
+	var after := {}
+	for id in active_ids(): after[id] = registry.get_entry(id).version()
+	var s := {"ok": true, "active": after.keys(), "added": [], "removed": [], "updated": [], "failed": [],
+		"usec": Time.get_ticks_usec() - t0}
+	for id in after:
+		if not before.has(id): s.added.append(id)
+		elif before[id] != after[id]: s.updated.append(id)
+	for id in before:
+		if not after.has(id): s.removed.append(id)
+	for e: ModEntry in registry.all():
+		if _failing(e) and failing_before.get(e.id, "") != e.version(): s.failed.append(e.id)
+	s.ok = s.failed.is_empty()
+	reloading = false
+	mods_reloaded.emit(s)
+	return s
+
+static func _failing(e: ModEntry) -> bool:
+	return e.enabled and e.state in [ModEntry.State.FAILED, ModEntry.State.INVALID, ModEntry.State.BLOCKED]
 
 ## The host reached its menu: the start succeeded (clears the boot sentinel).
 func mark_boot_ok() -> void:

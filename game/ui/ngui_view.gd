@@ -40,6 +40,11 @@ var z_base := 0                  # popups / overlays render above the screen vie
 var handle_input := true
 var cover_backgrounds := true    # scale full-screen BG art to cover wide phones (no black side bars)
 const COVER_NAMES := ["BG", "Image_BG", "Texture - background"]         # HUD turns this off and hit-tests multi-touch itself
+## The menus' backdrop: one 1136x768 picture cut into nine pieces (BG in the middle, BG-L/-R/-T/-B
+## around it and four corners), laid out around the screen centre. It covers the screen as one
+## picture; moving or widening its pieces one by one breaks the picture at the edges.
+const BACKDROP := "Panel-FullScreenBg"
+const BACKDROP_SIZE := Vector2(1136.0, 768.0)
 var _buttons := []               # [{"btn": Button, "path": String, "depth": int, "seq": int}]
 var _press_colors := {}          # preserve each button's tint/alpha across feedback
 var _pressed := ""
@@ -495,13 +500,27 @@ func relayout() -> void:
 	canvas.scale = Vector2(k, k)
 	vw = s.x / k
 	for p in _anchored: _layout_node(p)
+	if cover_backgrounds or wide_frames: _cover_backdrop()
 	if cover_backgrounds: _cover_bgs()
 	if wide_frames: _widen_frames()
 	_update_clips()
 	relaid_out.emit()
 
+static func _in_backdrop(path: String) -> bool:
+	return path.contains("/" + BACKDROP + "/")
+
+func _cover_backdrop() -> void:
+	# scaled whole, uniformly, to cover the screen (the extra height is cut at the top and bottom)
+	for p in nodes:
+		if (p as String).get_file() != BACKDROP: continue
+		var k := maxf(1.0, maxf(vw / BACKDROP_SIZE.x, vh / BACKDROP_SIZE.y))
+		var c: Control = nodes[p]
+		var up: Vector2 = _global_scale(p) / c.scale   # what the parents already scale it by
+		c.scale = Vector2(k / absf(up.x), k / absf(up.y))
+
 func _cover_bgs() -> void:
 	for p in widgets:
+		if _in_backdrop(p): continue
 		var n: Dictionary = data[p]
 		if not (n.name in COVER_NAMES) or n.has("collider"): continue
 		var w: Dictionary = n.widget
@@ -517,6 +536,7 @@ func _widen_frames() -> void:
 	# full-frame panels widen by the same amount, everything else (icons, text, cards) stays put.
 	var extra := maxf(0.0, vw - FRAME_W)
 	for p in nodes:
+		if _in_backdrop(p): continue   # _cover_backdrop
 		var n: Dictionary = data[p]
 		var c: Control = nodes[p]
 		var w: Dictionary = n.get("widget", {})
