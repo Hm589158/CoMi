@@ -57,7 +57,7 @@ func _init() -> void:
 	scr._refresh()
 	var rows: Array = scr._list.get_children().filter(func(c): return str(c.name).begins_with("Row_"))
 	check(rows.size() == 4, "the Workshop screen lists them (%d cards)" % rows.size())
-	# ---- install 1.0.0, update to 1.1.0, restart: the update is in the game
+	# ---- install 1.0.0, update to 1.1.0, applied in the session: the update is in the game
 	await _install(ws, "workshop_hello", "1.0.0")
 	await _install(ws, "workshop_hello", "")
 	check(ws.have_version("workshop_hello") == "1.1.0" and not ws.backups("workshop_hello").is_empty(), "installed 1.0.0, updated to 1.1.0, the old copy kept")
@@ -68,7 +68,7 @@ func _init() -> void:
 	ws.downloader.enqueue(plan, true)
 	await _until(func(): return not ws.downloader.busy())
 	await _reboot(mgr)
-	check(mgr.is_active("workshop_hello") and mgr.registry.get_entry("workshop_hello").version() == "1.1.0", "after the restart Workshop Hello 1.1.0 runs")
+	check(mgr.is_active("workshop_hello") and mgr.registry.get_entry("workshop_hello").version() == "1.1.0", "applied in the session: Workshop Hello 1.1.0 runs")
 	var rifle: Dictionary = DB.WEAPONS.get("workshop_hello:hello_rifle", {})
 	check(str(rifle.get("Desc", "")).contains("1.1"), "its weapon is in the game, as updated (%s)" % str(rifle.get("Desc", "")))
 	check(mgr.is_active("neon_arsenal") and mgr.is_active("neon_arsenal_plus") and DB.WEAPONS.has("neon_arsenal_plus:plasma_carbine_mk2"), "the pack mods with a dependency load from the build")
@@ -78,7 +78,7 @@ func _init() -> void:
 	ws.pending.clear()
 	var back := ws.restore_backup("workshop_hello", ws.backups("workshop_hello")[0].path)
 	await _reboot(mgr)
-	check(back.ok and mgr.registry.get_entry("workshop_hello").version() == "1.0.0" and str(DB.WEAPONS.get("workshop_hello:hello_rifle", {}).get("Desc", "")).contains("1.0"), "RESTORE: 1.0.0 is back after the restart")
+	check(back.ok and mgr.registry.get_entry("workshop_hello").version() == "1.0.0" and str(DB.WEAPONS.get("workshop_hello:hello_rifle", {}).get("Desc", "")).contains("1.0"), "RESTORE: 1.0.0 is back, applied in the session")
 	# ---- a blocklist entry switches a mod off at the next start
 	ix.blocklist = [{"id": "workshop_hello", "versions": "<1.1", "reason": "test block", "date": "2026-12-08"}]
 	srv.override["index.json"] = JSON.stringify(ix).to_utf8_buffer()
@@ -119,8 +119,7 @@ func _until(cond: Callable, frames := 1800) -> void:
 		if cond.call(): return
 		await process_frame
 
-func _reboot(mgr: ModManager) -> void:
-	mgr.shutdown_all()
-	mgr.boot(PackedStringArray())
-	await process_frame
+## Applies the changes in this session, the way the menus do (Mods.apply_changes: no restart).
+func _reboot(_mgr: ModManager) -> void:
+	await root.get_node("Mods").apply_changes()
 	await process_frame

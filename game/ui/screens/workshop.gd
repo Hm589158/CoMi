@@ -9,9 +9,10 @@ extends Screen
 ## details (licence, game and API versions, dependencies and conflicts, links), and VERSIONS (each
 ## with its date, size, review and changelog; INSTALL an older one, RESTORE a kept copy). The main
 ## action: INSTALL, UPDATE, ENABLE / DISABLE; then FAVORITE, UNINSTALL, REPORT. Bottom: REFRESH,
-## PUBLISH A MOD, MOD MANAGER, RESTART.
+## PUBLISH A MOD, MOD MANAGER, APPLY.
 ##
-## Installs go through the mod manager (one install path with IMPORT) and apply at the next start.
+## Installs go through the mod manager (one install path with IMPORT) and apply in this session as
+## soon as they finish (Mods.apply_changes): the mod is on without restarting the game.
 ## A mod that runs code asks first, with the honest warning: no check can prove code safe.
 ## There are no ratings or download counts: the registry has no server to keep them.
 ##
@@ -66,7 +67,9 @@ var _restart_tw: Tween
 var _overlay: Control
 var _row_subs := {}                  # mod id -> the card's second line (download progress)
 var _job_states := {}                # mod id -> last state seen (a change rebuilds the screen)
-var _offered_restart := false
+var layout_w := 880.0                # the layout's width in _ui units (mods.gd fit_ui)
+var list_w := LIST_W
+var panel_w := PANEL_W
 
 func _ready() -> void:
 	ws = Mods.workshop
@@ -84,50 +87,59 @@ func _ready() -> void:
 	ws.downloader.job_changed.connect(_on_job)
 	ws.downloader.queue_finished.connect(_on_queue_finished)
 	Mods.manager.restart_required_changed.connect(_on_restart_changed)
+	Mods.changes_applied.connect(_on_applied)
 	_refresh()
 	if not ws.refreshing: ws.refresh()   # the network is used when the Workshop is opened, not before
 
 # ---------------------------------------------------------------- layout
 func _build() -> void:
 	var mid := view.node(view.find_path("Panel - Middle_Room"))
+	M.hide_room_frame(view)
 	_ui = M._ltr(Control.new())
 	_ui.name = "WorkshopUI"
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.z_as_relative = false
 	_ui.z_index = 1500
-	_ui.position = -C
 	_ui.size = C * 2.0
 	(mid if mid else self).add_child(_ui)
-	_ui.add_child(M._label("WORKSHOP", 28, C + Vector2(-440, -262), Vector2(176, 40)))
+	layout_w = M.fit_ui(_ui, self)
+	view.relaid_out.connect(func(): M.fit_ui(_ui, self))
+	var extra := layout_w - 880.0
+	list_w = roundf(LIST_W + extra * 0.4)
+	panel_w = layout_w - list_w - 26.0
+	var hw := layout_w * 0.5
+	_ui.add_child(M._label("WORKSHOP", 28, C + Vector2(-hw, -262), Vector2(176, 40)))
+	var tab_w := 116.0 + minf(30.0, extra / 8.0)
 	var tabs := M._ltr(HBoxContainer.new()) as HBoxContainer
-	tabs.position = C + Vector2(-258, -262)
-	tabs.size = Vector2(470, 40)
+	tabs.position = C + Vector2(-hw + 182.0, -262)
+	tabs.size = Vector2(tab_w * 4.0 + 18.0, 40)
 	tabs.add_theme_constant_override("separation", 6)
 	_ui.add_child(tabs)
 	for t in TABS:
-		var b := M._button(t.to_upper(), 116, _set_tab.bind(t), 40)
+		var b := M._button(t.to_upper(), tab_w, _set_tab.bind(t), 40)
 		b.name = "Tab_" + t
-		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_font_size_override("font_size", 15)
 		_tabs[t] = b
 		tabs.add_child(b)
-	_status = M._label("", 12, C + Vector2(232, -268), Vector2(208, 52), HORIZONTAL_ALIGNMENT_RIGHT)
+	var status_x := -hw + 182.0 + tabs.size.x + 12.0
+	_status = M._label("", 12, C + Vector2(status_x, -266), Vector2(hw - status_x, 52), HORIZONTAL_ALIGNMENT_RIGHT)
 	_status.clip_text = false
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.max_lines_visible = 3
 	_ui.add_child(_status)
 	# search and filters
 	var row := M._ltr(HBoxContainer.new()) as HBoxContainer
-	row.position = C + Vector2(-440, -214)
-	row.size = Vector2(880, 40)
+	row.position = C + Vector2(-hw, -214)
+	row.size = Vector2(layout_w, 40)
 	row.add_theme_constant_override("separation", 8)
 	_ui.add_child(row)
 	_search = M._ltr(LineEdit.new()) as LineEdit
 	_search.name = "Search"
 	_search.placeholder_text = "search mods"
-	_search.custom_minimum_size = Vector2(220, 40)
+	_search.custom_minimum_size = Vector2(220.0 + extra * 0.5, 40)
 	_search.clear_button_enabled = true
 	_search.add_theme_font_override("font", NGUIView.font(null))
-	_search.add_theme_font_size_override("font_size", 16)
+	_search.add_theme_font_size_override("font_size", 17)
 	var sbox := M._box(Color(0.02, 0.05, 0.1, 0.85), Color(0.35, 0.6, 0.85, 0.7), 6, 2)
 	sbox.content_margin_left = 10
 	sbox.content_margin_right = 6
@@ -137,17 +149,17 @@ func _build() -> void:
 		query.text = t
 		_refresh())
 	row.add_child(_search)
-	_type = _option(TYPE_CHOICES.map(func(c): return c[0]), 136, func(i: int):
+	_type = _option(TYPE_CHOICES.map(func(c): return c[0]), 136.0 + extra * 0.1, func(i: int):
 		query.type = TYPE_CHOICES[i][1]
 		_refresh())
 	_type.name = "Type"
 	row.add_child(_type)
-	_tag = _option(["ALL TAGS"], 130, func(i: int):
+	_tag = _option(["ALL TAGS"], 130.0 + extra * 0.1, func(i: int):
 		query.tag = "" if i == 0 else _tag.get_item_text(i).to_lower()
 		_refresh())
 	_tag.name = "Tag"
 	row.add_child(_tag)
-	_sort = _option(SORT_CHOICES.map(func(c): return c[0]), 150, func(i: int):
+	_sort = _option(SORT_CHOICES.map(func(c): return c[0]), 150.0 + extra * 0.1, func(i: int):
 		query.sort = SORT_CHOICES[i][1]
 		_refresh())
 	_sort.name = "Sort"
@@ -158,67 +170,67 @@ func _build() -> void:
 	_compat.button_pressed = query.compatible_only
 	_compat.focus_mode = Control.FOCUS_NONE
 	_compat.add_theme_font_override("font", NGUIView.font(null))
-	_compat.add_theme_font_size_override("font_size", 13)
+	_compat.add_theme_font_size_override("font_size", 14)
 	_compat.toggled.connect(func(on: bool):
 		query.compatible_only = on
 		_refresh())
 	row.add_child(_compat)
 	# left: the cards
-	var lp := M._panel(C + Vector2(-440, -166), Vector2(LIST_W + 16, 384))
+	var lp := M._panel(C + Vector2(-hw, -166), Vector2(list_w + 16, 384))
 	_ui.add_child(lp)
 	var ls := M._ltr(ScrollContainer.new()) as ScrollContainer
 	ls.position = Vector2(8, 8)
-	ls.size = Vector2(LIST_W, 368)
+	ls.size = Vector2(list_w, 368)
 	ls.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	ls.scroll_deadzone = 10
 	lp.add_child(ls)
 	_list = M._ltr(VBoxContainer.new()) as VBoxContainer
-	_list.custom_minimum_size = Vector2(LIST_W - 12, 0)
+	_list.custom_minimum_size = Vector2(list_w - 12, 0)
 	_list.add_theme_constant_override("separation", 6)
 	ls.add_child(_list)
 	# right: the selected mod
-	var dp := M._panel(C + Vector2(-22, -166), Vector2(PANEL_W, 384))
+	var dp := M._panel(C + Vector2(-hw + list_w + 26.0, -166), Vector2(panel_w, 384))
 	_ui.add_child(dp)
 	_head_icon = M._ltr(Control.new())
 	_head_icon.position = Vector2(12, 10)
 	_head_icon.size = Vector2(64, 64)
 	_head_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dp.add_child(_head_icon)
-	_head_name = M._label("", 20, Vector2(86, 4), Vector2(364, 28))
+	_head_name = M._label("", 22, Vector2(86, 2), Vector2(panel_w - 98.0, 30))
 	dp.add_child(_head_name)
-	_head_sub = M._label("", 13, Vector2(86, 30), Vector2(364, 20))
+	_head_sub = M._label("", 14, Vector2(86, 30), Vector2(panel_w - 98.0, 20))
 	_head_sub.modulate = Color(0.72, 0.82, 0.95)
 	dp.add_child(_head_sub)
 	_head_chips = M._ltr(HBoxContainer.new()) as HBoxContainer
 	_head_chips.position = Vector2(86, 52)
-	_head_chips.size = Vector2(364, 22)
+	_head_chips.size = Vector2(panel_w - 98.0, 22)
 	_head_chips.add_theme_constant_override("separation", 5)
 	_head_chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dp.add_child(_head_chips)
 	var sc := M._ltr(ScrollContainer.new()) as ScrollContainer
 	sc.name = "DetailScroll"
 	sc.position = Vector2(10, 82)
-	sc.size = Vector2(PANEL_W - 20, 200)
+	sc.size = Vector2(panel_w - 20, 200)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.scroll_deadzone = 10
 	dp.add_child(sc)
 	var col := M._ltr(VBoxContainer.new()) as VBoxContainer
-	col.custom_minimum_size = Vector2(PANEL_W - 36, 0)
+	col.custom_minimum_size = Vector2(panel_w - 36, 0)
 	col.add_theme_constant_override("separation", 8)
 	sc.add_child(col)
 	_notice_box = M._ltr(PanelContainer.new()) as PanelContainer
-	_notice = M._rich(14, PANEL_W - 60)
+	_notice = M._rich(15, panel_w - 60)
 	_notice_box.add_child(_notice)
 	col.add_child(_notice_box)
 	_progress_box = M._ltr(VBoxContainer.new()) as VBoxContainer
 	_progress_box.name = "Progress"
-	_progress_text = M._label("", 14, Vector2.ZERO, Vector2(PANEL_W - 40, 22))
+	_progress_text = M._label("", 15, Vector2.ZERO, Vector2(panel_w - 40, 22))
 	_progress_text.custom_minimum_size = _progress_text.size
 	_progress_box.add_child(_progress_text)
 	var pr := M._ltr(HBoxContainer.new()) as HBoxContainer
 	pr.add_theme_constant_override("separation", 8)
 	_progress = M._ltr(ProgressBar.new()) as ProgressBar
-	_progress.custom_minimum_size = Vector2(PANEL_W - 170, 24)
+	_progress.custom_minimum_size = Vector2(panel_w - 170, 24)
 	_progress.max_value = 1.0
 	_progress.show_percentage = false
 	_progress.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -230,39 +242,39 @@ func _build() -> void:
 	pr.add_child(_progress_btn)
 	_progress_box.add_child(pr)
 	col.add_child(_progress_box)
-	_desc = M._rich(15, PANEL_W - 44)
+	_desc = M._rich(16, panel_w - 44)
 	col.add_child(_desc)
 	_shots = M._ltr(HBoxContainer.new()) as HBoxContainer
 	_shots.name = "Screenshots"
 	_shots.add_theme_constant_override("separation", 6)
 	col.add_child(_shots)
-	_info = M._rich(13, PANEL_W - 44)
+	_info = M._rich(14, panel_w - 44)
 	_info.meta_clicked.connect(_on_link)
 	col.add_child(_info)
 	_versions = M._ltr(VBoxContainer.new()) as VBoxContainer
 	_versions.name = "Versions"
 	_versions.add_theme_constant_override("separation", 4)
 	col.add_child(_versions)
-	_primary = M._button("", PANEL_W - 20, _on_primary, 46)
+	_primary = M._button("", panel_w - 20, _on_primary, 46)
 	_primary.name = "Primary"
 	dp.add_child(_primary)
 	_primary.position = Vector2(10, 288)
 	_actions = M._ltr(HBoxContainer.new()) as HBoxContainer
 	_actions.position = Vector2(10, 338)
-	_actions.size = Vector2(PANEL_W - 20, 40)
+	_actions.size = Vector2(panel_w - 20, 40)
 	_actions.add_theme_constant_override("separation", 6)
 	dp.add_child(_actions)
 	# bottom
 	var bottom := M._ltr(HBoxContainer.new()) as HBoxContainer
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
-	bottom.position = C + Vector2(-450, 226)
-	bottom.size = Vector2(900, 56)
+	bottom.position = C + Vector2(-hw - 10.0, 226)
+	bottom.size = Vector2(layout_w + 20.0, 56)
 	bottom.add_theme_constant_override("separation", 10)
 	_ui.add_child(bottom)
 	bottom.add_child(M._button("REFRESH", 170, _on_refresh))
 	bottom.add_child(M._button("PUBLISH A MOD", 210, _on_publish))
 	bottom.add_child(M._button("MOD MANAGER", 200, func(): Game.goto("mods")))
-	_restart_btn = M._button("RESTART", 170, _on_restart)
+	_restart_btn = M._button("APPLY", 170, _on_restart)
 	bottom.add_child(_restart_btn)
 
 func _option(items: Array, w: float, cb: Callable) -> OptionButton:
@@ -324,7 +336,7 @@ func _refresh() -> void:
 		_selected = shown[0].id if not shown.is_empty() else ""
 	for it in shown: _list.add_child(_row(it))
 	if shown.is_empty():
-		var l := M._label(empty_text(), 15, Vector2.ZERO, Vector2(LIST_W - 12, 150))
+		var l := M._label(empty_text(), 15, Vector2.ZERO, Vector2(list_w - 12, 150))
 		l.name = "Empty"
 		l.custom_minimum_size = l.size
 		l.clip_text = false
@@ -360,7 +372,7 @@ func _row(it: WorkshopItem) -> Button:
 	var sel := it.id == _selected
 	var row := M._ltr(Button.new()) as Button
 	row.name = "Row_" + it.id
-	row.custom_minimum_size = Vector2(LIST_W - 12, ROW_H)
+	row.custom_minimum_size = Vector2(list_w - 12, ROW_H)
 	row.focus_mode = Control.FOCUS_NONE
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
 	for st in ["normal", "hover", "pressed", "focus"]:
@@ -373,29 +385,29 @@ func _row(it: WorkshopItem) -> Button:
 		Sfx.play2d(self, "UI_click", -6.0)
 		_selected = it.id
 		_refresh())
-	var ic := _tile(it, 46)
-	ic.position = Vector2(10, 10)
+	var ic := _tile(it, 48)
+	ic.position = Vector2(10, 9)
 	row.add_child(ic)
-	var nm := M._label(it.name, 18, Vector2(66, 6), Vector2(LIST_W - 200, 26))
+	var nm := M._label(it.name, 20, Vector2(68, 5), Vector2(list_w - 200, 28))
 	if ws.is_favorite(it.id): nm.add_theme_color_override("font_color", Color(1, 0.85, 0.4))
 	row.add_child(nm)
-	var sub := M._label(card_sub(it), 12, Vector2(66, 36), Vector2(LIST_W - 90, 20))
+	var sub := M._label(card_sub(it), 14, Vector2(68, 37), Vector2(list_w - 90, 20))
 	sub.modulate = Color(0.78, 0.88, 1.0)
 	row.add_child(sub)
 	_row_subs[it.id] = sub
 	var st := ws.status(it)
 	var label := status_label(ws, it)
 	if label != "":
-		var chip := M._chip(label, STATUS_COLOR.get(st, Color.WHITE), 11)
+		var chip := M._chip(label, STATUS_COLOR.get(st, Color.WHITE), 12)
 		chip.name = "Status"
 		row.add_child(chip)
 		chip.reset_size()
-		chip.position = Vector2(LIST_W - 24 - chip.size.x, 8)
+		chip.position = Vector2(list_w - 24 - chip.size.x, 8)
 	if it.runs_code():
-		var code := M._chip("CODE", Color8(255, 190, 70), 10)
+		var code := M._chip("CODE", Color8(255, 190, 70), 11)
 		row.add_child(code)
 		code.reset_size()
-		code.position = Vector2(LIST_W - 24 - code.size.x, 36)
+		code.position = Vector2(list_w - 24 - code.size.x, 36)
 	return row
 
 ## The card's second line: version, type, authors, or the download's progress.
@@ -412,7 +424,7 @@ static func job_text(j: WorkshopDownloader.Job) -> String:
 		"downloading": return "DOWNLOADING %d%%  (%s / %s)" % [int(j.fraction() * 100.0), size_text(j.received), size_text(j.total)]
 		"verifying": return "CHECKING THE FILE..."
 		"installing": return "INSTALLING..."
-		"done": return "INSTALLED %s. RESTART TO USE IT." % j.release.version
+		"done": return ("INSTALLED %s. TURNING IT ON..." if Mods.manager.restart_required or Mods.applying else "INSTALLED %s. IT IS ON.") % j.release.version
 		"failed": return "FAILED: " + j.error.get_slice("\n", 0)
 		"cancelled": return "CANCELLED" + (": " + j.error if j.error != "cancelled" else "")
 	return j.state.to_upper()
@@ -563,7 +575,8 @@ static func notice(service: WorkshopService, it: WorkshopItem) -> Dictionary:
 			_: t += "Nobody has reviewed this version. The Workshop's automatic checks only prove the file matches its listing, not that its code is safe. Install it only if you trust its author."
 		return {"text": t, "color": Color8(255, 190, 70)}
 	if service.pending.has(it.id) and mgr.restart_required:
-		return {"text": "[b]RESTART to apply the change.[/b]", "color": Color8(90, 170, 255)}
+		var why := Mods.apply_blocker()
+		return {"text": "[b]%s[/b]" % ("The change waits: " + why if why != "" else ("Applying the change..." if Mods.applying or Mods.auto_apply else "Not applied yet: press APPLY.")), "color": Color8(90, 170, 255)}
 	return {"text": "", "color": Color.WHITE}
 
 ## Details: id, licence, versions it needs, what it requires / works with / conflicts with (and
@@ -617,7 +630,7 @@ func _build_versions(it: WorkshopItem) -> void:
 		if not r.compatible(Mods.manager.game_version, Mods.manager.api_version): bits.append("not for this game")
 		var why := ws.blocked_reason(it, r)
 		if why != "": bits.append("blocked")
-		var l := M._label("    ".join(PackedStringArray(bits)), 13, Vector2.ZERO, Vector2(PANEL_W - 160, 34))
+		var l := M._label("    ".join(PackedStringArray(bits)), 13, Vector2.ZERO, Vector2(panel_w - 160, 34))
 		l.custom_minimum_size = l.size
 		row.add_child(l)
 		if r.version == have:
@@ -628,13 +641,13 @@ func _build_versions(it: WorkshopItem) -> void:
 			row.add_child(b)
 		_versions.add_child(row)
 		if r.changelog != "" or r.is_withdrawn():
-			var cl := M._rich(13, PANEL_W - 60)
+			var cl := M._rich(14, panel_w - 60)
 			cl.text = "[color=#b8c8d8]%s[/color]%s" % [r.changelog, ("\n[color=#ff8c50]Withdrawn: %s[/color]" % r.withdrawn) if r.is_withdrawn() else ""]
 			_versions.add_child(cl)
 	for k in ws.backups(it.id):
 		var row := M._ltr(HBoxContainer.new()) as HBoxContainer
 		row.name = "Kept_" + str(k.version).replace(".", "_")
-		var l := M._label("%s    kept copy from %s" % [k.version, Time.get_date_string_from_unix_time(int(k.time))], 13, Vector2.ZERO, Vector2(PANEL_W - 160, 34))
+		var l := M._label("%s    kept copy from %s" % [k.version, Time.get_date_string_from_unix_time(int(k.time))], 13, Vector2.ZERO, Vector2(panel_w - 160, 34))
 		l.custom_minimum_size = l.size
 		row.add_child(l)
 		var b := M._button("RESTORE", 100, _restore.bind(it, str(k.path), str(k.version)), 34)
@@ -660,11 +673,7 @@ func _on_job(j: WorkshopDownloader.Job) -> void:
 
 func _on_queue_finished() -> void:
 	_refresh()
-	var done := ws.downloader.jobs.filter(func(j: WorkshopDownloader.Job) -> bool: return j.state == "done")
-	if done.is_empty() or _offered_restart: return
-	_offered_restart = true
-	var names := PackedStringArray(done.map(func(j: WorkshopDownloader.Job) -> String: return "%s %s" % [j.item.name, j.release.version]))
-	M._offer_restart_from(self, "Installed: %s." % ", ".join(names))
+	# the installs apply by themselves (Mods.auto_apply); the list shows them on once they have
 
 func _on_restart_changed(_r: bool) -> void:
 	_refresh()
@@ -711,7 +720,6 @@ static func install_warning(service: WorkshopService, plan: Dictionary) -> Strin
 		", ".join(PackedStringArray(names)), "; ".join(PackedStringArray(reviews))]
 
 func _queue(plan: Dictionary, trust: bool) -> void:
-	_offered_restart = false
 	ws.downloader.enqueue(plan, trust)
 	_refresh()
 
@@ -732,7 +740,7 @@ func _restore(it: WorkshopItem, path: String, version: String) -> void:
 	confirm("RESTORE %s?" % version, "Puts back the copy of %s %s the game kept when it was updated (no download). The current version is kept in its turn." % [it.name, version],
 		func():
 			var res := ws.restore_backup(it.id, path)
-			if res.get("ok", false): M._offer_restart_from(self, str(res.get("message", "")))
+			if res.get("ok", false): _refresh()
 			else: msg("RESTORE", str(res.get("message", "")))
 			_refresh(), "RESTORE", "CANCEL")
 
@@ -827,9 +835,16 @@ func _pulse_restart(on: bool) -> void:
 	_restart_tw.tween_property(_restart_btn, "modulate", Color(1.3, 1.3, 1.3), 0.55).set_trans(Tween.TRANS_SINE)
 	_restart_tw.tween_property(_restart_btn, "modulate", Color.WHITE, 0.55).set_trans(Tween.TRANS_SINE)
 
+## APPLY: applies pending changes now (installs also apply by themselves when they finish).
 func _on_restart() -> void:
-	if OS.has_feature("pc"): Mods.restart()
-	else: confirm("RESTART", "The game closes now. Open it again to load the mods.", func(): Mods.restart(), "CLOSE", "LATER")
+	Mods.apply_changes()
+
+## Installs, updates and on/off applied (or waiting, or a mod that failed to load: said once).
+func _on_applied(s: Dictionary) -> void:
+	_refresh()
+	if s.has("message"): msg("MODS", str(s.message))
+	elif not (s.get("failed", []) as Array).is_empty():
+		msg("MODS", "Could not load: %s. The Mod Manager shows why." % ", ".join(PackedStringArray(s.failed)))
 
 func _on_click(name: String, path: String) -> void:
 	if name == "Button" and Screen.owner_name(path) == "Button_Top_Back": on_back()

@@ -47,12 +47,12 @@ func _init() -> void:
 
 ## The Zombies package of the registry, as a player installs it.
 func _zombies(mgr: ModManager, game, zpck: String) -> void:
-	# ---- IMPORT the Zombies pack, TRUST, restart
+	# ---- IMPORT the Zombies pack, TRUST, applied in the session (no restart)
 	var r: Dictionary = mgr.import_mod(zpck)
 	check(r.ok and r.id == "comi_zombies", "IMPORT %s: %s" % [zpck.get_file(), r.get("message", "")])
 	await _reboot(mgr)
 	var e: ModEntry = mgr.registry.get_entry("comi_zombies")
-	check(e != null and not e.builtin and e.state_name() == "needs trust", "after the restart it waits for trust (%s)" % (e.state_name() if e else "missing"))
+	check(e != null and not e.builtin and e.state_name() == "needs trust", "applied: it waits for trust (%s)" % (e.state_name() if e else "missing"))
 	mgr.set_trusted("comi_zombies", true)
 	await _reboot(mgr)
 	e = mgr.registry.get_entry("comi_zombies")
@@ -74,13 +74,12 @@ func _zombies(mgr: ModManager, game, zpck: String) -> void:
 	check(foes.size() >= 1, "zombies come (%d after %.1f s)" % [foes.size(), (Time.get_ticks_msec() - t0) / 1000.0])
 	m.queue_free()
 	await process_frame
-	# ---- uninstall: Classic again after the restart
+	# ---- uninstall, applied in the session
 	check(mgr.uninstall("comi_zombies"), "uninstall")
 	await _reboot(mgr)
-	check(mgr.registry.get_entry("comi_zombies") == null and not GameModes.available("Zombies"), "uninstalled: no Zombies after the restart")
+	check(mgr.registry.get_entry("comi_zombies") == null and not GameModes.available("Zombies"), "uninstalled and applied: no Zombies mode")
 
-func _reboot(mgr: ModManager) -> void:
-	mgr.shutdown_all()
-	mgr.boot(PackedStringArray())
-	await process_frame
+## Applies the changes in this session, the way the menus do (Mods.apply_changes: no restart).
+func _reboot(_mgr: ModManager) -> void:
+	await root.get_node("Mods").apply_changes()
 	await process_frame

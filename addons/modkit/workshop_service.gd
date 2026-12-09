@@ -35,7 +35,7 @@ var indexes := {}             # provider id -> WorkshopIndex (the one in use)
 var meta := {}                # provider id -> {time (unix), etag, error, offline: bool}
 var favorites := {}           # mod id -> true
 var installed := {}           # mod id -> {source, version, sha256, url, time}
-var pending := {}             # mod id -> version installed in this run ("" = removed); applies at the next start
+var pending := {}             # mod id -> version installed or removed ("" = removed) and not loaded yet; cleared by a reload
 var refreshing := false
 var _images := {}             # url -> Texture2D (null while loading or failed)
 
@@ -55,6 +55,8 @@ func setup(mgr: ModManager, sources: Array, root_dir := "user://workshop") -> vo
 		if not c is Dictionary: continue
 		var p := WorkshopProvider.from_config(c)
 		if p and not providers.any(func(x: WorkshopProvider) -> bool: return x.id == p.id): providers.append(p)
+	# a reload loads what was installed or removed: the registry is the truth again
+	if not mgr.mods_reloaded.is_connected(_on_reloaded): mgr.mods_reloaded.connect(_on_reloaded)
 	favorites = _read_json(root.path_join("favorites.json"), {})
 	installed = _read_json(root.path_join("installed.json"), {})
 	load_cache()
@@ -157,6 +159,10 @@ func blocklist() -> Array:
 	return out
 
 # ---------------------------------------------------------------- the player's mods and the list
+func _on_reloaded(_summary: Dictionary) -> void:
+	pending.clear()
+	index_changed.emit()
+
 func installed_entry(id: String) -> ModEntry:
 	return manager.registry.get_entry(id) if manager else null
 

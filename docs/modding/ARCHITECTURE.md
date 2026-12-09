@@ -14,7 +14,7 @@ or the game systems it hooks into. Developer guides: [MODDING_GUIDE.md](MODDING_
 | M2 core (`addons/modkit`, autoload `Mods`) | done: `tools/modkit_test.gd` (semver, manifests, resolver, events, hooks, registries, folder/zip/pck packages, path traversal, zip bombs, save store, manager boot/trust/safe mode/import/update/uninstall) |
 | M3–M5 API, hook points, registries | done: `game/modding/mod_api.gd` + `api/*.gd` (14 APIs), `game_hooks.gd` (10 hook points, 11 events), `game_registries.gd` (12 registries bound to DB tables; `DB` tables are `static var` now); `tools/modding_api_test.gd` plays a match on a mod map with a data mod and a script mod |
 | M6–M8 modes, Zombies as a mod, saves | done: "modes" registry + `GameModes`; Zombies moved to the built-in mod `mods/comi_zombies/` (since then a Workshop mod in CoMI-Mod-Registry) (the game asks the registry for its controller, bot brain, layouts, navmesh); progress mirrored in the mod's store; `ModdedSave` parks the items of missing mods; `player.cfg` save_version 2 + 3 backups; LAN protocol 7 with a mod fingerprint; `tools/modding_modes_saves_test.gd` |
-| M9 Mod Manager UI | done: `game/ui/screens/mods.gd` (the MODS card of the main map, beside BASE): list, details, settings (loaded or not: `ModManager.setting_values/set_setting`), ENABLE/DISABLE, order, TRUST & ENABLE with confirm, DELETE, LOG, IMPORT (native picker on Android), profiles, SAFE MODE, RESTART (`Mods.restart`); `tools/mod_manager_ui_test.gd` |
+| M9 Mod Manager UI | done: `game/ui/screens/mods.gd` (the MODS card of the main map, beside BASE): list, details, settings (loaded or not: `ModManager.setting_values/set_setting`), ENABLE/DISABLE, order, TRUST & ENABLE with confirm, DELETE, LOG, IMPORT (native picker on Android), profiles, SAFE MODE, APPLY (`Mods.apply_changes`, in the session; `Mods.restart` kept as a last resort); `tools/mod_manager_ui_test.gd` |
 | M10 security and performance | done: wrong-type modifiers ignored, runtime error budget (`ModManager.mute`), guards table and costs in §3.2; `tools/modding_security_perf_test.gd` |
 | M11 SDK | done: `sdk/` (own Godot project, hidden from the game by `sdk/.gdignore`): Mod Creator dock, `ModSDK` + CLI (new / manifest / validate / export), four templates, generated API stubs and reference (`tools/gen_mod_sdk.gd`, `--check` in CI), MODDING_GUIDE, CONTRIBUTING, LICENSING; `ModExporter` (flat zip, pack zip, pck with imported assets) in modkit; raw assets in folder/zip mods (`ctx.load_resource`); rules modes (a mod mode on the deathmatch flow, lobby card); `replaces` conflicts; CI packs Zombies as a `.pck` release asset; `sdk/tests/sdk_test.gd` |
 | M12 example mods, exported build | done: six examples in `sdk/examples` (content, dependency, gameplay rules mode, system, UI, progression with a save migration), `tools/modding_examples_test.gd` (installed through IMPORT, played in a match, update, parking, conflicts, corruption, safe mode, no-mods run, costs), `tools/exported_build_test.sh` (exported Classic pack + the Zombies mod .pck, in CI); the loader reads a player mod's entry script from disk (no cached older version) and a mounted player pack is never taken for a built-in mod |
@@ -178,7 +178,7 @@ trusted, which can do anything the game can):
 | a changed package of a trusted mod | trust is tied to the SHA-256 of the package: asks again | modkit |
 | a script error while loading | the mod fails, every registration it made is undone | modkit |
 | a modifier returning the wrong type | ignored (value kept), charged to the mod | modding_security_perf |
-| a mod raising errors at runtime | errors charged to it by file (Logger); past `error_budget` (100 a run) its hooks and listeners are switched off, its content stays until the restart | modding_security_perf |
+| a mod raising errors at runtime | errors charged to it by file (Logger); past `error_budget` (100 a run) its hooks and listeners are switched off, its content stays until the next apply or start | modding_security_perf |
 | a mod that stops the game from starting | two starts without the menu → safe mode; SAFE MODE in the Mod Manager | modkit, mod_manager_ui |
 
 Cost (`tools/modding_security_perf_test.gd`, headless, this machine): a hook point nobody uses
@@ -202,9 +202,11 @@ loadout.
    `_mod_init(ctx)` in load order; after the first frame `_mod_ready()`.
 7. The game runs. Hooks and events are dispatched to the enabled mods.
 
-Unloading a pack or a script is not possible in Godot at run time, so enabling, disabling,
-re-ordering and updating mods take effect **after a restart** (the manager says so). Data-only
-registrations can be undone live and are, when a mod is disabled.
+Changes apply **in the session** (`ModManager.reload`, called by `Mods.apply_changes`): every mod
+is shut down (content, hooks, listeners, nodes undone), a frame passes, and the steps above run
+again. Changes made in the menus apply by themselves; during a match or in a LAN room they wait
+(`Mods.apply_blocker`) and apply when the player is back in the menus. Save items of a mod that went
+away are parked, those of one that came back unparked, and maps refreshed. Event `mods.applied`.
 
 ### 3.4 Hook points (first set)
 
@@ -268,11 +270,14 @@ after a reset.
 - **Starts without the menu.** The boot sentinel counts starts; the lobby clears it. Tool runs
   (`--script`) are not counted, so headless tests never push the game into safe mode.
 
-- **Restart to apply.** Godot cannot unmount a resource pack or unload a compiled script. Tests
-  reboot the manager in one process: there the entry script of a player mod is read from disk
-  (`CACHE_MODE_IGNORE`), and a pack mounted earlier in the run stays mounted but is not taken for a
-  built-in mod (`ModManager.mounted_packs`). Other scripts a mod loads (`load(ctx.path(...))`, a
-  mode controller) are cached for the run: a real update needs the restart the Mod Manager asks for.
+- **Applied in the session, with Godot's limits.** Godot cannot unmount a resource pack or unload a
+  compiled script. A reload reads a player mod's scripts from disk again (`CACHE_MODE_IGNORE`: its
+  preloads are recompiled, the game's own scripts stay the same objects), mounts a pack only when
+  its SHA-256 changed, over the old one (`replace_files`), and never lets a pack replace an import
+  the game or another mod already has (ModLoader; ModValidator only allows `.import`s named after the
+  mod's own files). A removed pack stays mounted, unused, until the game closes. A code mod that
+  changes things outside `ctx` and does not undo them in `_mod_shutdown` leaves them behind: the
+  Mod Manager keeps `Mods.restart` for that case (`tools/mod_hot_apply_test.gd`).
 - **No security sandbox for scripts.** Trust is the player's decision; data/content mods are
   checked so they cannot run code.
 - **Class names in mods.** A pack cannot add to the global class cache, so mod scripts reference

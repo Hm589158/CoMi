@@ -8,10 +8,33 @@ extends RefCounted
 
 static func load_mod(mgr: ModManager, e: ModEntry) -> bool:
 	if e.package.needs_mount():
-		if not ProjectSettings.load_resource_pack(e.package.path, false):
-			e.fail("the pack could not be mounted")
-			e.state = ModEntry.State.FAILED
-			return false
+		# Mounted once per content: a reload mounts an updated pack over the old one (replace_files;
+		# a pack only ever holds mods/<id>/ and imports of its own files, see ModValidator, and never
+		# brings an import the game or another mod already has), and leaves
+		# an unchanged one as it is. The first mount never replaces anything.
+		var sha := FileAccess.get_sha256(e.package.path)
+		if mgr.mounted_hashes.get(e.id, "") != sha:
+			var imports := {}
+			for f in e.package.files:
+				if String(f.path).begins_with(".godot/imported/"): imports["res://" + String(f.path)] = true
+			# the imports it brings that nothing else has (a first mount never replaces: one the game
+			# already has stays the game's, and is never this mod's to replace later)
+			var remount := mgr.mounted_packs.has(e.id)
+			var had: Dictionary = mgr.mounted_imports.get(e.id, {})
+			var mine := {}
+			for p in imports:
+				if had.has(p) or not FileAccess.file_exists(p): mine[p] = true
+				elif remount:
+					e.fail("%s is already in the game or another mod: the pack cannot replace it" % p)
+					e.state = ModEntry.State.FAILED
+					return false
+			if not ProjectSettings.load_resource_pack(e.package.path, remount):
+				e.fail("the pack could not be mounted")
+				e.state = ModEntry.State.FAILED
+				return false
+			mgr.mounted_hashes[e.id] = sha
+			had.merge(mine)
+			mgr.mounted_imports[e.id] = had
 		e.state = ModEntry.State.MOUNTED
 		mgr.mounted_packs[e.id] = e.package.path
 	mgr.trap.watch(e.root_path, e.id)
@@ -30,7 +53,7 @@ static func load_mod(mgr: ModManager, e: ModEntry) -> bool:
 			continue
 		failed += ctx.apply_data(JSON.parse_string(text), String(rel))
 	if failed == 0 and e.runs_code():
-		if not ModLifecycle.load_entry(e, ctx, mgr.mod_root(e.id)): failed += 1
+		if not ModLifecycle.load_entry(e, ctx, mgr.mod_root(e.id), mgr.reloads > 0): failed += 1
 	for item in mgr.trap.drain():
 		var owner := mgr.registry.get_entry(item[0])
 		if owner:

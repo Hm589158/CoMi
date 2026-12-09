@@ -1,8 +1,9 @@
 extends SceneTree
 ## Modding M9: the Mod Manager screen (the MODS card of the main map) on a test mods folder: the
 ## card and its badge, the list and its states, the details (dependencies, errors, the no-sandbox
-## warning), settings of a loaded and of a not-loaded mod, ENABLE/DISABLE and order (restart
-## needed), TRUST & ENABLE through its confirmation (then the restart offer), IMPORT of a .zip,
+## warning), settings of a loaded and of a not-loaded mod, ENABLE/DISABLE and order (the change
+## waits for APPLY here: tests turn the automatic apply off), TRUST & ENABLE through its
+## confirmation (no restart offer), IMPORT of a .zip, APPLY in the session,
 ## profiles, DELETE (to .trash, data kept), SAFE MODE request, back to the map, and the layout in
 ## Arabic (RTL locales mirrored the screen: the trust button was off screen).
 ##   godot --headless --path . --script tools/mod_manager_ui_test.gd [-- ar]
@@ -122,16 +123,16 @@ func _init() -> void:
 	if pop: pop._on_btn("Button_Yes", "")
 	await process_frame
 	await process_frame
-	check(mgr.config.trust.has("glow_hud") and mgr.config.is_enabled("glow_hud", true) and mgr.restart_required, "trusted and on after YES; restart needed")
-	check(scr._status.text.contains("RESTART") and scr._restart_tw != null, "the banner says RESTART and the RESTART button pulses")
+	check(mgr.config.trust.has("glow_hud") and mgr.config.is_enabled("glow_hud", true) and mgr.restart_required, "trusted and on after YES; the change waits")
+	check(scr._status.text.contains("PRESS APPLY") and scr._restart_tw != null, "the banner says PRESS APPLY and the APPLY button pulses")
 	pop = _popup(scr)
-	check(pop != null, "...and it offers to restart now")
-	await _shot("4b_restart_offer")
+	check(pop == null, "...and no restart is offered")
+	await _shot("4b_apply_waits")
 	while pop:
 		pop.free()
 		pop = _popup(scr)
 	scr._refresh()
-	check(scr._primary.text == "DISABLE" and _action(scr, "UNTRUST") != null and scr.state_label(mgr.registry.get_entry("glow_hud")) == "RESTART", "a trusted mod waiting for its restart: DISABLE, UNTRUST, tag RESTART")
+	check(scr._primary.text == "DISABLE" and _action(scr, "UNTRUST") != null and scr.state_label(mgr.registry.get_entry("glow_hud")) == "PENDING", "a trusted mod waiting for APPLY: DISABLE, UNTRUST, tag PENDING")
 	# ---- loaded mod's settings go through its context
 	scr._select("big_guns")
 	await process_frame
@@ -141,7 +142,7 @@ func _init() -> void:
 	scr._primary.pressed.emit()
 	await process_frame
 	check(mgr.config.enabled.get("big_guns") == false, "DISABLE saved for the next start")
-	check(scr._primary.text == "ENABLE" and scr._notice.text.contains("RESTART to apply"), "...the button now reads ENABLE, and the mod says RESTART to apply")
+	check(scr._primary.text == "ENABLE" and scr._notice.text.contains("APPLY to load the change"), "...the button now reads ENABLE, and the mod says APPLY to load the change")
 	var full: Array = mgr.config.order.duplicate()
 	for other in mgr.load_order + mgr.registry.ids():
 		if not other in full: full.append(other)
@@ -156,14 +157,35 @@ func _init() -> void:
 	check(not FileAccess.file_exists(DIR + "/mods/.staging/incoming.zip"), "the staging copy is removed")
 	var bad: Dictionary = scr.import_file(ProjectSettings.globalize_path(DIR + "/nothing.zip"))
 	check(not bad.get("ok", true), "IMPORT of a missing file fails cleanly: %s" % str(bad.get("message")))
+	var said := _popup(scr)
+	check(said != null, "...and says so")
+	while said:
+		said.free()
+		said = _popup(scr)
 	var dup: Dictionary = mgr.import_mod(DIR + "/builtin/house_rules")
 	check(not dup.get("ok", true) and str(dup.get("message")).contains("built into the game"), "a built-in mod cannot be replaced")
-	await process_frame   # the restart offer after an import comes a frame later
+	await process_frame
 	var pop2 := _popup(scr)
-	check(pop2 != null, "an imported mod offers the restart that loads it")
+	check(pop2 == null and mgr.restart_required and not mgr.is_active("zipped"), "an imported data mod waits for APPLY, no restart offered (popup %s, waits %s, active %s)" % [pop2 != null, mgr.restart_required, mgr.is_active("zipped")])
 	while pop2:
 		pop2.free()
 		pop2 = _popup(scr)
+	# ---- APPLY: the waiting changes load in this session
+	scr._on_restart()
+	check(scr._status.text.contains("APPLYING"), "APPLY: the banner says it is applying")
+	await mods.changes_applied
+	scr._refresh()
+	var gh: ModEntry = mgr.registry.get_entry("glow_hud")
+	check(mgr.is_active("zipped") and not mgr.is_active("big_guns") and not mgr.restart_required and not scr._status.text.contains("APPLY"),
+		"applied in the session: the imported mod runs, the disabled one is off")
+	check(not mgr.is_active("glow_hud") and "\n".join(gh.errors).contains("big_guns"), "the trusted mod that needs it waits for it, and says why")
+	var news := _popup(scr)
+	check(news != null and _popup_text(news).contains("glow_hud") and not _popup_text(news).contains("broken"),
+		"the apply names what newly could not load, not the mods that were broken already (%s)" % (_popup_text(news) if news else "no message"))
+	while news:
+		news.free()
+		news = _popup(scr)
+	await _shot("4c_applied")
 	# ---- profiles
 	scr._toggle_profiles()
 	await process_frame
@@ -206,7 +228,7 @@ func _init() -> void:
 	scr._refresh()
 	check(scr._status.text.contains("SAFE MODE"), "the screen says SAFE MODE")
 	await _shot("6_safe_mode")
-	check(scr.has_method("_on_restart") and mods.has_method("restart"), "RESTART is wired (Mods.restart: desktop restarts itself, mobile closes)")
+	check(scr.has_method("_on_restart") and mods.has_method("restart"), "APPLY is wired; Mods.restart stays as a last resort")
 	# ---- back
 	scr.on_back()
 	for i in 8: await process_frame
@@ -234,6 +256,10 @@ func _popup(scr) -> Node:
 	for c in scr.get_children():
 		if c is NPopup and not c.is_queued_for_deletion(): return c
 	return null
+
+func _popup_text(p: NPopup) -> String:
+	var l = p.widgets.get(p.find_path("CommonPopPanel/Label_Desc"))
+	return str(l.text) if l else ""
 
 func _shot(name: String) -> void:
 	if shots == "": return

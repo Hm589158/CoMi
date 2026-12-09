@@ -17,13 +17,16 @@ extends RefCounted
 const S := ModEntry.State
 
 ## Instantiates the entry script and calls `_mod_init(ctx)`. False when the mod cannot run.
-static func load_entry(e: ModEntry, ctx: ModContext, parent: Node) -> bool:
+static func load_entry(e: ModEntry, ctx: ModContext, parent: Node, reloaded := false) -> bool:
 	if e.manifest.entry == "": return true
 	var p := e.root_path.path_join(e.manifest.entry)
 	# A player mod's files (user://) are read again from disk: the code that runs must be the code
-	# the player trusted (its hash), not a copy cached from an earlier version in this run (the
-	# Mod Manager restarts the game, but a reboot in the same process must behave the same).
-	var script = load(p) if p.begins_with("res://") else ResourceLoader.load(p, "", ResourceLoader.CACHE_MODE_IGNORE)
+	# the player trusted (its hash), not a copy cached from an earlier version in this run. After a
+	# reload (ModManager.reload) every mod's code is read again the same way, packs too: an updated
+	# pack mounted over the old one must not run the old scripts. CACHE_MODE_IGNORE also compiles
+	# the mod's own preloaded scripts again, while the game's scripts it preloads stay the same
+	# objects (checked by tools/mod_hot_apply_test.gd; REPLACE_DEEP keeps the old code).
+	var script = load(p) if p.begins_with("res://") and not reloaded else ResourceLoader.load(p, "", ResourceLoader.CACHE_MODE_IGNORE)
 	if script == null or not script is Script:
 		e.fail("cannot load the entry script %s" % e.manifest.entry)
 		return false

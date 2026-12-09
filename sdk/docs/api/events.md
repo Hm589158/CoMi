@@ -62,6 +62,19 @@ A match began (fighters spawned).
 | `map` | String map id |
 | `match` | the match Node |
 
+## `mods.applied`
+
+Mod changes were applied in this session (Mods.apply_changes: every mod was shut down and loaded again; a mod that just loaded hears it too).
+
+| Payload | |
+|---|---|
+| `active` | Array of active mod ids |
+| `added` | Array of ids turned on |
+| `removed` | Array of ids turned off or uninstalled |
+| `updated` | Array of ids whose version changed |
+| `failed` | Array of ids that newly could not load (on, but failed, blocked or invalid) |
+| `ok` | bool |
+
 ## `mods.loaded`
 
 Every mod has been loaded (before the first scene).

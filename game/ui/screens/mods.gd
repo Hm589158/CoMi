@@ -5,13 +5,14 @@ extends Screen
 ## Bottom-left: WORKSHOP opens the community mods (workshop.gd).
 ## Left: every mod found (built-in and the player's), in load order, as cards: icon, name, version,
 ## type and a coloured state. Right: the selected mod: a header (icon, name, author, type), what it
-## needs from the player (trust, a restart, why it cannot load), one main action (TRUST & ENABLE,
-## ENABLE or DISABLE), the details, its settings, and UP / DOWN (order), LOG, UNTRUST, DELETE. Top: a
-## banner when something waits (restart, safe mode, missing mods). Bottom: IMPORT (the system file
-## picker on Android, the file dialog on PC), PROFILES, SAFE MODE and RESTART.
+## needs from the player (trust, why it cannot load), one main action (TRUST & ENABLE, ENABLE or
+## DISABLE), the details, its settings, and UP / DOWN (order), LOG, UNTRUST, DELETE. Top: a banner
+## when something waits (changes being applied, safe mode, missing mods). Bottom: IMPORT (the system
+## file picker on Android, the file dialog on PC), PROFILES, SAFE MODE and APPLY.
 ##
-## Godot cannot unload a pack or a script while the game runs, so ON/OFF, order, trust, import,
-## delete and profiles take effect after a restart; the screen says so and offers RESTART.
+## ON/OFF, order, trust, import, delete, profiles and safe mode apply in this session, a frame after
+## they are made (Mods.apply_changes reloads every mod): no restart. APPLY does it at once by hand.
+## During a match or in a LAN room changes wait, and apply when the player is back in the menus.
 ##
 ## Every Control here is made left-to-right before it is placed: in an RTL locale (Arabic) Godot
 ## mirrors positions and box order of controls that inherit the locale's direction.
@@ -20,6 +21,9 @@ const C := Vector2(480, 320)
 const LIST_W := 392.0
 const ROW_H := 66.0
 const PANEL_W := 470.0
+const LAYOUT_TOP := 52.0       # _ui y of the title row (the layouts here span y 52..604, x C.x +-W/2)
+const LAYOUT_BOTTOM := 604.0   # _ui y under the bottom buttons
+const LAYOUT_MAX_W := 1240.0
 const STATE_COLOR := {"ready": Color8(110, 225, 110), "loaded": Color8(110, 225, 110), "disabled": Color8(160, 168, 178),
 	"needs trust": Color8(255, 190, 70), "blocked": Color8(255, 140, 80), "invalid": Color8(255, 90, 80),
 	"failed": Color8(255, 90, 80), "shut down": Color8(160, 168, 178), "discovered": Color8(190, 200, 210),
@@ -51,6 +55,9 @@ var _selected := ""
 var _picker: FileDialog
 var _profile_box: Control
 var _icons := {}   # id -> Texture2D or null (the mod's own icon, read once)
+var layout_w := 880.0          # the layout's width in _ui units: the screen's width allows more
+var list_w := LIST_W
+var panel_w := PANEL_W
 
 func _ready() -> void:
 	open_view("res://game/ui/ngui/RoomUI.json", "UI Root", ["Panel - MacOSLoading", "CommonPopPanel"])
@@ -60,6 +67,7 @@ func _ready() -> void:
 	_build()
 	Mods.manager.restart_required_changed.connect(func(_r): _refresh())
 	Mods.manager.mod_changed.connect(func(_id): _refresh())
+	Mods.changes_applied.connect(_on_applied)
 	_refresh()
 
 # ---------------------------------------------------------------- widgets
@@ -76,103 +84,129 @@ static func _box(bg: Color, border := Color(0, 0, 0, 0), radius := 8, width := 2
 	sb.set_corner_radius_all(radius)
 	return sb
 
+## Places a screen's _ui (laid out around C, LAYOUT_TOP..LAYOUT_BOTTOM high) in the space under the
+## top bar, scaled up to fill its height (text grows with it), and returns how wide the layout may
+## be in _ui units: the room's frame is hidden, the panels use the screen's width.
+static func fit_ui(ui: Control, scr: Screen) -> float:
+	var vs := scr.get_viewport_rect().size
+	var px := vs.y / maxf(scr.view.vh, 1.0)        # viewport units per NGUI pixel
+	var top := 104.0 * px                           # under the top bar
+	var k := clampf((vs.y - 8.0 * px - top) / (LAYOUT_BOTTOM - LAYOUT_TOP), 1.0, 1.25)
+	var origin := Vector2(vs.x * 0.5 - C.x * k, top - LAYOUT_TOP * k)   # where _ui's (0, 0) goes
+	var parent := ui.get_parent() as Control
+	var pt := parent.get_global_transform() if parent else Transform2D()
+	var ps := pt.get_scale()
+	ui.scale = Vector2(k / ps.x, k / ps.y)
+	ui.position = pt.affine_inverse() * origin
+	return clampf((vs.x - 72.0 * px) / k, 880.0, LAYOUT_MAX_W)
+
+## Hides RoomUI's 960-wide frame the screens used to sit in: the panels draw their own boxes.
+static func hide_room_frame(v: NGUIView) -> void:
+	var frame := v.find_path("Panel - Middle_Room/Sprite - bg")
+	if frame != "": v.show_node(frame, false)
+
 func _build() -> void:
 	var mid := view.node(view.find_path("Panel - Middle_Room"))
+	hide_room_frame(view)
 	_ui = _ltr(Control.new())
 	_ui.name = "ModsUI"
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.z_as_relative = false
 	_ui.z_index = 1500
-	_ui.position = -C
 	_ui.size = C * 2.0
 	(mid if mid else self).add_child(_ui)
-	_ui.add_child(_label("MODS", 28, C + Vector2(-440, -256), Vector2(150, 40)))
+	layout_w = fit_ui(_ui, self)
+	view.relaid_out.connect(func(): fit_ui(_ui, self))
+	list_w = roundf(LIST_W + (layout_w - 880.0) * 0.4)
+	panel_w = layout_w - list_w - 18.0
+	var hw := layout_w * 0.5
+	_ui.add_child(_label("MODS", 28, C + Vector2(-hw, -256), Vector2(150, 40)))
 	# the banner: what waits for the player (restart, safe mode, missing mods), else a summary
 	_banner = _ltr(Panel.new())
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_banner.position = C + Vector2(-280, -258)
-	_banner.size = Vector2(720, 44)
+	_banner.position = C + Vector2(-hw + 160.0, -258)
+	_banner.size = Vector2(layout_w - 160.0, 44)
 	_ui.add_child(_banner)
-	_status = _label("", 14, Vector2(12, 0), Vector2(696, 44), HORIZONTAL_ALIGNMENT_RIGHT)
+	_status = _label("", 15, Vector2(12, 0), Vector2(layout_w - 184.0, 44), HORIZONTAL_ALIGNMENT_RIGHT)
 	_status.clip_text = false
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.max_lines_visible = 2
 	_banner.add_child(_status)
 	# left: the mods, as cards in a scrolling list
-	var lp := _panel(C + Vector2(-440, -208), Vector2(LIST_W + 16, 424))
+	var lp := _panel(C + Vector2(-hw, -208), Vector2(list_w + 16, 424))
 	_ui.add_child(lp)
 	_list_scroll = _ltr(ScrollContainer.new())
 	_list_scroll.position = Vector2(8, 8)
-	_list_scroll.size = Vector2(LIST_W, 408)
+	_list_scroll.size = Vector2(list_w, 408)
 	_list_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_list_scroll.scroll_deadzone = 10   # a tap selects, a drag scrolls (touch)
 	lp.add_child(_list_scroll)
 	_list = _ltr(VBoxContainer.new())
-	_list.custom_minimum_size = Vector2(LIST_W - 12, 0)
+	_list.custom_minimum_size = Vector2(list_w - 12, 0)
 	_list.add_theme_constant_override("separation", 6)
 	_list_scroll.add_child(_list)
 	# right: the selected mod
-	var dp := _panel(C + Vector2(-30, -208), Vector2(PANEL_W, 424))
+	var dp := _panel(C + Vector2(-hw + list_w + 18.0, -208), Vector2(panel_w, 424))
 	_ui.add_child(dp)
 	_head_icon = _ltr(Control.new())
 	_head_icon.position = Vector2(14, 12)
 	_head_icon.size = Vector2(64, 64)
 	_head_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dp.add_child(_head_icon)
-	_head_name = _label("", 22, Vector2(90, 8), Vector2(366, 30))
+	_head_name = _label("", 24, Vector2(90, 6), Vector2(panel_w - 104.0, 32))
 	dp.add_child(_head_name)
-	_head_sub = _label("", 14, Vector2(90, 36), Vector2(366, 20))
+	_head_sub = _label("", 15, Vector2(90, 36), Vector2(panel_w - 104.0, 20))
 	_head_sub.modulate = Color(0.72, 0.82, 0.95)
 	dp.add_child(_head_sub)
 	_head_chips = _ltr(HBoxContainer.new())
 	_head_chips.position = Vector2(90, 58)
-	_head_chips.size = Vector2(366, 22)
+	_head_chips.size = Vector2(panel_w - 104.0, 22)
 	_head_chips.add_theme_constant_override("separation", 6)
 	_head_chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dp.add_child(_head_chips)
 	var scroll := _ltr(ScrollContainer.new())
 	scroll.position = Vector2(12, 88)
-	scroll.size = Vector2(PANEL_W - 24, 214)
+	scroll.size = Vector2(panel_w - 24, 214)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.scroll_deadzone = 10
 	dp.add_child(scroll)
 	var col := _ltr(VBoxContainer.new())
-	col.custom_minimum_size = Vector2(PANEL_W - 40, 0)
+	col.custom_minimum_size = Vector2(panel_w - 40, 0)
 	col.add_theme_constant_override("separation", 8)
 	scroll.add_child(col)
 	_notice_box = _ltr(PanelContainer.new())
-	_notice = _rich(15)
+	_notice = _rich(16, panel_w - 64)
 	_notice_box.add_child(_notice)
 	col.add_child(_notice_box)
-	_detail = _rich(15)
+	_detail = _rich(16, panel_w - 64)
 	col.add_child(_detail)
 	_settings = _ltr(VBoxContainer.new())
 	_settings.add_theme_constant_override("separation", 6)
 	col.add_child(_settings)
-	_primary = _button("", PANEL_W - 24, _on_primary, 50)
+	_primary = _button("", panel_w - 24, _on_primary, 50)
 	dp.add_child(_primary)
 	_primary.position = Vector2(12, 308)
 	_actions = _ltr(HBoxContainer.new())
 	_actions.position = Vector2(12, 364)
-	_actions.size = Vector2(PANEL_W - 24, 46)
+	_actions.size = Vector2(panel_w - 24, 46)
 	_actions.add_theme_constant_override("separation", 6)
 	dp.add_child(_actions)
 	# bottom: the whole collection
 	_bottom = _ltr(HBoxContainer.new())
 	_bottom.alignment = BoxContainer.ALIGNMENT_CENTER
-	_bottom.position = C + Vector2(-450, 226)
-	_bottom.size = Vector2(900, 56)
+	_bottom.position = C + Vector2(-hw - 10.0, 226)
+	_bottom.size = Vector2(layout_w + 20.0, 56)
 	_bottom.add_theme_constant_override("separation", 10)
 	_ui.add_child(_bottom)
-	var workshop := _button("WORKSHOP", 140, func(): Game.goto("workshop"))
+	var workshop := _button("WORKSHOP", 150, func(): Game.goto("workshop"))
 	workshop.name = "WorkshopButton"
 	_bottom.add_child(workshop)
-	_bottom.add_child(_button("IMPORT", 140, _on_import))
-	_bottom.add_child(_button("PROFILES", 140, _toggle_profiles))
-	_bottom.add_child(_button("SAFE MODE", 140, _on_safe_mode))
-	_restart_btn = _button("RESTART", 140, _on_restart)
+	_bottom.add_child(_button("IMPORT", 150, _on_import))
+	_bottom.add_child(_button("PROFILES", 150, _toggle_profiles))
+	_bottom.add_child(_button("SAFE MODE", 150, _on_safe_mode))
+	_restart_btn = _button("APPLY", 150, _on_restart)
 	_bottom.add_child(_restart_btn)
-	if not OS.has_feature("mobile"): _bottom.add_child(_button("FOLDER", 140, func(): OS.shell_open(ProjectSettings.globalize_path(Mods.manager.user_dir))))
+	if not OS.has_feature("mobile"): _bottom.add_child(_button("FOLDER", 150, func(): OS.shell_open(ProjectSettings.globalize_path(Mods.manager.user_dir))))
 
 ## Shared with the Workshop screen (workshop.gd), as are _label, _rich, _chip and _button.
 static func _panel(pos: Vector2, sz: Vector2) -> Panel:
@@ -310,7 +344,10 @@ static func attention_text(mgr: ModManager) -> String:
 	if mgr.safe_mode: bits.append("SAFE MODE (%s): YOUR MODS ARE OFF THIS TIME." % mgr.safe_reason.to_upper())
 	var muted: Array = mgr.registry.all().filter(func(x: ModEntry) -> bool: return x.muted)
 	if not muted.is_empty(): bits.append("SWITCHED OFF FOR ERRORS: " + ", ".join(PackedStringArray(muted.map(func(x): return mod_name(x)))).to_upper() + ".")
-	if mgr.restart_required: bits.append("RESTART TO APPLY THE CHANGES.")
+	if Mods.applying: bits.append("APPLYING THE CHANGES...")
+	elif mgr.restart_required:
+		var why := Mods.apply_blocker()
+		bits.append(("CHANGES WAIT: " + why.to_upper()) if why != "" else "CHANGES NOT APPLIED YET: PRESS APPLY.")
 	var missing: Dictionary = Mods.missing_mods()
 	if not missing.is_empty(): bits.append("NOT LOADED, THEIR SAVED ITEMS AND DATA ARE KEPT: " + ", ".join(PackedStringArray(missing.keys())).to_upper())
 	return "   ".join(PackedStringArray(bits))
@@ -334,7 +371,7 @@ func _refresh() -> void:
 	if all.filter(func(x: ModEntry) -> bool: return x.id == _selected).is_empty(): _selected = all[0].id if not all.is_empty() else ""
 	for e: ModEntry in all: _list.add_child(_row(e))
 	if all.is_empty():
-		var l := _label("No mods yet.\nIMPORT a .zip or .pck, or put mods in\n" + ProjectSettings.globalize_path(mgr.user_dir), 15, Vector2.ZERO, Vector2(LIST_W - 12, 140))
+		var l := _label("No mods yet.\nIMPORT a .zip or .pck, or put mods in\n" + ProjectSettings.globalize_path(mgr.user_dir), 15, Vector2.ZERO, Vector2(list_w - 12, 140))
 		l.custom_minimum_size = l.size
 		l.clip_text = false
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -346,7 +383,7 @@ func _row(e: ModEntry) -> Button:
 	var sel := e.id == _selected
 	var row := _ltr(Button.new()) as Button
 	row.name = "Row_" + e.id
-	row.custom_minimum_size = Vector2(LIST_W - 12, ROW_H)
+	row.custom_minimum_size = Vector2(list_w - 12, ROW_H)
 	row.focus_mode = Control.FOCUS_NONE
 	row.mouse_filter = Control.MOUSE_FILTER_PASS   # drags reach the list (touch scrolling)
 	for st in ["normal", "hover", "pressed", "focus"]:
@@ -358,28 +395,28 @@ func _row(e: ModEntry) -> Button:
 	row.pressed.connect(func():
 		Sfx.play2d(self, "UI_click", -6.0)
 		_select(e.id))
-	var ic := _icon(e, 46)
-	ic.position = Vector2(10, 10)
+	var ic := _icon(e, 48)
+	ic.position = Vector2(10, 9)
 	row.add_child(ic)
-	var nm := _label(mod_name(e), 18, Vector2(66, 7), Vector2(LIST_W - 200, 26))
+	var nm := _label(mod_name(e), 20, Vector2(68, 6), Vector2(list_w - 200, 28))
 	row.add_child(nm)
-	var sub := _label("v%s    %s%s" % [e.version(), type_name(e), "    BUILT-IN" if e.builtin else ""], 12, Vector2(66, 37), Vector2(LIST_W - 90, 20))
+	var sub := _label("v%s    %s%s" % [e.version(), type_name(e), "    BUILT-IN" if e.builtin else ""], 14, Vector2(68, 38), Vector2(list_w - 90, 20))
 	sub.modulate = Color(0.78, 0.88, 1.0)
 	row.add_child(sub)
-	var chip := _chip(state_label(e), STATE_COLOR.get(e.state_name(), Color.WHITE), 12)
+	var chip := _chip(state_label(e), STATE_COLOR.get(e.state_name(), Color.WHITE), 13)
 	chip.name = "State"
 	row.add_child(chip)
 	chip.reset_size()
-	chip.position = Vector2(LIST_W - 24 - chip.size.x, 10)
+	chip.position = Vector2(list_w - 24 - chip.size.x, 10)
 	return row
 
 func _select(id: String) -> void:
 	_selected = id
 	_refresh()
 
-## The state as the player reads it (a trusted code mod waiting for its restart says so).
+## The state as the player reads it (a trusted code mod not loaded yet says so).
 static func state_label(e: ModEntry) -> String:
-	if e.state == ModEntry.State.UNTRUSTED and e.trusted: return "RESTART"
+	if e.state == ModEntry.State.UNTRUSTED and e.trusted: return "PENDING"
 	return e.state_name().to_upper()
 
 static func type_name(e: ModEntry) -> String:
@@ -452,7 +489,7 @@ func _on_primary() -> void:
 		"DISABLE": Mods.manager.set_enabled(e.id, false)
 
 ## What the mod needs from the player, coloured: why it cannot load (red), trust (amber), a
-## pending restart (blue). {text, color}; text is "" when nothing is needed.
+## change not applied yet (blue). {text, color}; text is "" when nothing is needed.
 static func notice(e: ModEntry, mgr: ModManager) -> Dictionary:
 	var on: bool = mgr.config.is_enabled(e.id, true)
 	var t := ""
@@ -463,16 +500,16 @@ static func notice(e: ModEntry, mgr: ModManager) -> Dictionary:
 		for err in e.errors: t += "[color=#%s]• %s[/color]\n" % [RED, err]
 	elif e.runs_code() and not e.builtin and not e.trusted:
 		col = Color8(255, 190, 70)
-		t = "[b]Needs your trust.[/b] It runs its own code, and code mods are not sandboxed: it can do anything the game can. Trust it only if you trust its author, then RESTART to load it."
+		t = "[b]Needs your trust.[/b] It runs its own code, and code mods are not sandboxed: it can do anything the game can. Trust it only if you trust its author: it loads as soon as you do."
 	elif e.muted:
 		col = Color8(255, 106, 90)
-		t = "[color=#%s]Its hooks were switched off after %d errors (until the restart).[/color]" % [RED, e.runtime_errors]
+		t = "[color=#%s]Its hooks were switched off after %d errors (until the mods are applied again).[/color]" % [RED, e.runtime_errors]
 	var hint := play_hint(e)
 	if t == "" and hint != "":
 		col = Color8(110, 225, 110)
 		t = hint
 	if mgr.restart_required and on != e.is_active() and e.state != ModEntry.State.INVALID:
-		var line := "Turned %s: RESTART to apply." % ("on" if on else "off")
+		var line := "Turned %s: %s" % ["on" if on else "off", "applying..." if Mods.applying else "APPLY to load the change."]
 		if e.runs_code() and not e.builtin and not e.trusted: line = ""
 		if line != "":
 			t = (t + "\n" if t != "" else "") + "[b]%s[/b]" % line
@@ -497,7 +534,7 @@ static func mod_name(e: ModEntry) -> String:
 static func detail_text(e: ModEntry) -> String:
 	var m := e.manifest
 	var t := ""
-	if e.muted: t += "[color=#%s]Its hooks were switched off after %d errors (until the restart).[/color]\n" % [RED, e.runtime_errors]
+	if e.muted: t += "[color=#%s]Its hooks were switched off after %d errors (until the mods are applied again).[/color]\n" % [RED, e.runtime_errors]
 	if m and m.description != "": t += m.description + "\n"
 	t += "[color=#9fb7d0]"
 	t += "Id: %s   Package: %s\n" % [e.id, e.package.kind_name() if e.package else "?"]
@@ -594,14 +631,13 @@ func _setting_control(id: String, key: String, spec: Dictionary, value: Variant)
 	return le
 
 # ---------------------------------------------------------------- actions
-## TRUST & ENABLE: the honest warning first; YES trusts this exact version, turns it on and offers
-## the restart that loads it.
+## TRUST & ENABLE: the honest warning first; YES trusts this exact version and turns it on (the
+## change applies at once, see Mods.auto_apply).
 func _confirm_trust(e: ModEntry) -> void:
 	confirm("TRUST THIS MOD?", "%s runs its own code. Mods are not sandboxed: trusted code can read and change your files and saves like the game can. Only trust mods from people you trust.\nTrust applies to this exact version; an update asks again." % mod_name(e),
 		func():
 			Mods.manager.set_trusted(e.id, true)
-			if not Mods.manager.config.is_enabled(e.id, true): Mods.manager.set_enabled(e.id, true)
-			_offer_restart("%s is trusted and on." % mod_name(e)), "TRUST", "CANCEL")
+			if not Mods.manager.config.is_enabled(e.id, true): Mods.manager.set_enabled(e.id, true), "TRUST", "CANCEL")
 
 func _confirm_delete(e: ModEntry) -> void:
 	confirm("DELETE MOD?", "%s moves to the mods' .trash folder. Its saved data stays in mod_data, and items of it in your save are kept until it comes back." % mod_name(e),
@@ -612,27 +648,22 @@ func _confirm_delete(e: ModEntry) -> void:
 
 func _on_safe_mode() -> void:
 	if Mods.manager.safe_mode:
-		confirm("LEAVE SAFE MODE", "Restart with your mods on?", _on_restart, "RESTART", "LATER")
+		confirm("LEAVE SAFE MODE", "Turn your mods back on now?", func(): Mods.apply_changes(false), "TURN ON", "LATER")
 	else:
-		confirm("SAFE MODE", "Start the game once without any of your mods (built-in content stays). Use it if a mod stops the game from working.",
-			func():
-				Mods.manager.request_safe_mode()
-				_on_restart(), "RESTART", "CANCEL")
+		confirm("SAFE MODE", "Turn all of your mods off now (built-in content stays). Use it if a mod stops the game from working; if it cannot start at all, it starts in safe mode by itself.",
+			func(): Mods.apply_changes(true), "SAFE MODE", "CANCEL")
 
-## "<what happened>. Restart now?" (deferred: called from inside another pop-up's button).
-func _offer_restart(what: String) -> void:
-	_offer_restart_from(self, what)
+## A change was applied (or could not be): the list shows the new states; a mod that failed to
+## load, or a reason the change waits, is said once.
+func _on_applied(s: Dictionary) -> void:
+	_refresh()
+	if s.has("message"): msg("MODS", str(s.message))
+	elif not (s.get("failed", []) as Array).is_empty():
+		msg("MODS", "Could not load: %s. Select it to see why." % ", ".join(PackedStringArray(s.failed)))
 
-## The same offer from another screen (the Workshop).
-static func _offer_restart_from(scr: Screen, what: String) -> void:
-	(func():
-		if not is_instance_valid(scr): return
-		var how := "The game restarts and loads it." if OS.has_feature("pc") else "The game closes: open it again to load it."
-		scr.confirm("RESTART NOW?", what + "\n" + how, func(): Mods.restart(), "RESTART" if OS.has_feature("pc") else "CLOSE", "LATER")).call_deferred()
-
+## APPLY: applies pending changes now (they also apply by themselves); it reloads every mod.
 func _on_restart() -> void:
-	if OS.has_feature("pc"): Mods.restart()
-	else: confirm("RESTART", "The game closes now. Open it again to load the mods.", func(): Mods.restart(), "CLOSE", "LATER")
+	Mods.apply_changes()
 
 ## IMPORT: the system's file picker where there is one (Android: no root needed, the picked file is
 ## copied into the game's mods folder), else Godot's own file dialog.
@@ -652,8 +683,8 @@ func _on_import() -> void:
 		add_child(_picker)
 	_picker.popup_centered()
 
-## Copies the picked file in first (Android hands out content:// paths), then installs it, selects
-## it and says what is next: a code mod asks for trust (TRUST & ENABLE), the others for a restart.
+## Copies the picked file in first (Android hands out content:// paths), then installs it and selects
+## it: a data mod is on at once (the change applies by itself); a code mod asks for trust first.
 func import_file(path: String) -> Dictionary:
 	var incoming := Mods.manager.user_dir.path_join(".staging/incoming." + path.get_extension().to_lower())
 	DirAccess.make_dir_recursive_absolute(incoming.get_base_dir())
@@ -669,11 +700,11 @@ func import_file(path: String) -> Dictionary:
 	if res.get("ok", false):
 		_selected = str(res.get("id", _selected))
 		_icons.erase(_selected)
-		var e: ModEntry = Mods.manager.registry.get_entry(_selected)
-		if e and e.runs_code() and not e.trusted:
-			msg("IMPORTED", str(res.get("message", "")) + "\nIt runs code: read it, then press TRUST & ENABLE and restart.")
-		else:
-			_offer_restart(str(res.get("message", "")))
+		var pkg := ModPackage.open(str(res.get("path", "")))
+		var m := pkg.read_manifest() if pkg.error == "" else null
+		pkg.close()
+		if m and m.runs_code() and not Mods.manager.config.trust.has(m.id):
+			msg("IMPORTED", str(res.get("message", "")) + "\nIt runs code: read it, then press TRUST & ENABLE to load it.")
 	else:
 		msg("IMPORT", str(res.get("message", "")))
 	_refresh()
