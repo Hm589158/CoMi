@@ -6,7 +6,7 @@
 ![A Team Deathmatch fight on an original map](docs/images/gameplay.jpg)
 
 An offline port of **Call of Mini Infinity** to **Godot 4.7.2**, written in typed GDScript.
-It keeps the original maps, characters, weapons and sounds, and runs on Android and PC.
+It keeps the original maps, characters, weapons , and runs on Android and PC.
 
 | Main map | In battle |
 | --- | --- |
