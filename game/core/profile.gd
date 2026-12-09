@@ -58,9 +58,6 @@ const CRYSTAL_GOLD := 300
 const STARTER_VALUE := 4000
 const START_GOLD := 1000
 const START_CRYSTAL := 50   # enough to unlock weapon slot 2 (49) right away
-const DEVELOPER_BALANCE := 1000000000
-
-var developer_mode := false
 
 var gold := START_GOLD
 var crystal := START_CRYSTAL
@@ -645,18 +642,6 @@ func max_player_level() -> int:
 		highest = maxi(highest, int(key))
 	return highest
 
-func set_developer_mode(enabled: bool) -> void:
-	developer_mode = enabled
-	_save_changed()
-
-func _apply_developer_mode() -> void:
-	if not developer_mode: return
-	gold = maxi(gold, DEVELOPER_BALANCE)
-	crystal = maxi(crystal, DEVELOPER_BALANCE)
-	obsidian = maxi(obsidian, DEVELOPER_BALANCE)   # G14c: obsidian prices too
-	level = max_player_level()
-	exp = 0
-
 func exp_fraction() -> float:
 	var n := exp_to_next()
 	return 1.0 if n <= 0 else clampf(float(exp) / n, 0.0, 1.0)
@@ -1011,7 +996,6 @@ func kd() -> String:
 
 # ---------------------------------------------------------------- save
 func _save_changed() -> void:
-	_apply_developer_mode()
 	save_data()
 	changed.emit()
 	if level > _level_seen and Mods.events.has_listeners("player.level_up"):
@@ -1032,7 +1016,7 @@ func save_data() -> void:
 	var cf := ConfigFile.new()
 	cf.set_value("meta", "save_version", SAVE_VERSION)
 	for k in ["gold", "crystal", "obsidian", "level", "exp", "weapons", "avatars", "equip", "avatar",
-			"slot_unlocked", "kills", "deaths", "wins", "matches", "player_name", "developer_mode",
+			"slot_unlocked", "kills", "deaths", "wins", "matches", "player_name",
 			"train_day", "train_runs", "train_best", "skills", "skill_equip", "skill_slot2", "talents", "evolve", "bought_talent_points", "professions", "hero_sets", "hero_set2", "battle_set", "props", "prop_sets", "bomb_guide_times", "mode_tasks", "daily_day", "bot_form", "challenge_day", "challenge_wins",
 			"wheel_day", "wheel_slots", "wheel_free_day", "wheel_spins", "zombie_best", "zombie_overlord", "parked"]:
 		cf.set_value("p", k, get(k))
@@ -1052,7 +1036,7 @@ func load_data() -> void:
 	var cf := ConfigFile.new()
 	if cf.load(PATH) != OK: return
 	for k in ["gold", "crystal", "obsidian", "level", "exp", "weapons", "avatars", "equip", "avatar",
-			"slot_unlocked", "kills", "deaths", "wins", "matches", "player_name", "developer_mode",
+			"slot_unlocked", "kills", "deaths", "wins", "matches", "player_name",
 			"train_day", "train_runs", "train_best", "skills", "skill_equip", "skill_slot2", "talents", "evolve", "bought_talent_points", "professions", "hero_sets", "hero_set2", "battle_set", "props", "prop_sets", "bomb_guide_times", "mode_tasks", "daily_day", "bot_form", "challenge_day", "challenge_wins",
 			"wheel_day", "wheel_slots", "wheel_free_day", "wheel_spins", "zombie_best", "zombie_overlord", "parked"]:
 		set(k, cf.get_value("p", k, get(k)))
@@ -1063,12 +1047,10 @@ func load_data() -> void:
 	var back := ModdedSave.unpark(self)
 	var gone := ModdedSave.park(self)
 	if back > 0 or not gone.is_empty(): print("[save] mod content: %d item(s) back, parked: %s" % [back, gone])
-	_apply_developer_mode()
 
 func reset() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
 	gold = START_GOLD; crystal = START_CRYSTAL; level = 1; exp = 0
-	developer_mode = false
 	weapons = {}; avatars = {}; equip = ["weapon_001", "weapon_002", ""]; avatar = "epuip_002"
 	slot_unlocked = [true, false, false]
 	train_day = ""; train_runs = 0; train_best = {}; zombie_best = 0; zombie_overlord = false

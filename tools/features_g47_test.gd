@@ -54,27 +54,21 @@ func _init() -> void:
 	change_scene_to_file("res://game/ui/screens/options.tscn")
 	await scene_changed
 	await settle()
-	var toggle: CheckButton = current_scene._developer_toggle
-	check(not toggle.button_pressed and not profile.developer_mode, "developer mode defaults OFF on normal profile")
-	await tap_native(toggle)
-	check(profile.developer_mode and toggle.button_pressed, "actual settings tap enables developer mode under RTL")
-	check(profile.gold >= 1000000000 and profile.crystal >= 1000000000 and profile.obsidian >= 1000000000, "developer mode grants gold, gems and obsidian")
-	check(profile.level == profile.max_player_level() and profile.level == 31, "developer level comes from highest supported progression entry")
-	check(profile.exp_to_next() == 0 and is_equal_approx(profile.exp_fraction(), 1.0), "max level experience bar is valid")
-	if output != "": root.get_texture().get_image().save_png(output + "/developer_mode.png")
-	check(profile.buy("weapon_006") == "" and profile.buy("epuip_003") == "", "developer can purchase level-gated weapon and armor")
-	check(profile.gold >= 1000000000, "developer balance replenishes after purchase")
-	profile.gold = 0; profile.crystal = 0; profile.level = 1; profile.developer_mode = false
+	# the developer mode (1B gold and gems, max level) is gone from the settings: a mod from the
+	# Workshop does that now, for players who want it
+	var dev_left := current_scene.find_children("*", "CheckButton", true, false).filter(func(b): return "DEVELOPER" in String(b.text).to_upper())
+	var dev_labels := current_scene.find_children("*", "Label", true, false).filter(func(l): return "DEVELOPER" in String(l.text).to_upper())
+	check(dev_left.is_empty() and dev_labels.is_empty() and not "developer_mode" in profile, "the settings have no developer mode")
+	if output != "": root.get_texture().get_image().save_png(output + "/options.png")
+	var cf := ConfigFile.new()
+	cf.set_value("p", "developer_mode", true)
+	cf.set_value("p", "gold", 5000)
+	cf.set_value("p", "level", 3)
+	cf.save("user://player.cfg")
 	profile.load_data()
-	check(profile.developer_mode and profile.level == 31 and profile.gold >= 1000000000, "developer flag and boosted balances survive profile reload")
-	await tap_native(toggle)
-	check(not profile.developer_mode and not toggle.button_pressed, "actual settings tap disables developer mode")
-	check(profile.owned("weapon_006") and profile.owned("epuip_003") and profile.level == 31, "disabling keeps purchases and progress")
-	var before: int = profile.gold
-	var hmg: int = profile.price("weapon_008", 0)[0]
-	check(profile.buy("weapon_008") == "" and profile.gold == before - hmg, "disabled mode stops automatic balance refill")
-	profile.load_data()
-	check(not profile.developer_mode, "disabled mode persists after reload")
+	check(profile.gold == 5000 and profile.level == 3, "an old save with developer mode on loads as it is, with no refill")
+	profile.level = profile.max_player_level(); profile.exp = 0
+	check(profile.level == 31 and profile.exp_to_next() == 0 and is_equal_approx(profile.exp_fraction(), 1.0), "max level experience bar is valid")
 	# Start a real match with real HUD and actor signals. Stop AI only to make
 	# screenshots and damage/lifetime assertions deterministic.
 	profile.reset()
