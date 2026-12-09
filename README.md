@@ -3,8 +3,14 @@
 [![Android APK](https://github.com/Hm589158/CoMi/actions/workflows/android-apk.yml/badge.svg?branch=main)](https://github.com/Hm589158/CoMi/actions/workflows/android-apk.yml)
 [![Release](https://img.shields.io/github/v/release/Hm589158/CoMi?label=download)](https://github.com/Hm589158/CoMi/releases/latest)
 
+![A Team Deathmatch fight on an original map](docs/images/gameplay.jpg)
+
 An offline port of **Call of Mini Infinity** to **Godot 4.7.2**, written in typed GDScript.
 It keeps the original maps, characters, weapons and sounds, and runs on Android and PC.
+
+| Main map | In battle |
+| --- | --- |
+| ![The main map with the level badge, currencies and the MODS card](docs/images/lobby.jpg) | ![Bots trading fire across an original map](docs/images/battle.jpg) |
 
 ## Download
 
