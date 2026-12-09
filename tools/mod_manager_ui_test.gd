@@ -34,8 +34,10 @@ func _init() -> void:
 	var mgr: ModManager = mods.manager
 	var user0 := mgr.user_dir
 	var data0 := mgr.data_dir
+	var builtin0 := mgr.builtin_dir
 	_rm(DIR)
 	_write_mods()
+	mgr.builtin_dir = DIR + "/builtin"   # the game ships no built-in mods: the test brings one
 	await _reboot(mgr, DIR + "/mods", DIR + "/data")
 	# ---- the main map has the MODS card beside BASE; OPTIONS no longer has the entry
 	change_scene_to_file("res://game/ui/screens/options.tscn")
@@ -75,7 +77,7 @@ func _init() -> void:
 	check(rows.size() == mgr.registry.size() and mgr.registry.size() == 6, "one card per mod, in a scrolling list (%d cards, %d mods)" % [rows.size(), mgr.registry.size()])
 	var chip: Control = rows[0].get_node("State")
 	check(rows[0].get_global_rect().encloses(chip.get_global_rect()), "the state tag sits inside its card")
-	check(scr.entries()[0].id == "comi_zombies" or mgr.registry.get_entry(scr.entries()[0].id).load_index == 0, "listed in load order")
+	check(scr.entries()[0].id == "house_rules" or mgr.registry.get_entry(scr.entries()[0].id).load_index == 0, "listed in load order")
 	var states := {}
 	for e: ModEntry in scr.entries(): states[e.id] = e.state_name()
 	check(states.get("glow_hud") == "needs trust" and states.get("lonely") == "blocked" and states.get("broken") == "invalid" and states.get("big_guns") == "ready",
@@ -154,7 +156,7 @@ func _init() -> void:
 	check(not FileAccess.file_exists(DIR + "/mods/.staging/incoming.zip"), "the staging copy is removed")
 	var bad: Dictionary = scr.import_file(ProjectSettings.globalize_path(DIR + "/nothing.zip"))
 	check(not bad.get("ok", true), "IMPORT of a missing file fails cleanly: %s" % str(bad.get("message")))
-	var dup: Dictionary = mgr.import_mod("res://mods/comi_zombies")
+	var dup: Dictionary = mgr.import_mod(DIR + "/builtin/house_rules")
 	check(not dup.get("ok", true) and str(dup.get("message")).contains("built into the game"), "a built-in mod cannot be replaced")
 	await process_frame   # the restart offer after an import comes a frame later
 	var pop2 := _popup(scr)
@@ -191,7 +193,7 @@ func _init() -> void:
 	await process_frame
 	check(not FileAccess.file_exists(DIR + "/mods/zipped.zip") and not DirAccess.dir_exists_absolute(DIR + "/mods/zipped"), "DELETE removes it from the mods folder")
 	check(DirAccess.dir_exists_absolute(DIR + "/mods/.trash"), "...into .trash (recoverable)")
-	scr._select("comi_zombies")
+	scr._select("house_rules")
 	await process_frame
 	check(_action(scr, "DELETE") == null, "a built-in mod cannot be deleted")
 	# ---- SAFE MODE (the request only; the restart is not run in a test)
@@ -200,7 +202,7 @@ func _init() -> void:
 	cfg.load(DIR + "/mods/mods.cfg")
 	check(cfg.get_value("boot", "safe_mode_next", false) == true, "SAFE MODE is kept for the next start")
 	await _reboot(mgr, DIR + "/mods", DIR + "/data")
-	check(mgr.safe_mode and not mgr.is_active("big_guns") and mgr.is_active("comi_zombies"), "the next start runs without the player's mods, built-in ones stay")
+	check(mgr.safe_mode and not mgr.is_active("big_guns") and mgr.is_active("house_rules"), "the next start runs without the player's mods, built-in ones stay")
 	scr._refresh()
 	check(scr._status.text.contains("SAFE MODE"), "the screen says SAFE MODE")
 	await _shot("6_safe_mode")
@@ -210,6 +212,7 @@ func _init() -> void:
 	for i in 8: await process_frame
 	check(current_scene.scene_file_path.ends_with("lobby.tscn"), "BACK returns to the map")
 	# ---- clean up
+	mgr.builtin_dir = builtin0
 	await _reboot(mgr, user0, data0)
 	game.refresh_maps()
 	state.restore()
@@ -248,6 +251,8 @@ func _reboot(mgr: ModManager, user_dir: String, data_dir: String) -> void:
 
 func _write_mods() -> void:
 	var base := {"game_version": ">=0.19", "api_version": "^1"}
+	_json(DIR + "/builtin/house_rules/mod.json", base.merged({"id": "house_rules", "name": "House Rules", "version": "1.0.0", "type": "data",
+		"description": "A built-in mod (a game that ships one lists it first)."}, true))
 	_json(DIR + "/mods/big_guns/mod.json", base.merged({"id": "big_guns", "name": "Big Guns", "version": "1.1.0", "type": "data",
 		"description": "A heavier rifle.", "authors": ["Test"], "license": "CC0-1.0", "data": ["content.json"],
 		"settings": [{"key": "damage_mul", "type": "float", "default": 1.0, "min": 0.5, "max": 3.0, "label": "Damage"}]}, true))

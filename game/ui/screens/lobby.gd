@@ -7,7 +7,7 @@ const PORTED_MODES := ["Team Deathmatch", "Duel", "King of the Hill", "Drop the 
 ## PlayModeConfig keys differ from the button captions for some modes
 const MODE_CFG := {"Shooting Range": "Train Enemy"}
 const TRAIN_ART := "loading_d"   # LoadingUI art used by the original for CoMHalo_Map_Train
-## G25: the Extended edition puts Zombies Survival on the unported Fight for Cash card.
+## G25: the Zombies mod, when installed, puts Zombies Survival on the unported Fight for Cash card.
 const ZOMBIES := "Zombies"
 const ZOMBIES_BUTTON := "Button_FightForCash"
 const ZOMBIES_MAP := "Map011_Net"
@@ -252,7 +252,7 @@ func _zombies_card(b: String) -> void:
 	var w = view.widgets.get(bg)
 	if w is TextureRect: w.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 
-## G25 Zombies (Extended): the run's rules and the best round so far, on the New Cassandra art.
+## G25 Zombies (the mod): the run's rules and the best round so far, on the New Cassandra art.
 func _show_zombies_pop() -> void:
 	view.set_sprite(view.find_path("Middle_Task/Image_Middle_MapImg"), "LoadingUI", "loading_c")   # Map011 Spaceport (loading.gd MAP_ART)
 	view.set_text(view.find_path("Middle_Task/Label_Middle_MapName"), "ZOMBIES SURVIVAL")

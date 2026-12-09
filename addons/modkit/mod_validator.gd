@@ -108,7 +108,7 @@ static func path_problem(p: String) -> String:
 	if p.length() > max_path_length: return "path longer than %d characters" % max_path_length
 	if p.begins_with("/") or p.begins_with("\\"): return "absolute path"
 	if p.contains("\\"): return "backslash in path"
-	if p.contains("\u0000"): return "NUL in path"
+	if p.contains("\uFFFD"): return "NUL in path"   # a NUL in a name decodes to U+FFFD (a String holds no NUL)
 	if p.length() > 1 and p[1] == ":": return "drive letter in path"
 	if p.contains("://"): return "URL in path"
 	for seg in p.split("/"):

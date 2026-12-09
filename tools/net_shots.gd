@@ -5,7 +5,7 @@ extends SceneTree
 ## 1 the rooms found on the Wi-Fi   2 JOIN BY IP   3 a full room seen by the host (two brothers
 ## joined)   4 the match: another player's fighter with his name and level. Players other than the
 ## host are faked in Net.players (no second process); the match starts after the load wait.
-## With `zombies` (N2): 5 the Zombies room (one squad, Extended) and 6 the Zombies run with a
+## With `zombies` (N2): 5 the Zombies room (one squad; needs the Zombies mod in mods/) and 6 the Zombies run with a
 ## teammate, instead of 3 and 4. With `koh` or `bomb` (N3): 7/9 that room, 8/10 its match. With
 ## `heroes` (N4): 11 the room with hero sets (the host's SET button), 12 the match: the host's
 ## Sarutobi with his hero skills, a teammate's Mecha smith beside his spider. With `rejoin` (N6):

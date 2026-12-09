@@ -105,7 +105,8 @@ func _init() -> void:
 	current_scene._on_host()
 	check(net.is_host(), "this machine hosts")
 	await _drop_test()
-	await _zombies_test()
+	if GameModes.available("Zombies"): await _zombies_test()   # Zombies is a Workshop mod: run when it is installed
+	else: print("SKIP the Zombies rejoin: the comi_zombies mod is not installed")
 	await _late_test()
 	_finish(user_state)
 

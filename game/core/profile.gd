@@ -80,7 +80,7 @@ var player_name := "Player"
 var train_day := ""          # Shooting Range: rewarded runs reset each day (original "0/3")
 var train_runs := 0
 var train_best := {}         # difficulty -> best score
-var zombie_best := 0         # G25 Zombies (Extended): the highest round reached
+var zombie_best := 0         # G25 Zombies (the mod): the highest round reached
 var zombie_overlord := false # Z9: THE OVERLORD slain (each run starts with 30000 points and every perk)
 var parked := {}             # modding: items of mods that are not loaded, kept until they return (ModdedSave)
 ## The save's format (player.cfg [meta] save_version): 1 = before modding, 2 = mod ids and "parked".
@@ -842,7 +842,7 @@ func apply_train(score: int, finished: bool, difficulty: String) -> Dictionary:
 	_save_changed()
 	return {"gold": g, "exp": e, "crystal": 0, "levels": ups, "rewarded": rewarded, "best": new_best}
 
-## G25 Zombies (Extended edition, a port addition): pay for a run by the rounds survived and the
+## G25 Zombies (the comi_zombies mod, a port addition): pay for a run by the rounds survived and the
 ## kills, in line with a Team Deathmatch (a 5-minute TDM pays ~550 gold; a run to round 8 ~1,200).
 ## Assumption, recorded in README_AR G25.
 static func zombies_reward(survived: int, k: int) -> Dictionary:

@@ -1,11 +1,9 @@
 class_name Edition
-## G25: the game ships as two separate apps built from this one project.
-##  - Classic  (com.hamani.comi.offline):  the original game, as ported.
-##  - Extended (com.hamani.comi.extended): the original game plus new systems that were never in it
-##    (first: the Zombies survival mode, the built-in mod res://mods/comi_zombies/, which the Classic
-##    export leaves out; Classic players can import it as a pack). Game code asks GameModes.
-## The Extended export preset sets the custom feature "extended"; on desktop and in tests the
-## command-line flag `--extended` (after `--`) selects it.
+## The game ships as one app (com.hamani.comi.offline). The Extended edition (G25) is gone: Zombies
+## Survival, the only system it added, is now a Workshop mod (CoMI-Mod-Registry, comi_zombies).
+## The class stays because mods can read it (GameApi.edition()/is_extended()) and a mode may still
+## declare "edition": "extended"; no export sets the "extended" feature any more, so a build is
+## Classic unless `--extended` (after `--`) is passed on desktop or a test forces it.
 
 static var _forced := -1
 

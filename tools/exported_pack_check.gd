@@ -1,9 +1,11 @@
 extends SceneTree
-## Modding M12, exported build end to end: runs INSIDE an exported Classic pack (no tools/, no
-## mods/comi_zombies/) and installs Zombies the way a Classic player does, from the .pck that
-## tools/export_mod.gd makes (the release asset). Started by tools/exported_build_test.sh:
+## Modding M12, exported build end to end: runs INSIDE the exported game pack (no tools/, no mods/,
+## no SDK) and, given the Zombies package of the community registry (a code mod), installs it the way
+## a player's IMPORT does, trusts it, plays a Zombies match and removes it. Started by
+## tools/exported_build_test.sh:
 ##   godot --headless --main-pack build/e2e/classic.pck --script <abs>/tools/exported_pack_check.gd \
-##     -- --mods-dir=<tmp>/mods --mod-data-dir=<tmp>/data --zombies-pck=<abs>/comi_zombies.pck
+##     -- --mods-dir=<tmp>/mods --mod-data-dir=<tmp>/data [--zombies-pck=<abs>/comi_zombies.pck]
+## Without --zombies-pck the Zombies part is skipped (and says so).
 ## Self-contained (tools/ is not in the pack). The player's save files are put back at the end.
 
 const SAVES := ["user://player.cfg", "user://player.cfg.bak1", "user://player.cfg.bak2", "user://player.cfg.bak3", "user://profile.cfg"]
@@ -26,9 +28,25 @@ func _init() -> void:
 	# ---- the exported Classic build
 	check(not OS.has_feature("extended") and mods.api.game.edition() == "CLASSIC", "running the Classic build (%s)" % mods.api.game.edition())
 	check(not DirAccess.dir_exists_absolute("res://tools"), "running from the pack: no tools/ inside")
-	check(not FileAccess.file_exists("res://mods/comi_zombies/mod.json") and not DirAccess.dir_exists_absolute("res://sdk"), "the Classic pack carries neither Zombies nor the SDK")
-	check(mgr.registry.get_entry("comi_zombies") == null and not GameModes.available("Zombies") and GameModes.rules_modes().is_empty(), "no Zombies mode, no mods")
+	check(not DirAccess.dir_exists_absolute("res://mods") and not DirAccess.dir_exists_absolute("res://sdk"), "the game pack carries no built-in mods and no SDK")
+	check(mgr.registry.ids().is_empty() and not GameModes.available("Zombies") and GameModes.rules_modes().is_empty(), "no mods, no Zombies mode")
 	check(mgr.user_dir.ends_with("/mods") and not mgr.user_dir.begins_with("user://mods"), "player mods in the test folder %s" % mgr.user_dir)
+	if zpck == "":
+		print("SKIP the Zombies package (no --zombies-pck): install, trust, a match, uninstall")
+	else:
+		await _zombies(mgr, game, zpck)
+	mgr.shutdown_all()
+	for p in SAVES:
+		if keep[p] == null: DirAccess.remove_absolute(p)
+		else:
+			var f := FileAccess.open(p, FileAccess.WRITE)
+			f.store_buffer(keep[p])
+			f.close()
+	print("EXPORTED BUILD TEST: %s (%d failures)" % ["PASS" if failures == 0 else "FAIL", failures])
+	quit(1 if failures else 0)
+
+## The Zombies package of the registry, as a player installs it.
+func _zombies(mgr: ModManager, game, zpck: String) -> void:
 	# ---- IMPORT the Zombies pack, TRUST, restart
 	var r: Dictionary = mgr.import_mod(zpck)
 	check(r.ok and r.id == "comi_zombies", "IMPORT %s: %s" % [zpck.get_file(), r.get("message", "")])
@@ -39,7 +57,7 @@ func _init() -> void:
 	await _reboot(mgr)
 	e = mgr.registry.get_entry("comi_zombies")
 	check(e != null and e.state_name() == "ready", "trusted: Zombies loads from the pack (%s)" % ("; ".join(e.errors) if e else "missing"))
-	check(FileAccess.file_exists("res://mods/comi_zombies/zombie_mode.gd") and GameModes.available("Zombies"), "the pack is mounted at res://mods/comi_zombies/ and Classic offers Zombies")
+	check(FileAccess.file_exists("res://mods/comi_zombies/zombie_mode.gd") and GameModes.available("Zombies"), "the pack is mounted at res://mods/comi_zombies/ and the game offers Zombies")
 	check(GameModes.maps("Zombies").size() == 2, "its map layouts come from the pack %s" % str(GameModes.maps("Zombies").map(func(m): return m.id)))
 	check(mgr.fingerprint() == "none", "a mode mod does not split LAN rooms")
 	# ---- a Zombies match in the Classic build
@@ -51,7 +69,7 @@ func _init() -> void:
 	var m = current_scene
 	while Time.get_ticks_msec() - t0 < 12000 and get_nodes_in_group("actors").size() < 2:
 		await physics_frame
-	check(m != null and m.is_zombies and m.player != null and m.player.alive, "a Zombies match starts from the mod pack")
+	check(m != null and m.is_zombies and m.player != null and m.player.alive, "a Zombies match starts from the registry's package")
 	var foes: Array = get_nodes_in_group("actors").filter(func(a): return not a.is_player)
 	check(foes.size() >= 1, "zombies come (%d after %.1f s)" % [foes.size(), (Time.get_ticks_msec() - t0) / 1000.0])
 	m.queue_free()
@@ -60,15 +78,6 @@ func _init() -> void:
 	check(mgr.uninstall("comi_zombies"), "uninstall")
 	await _reboot(mgr)
 	check(mgr.registry.get_entry("comi_zombies") == null and not GameModes.available("Zombies"), "uninstalled: no Zombies after the restart")
-	mgr.shutdown_all()
-	for p in SAVES:
-		if keep[p] == null: DirAccess.remove_absolute(p)
-		else:
-			var f := FileAccess.open(p, FileAccess.WRITE)
-			f.store_buffer(keep[p])
-			f.close()
-	print("EXPORTED BUILD TEST: %s (%d failures)" % ["PASS" if failures == 0 else "FAIL", failures])
-	quit(1 if failures else 0)
 
 func _reboot(mgr: ModManager) -> void:
 	mgr.shutdown_all()

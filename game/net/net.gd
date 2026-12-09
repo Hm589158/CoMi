@@ -21,7 +21,7 @@ const LOAD_TIMEOUT := 45.0     # the host starts without a peer still loading af
 const RECONNECT_FOR := 30.0    # N6: a player whose connection dropped mid-match tries to come back this long
 const RETRY_EVERY := 3.0       # N6: a new attempt this often
 const ZOMBIES := "Zombies"
-const SQUAD_NAMES := ["Rook", "Vega", "Mako", "Juno"]   # ZombieSquad.NAMES (the Classic build has no res://mods/comi_zombies/)
+const SQUAD_NAMES := ["Rook", "Vega", "Mako", "Juno"]   # ZombieSquad.NAMES (the game itself has no Zombies code: it is a Workshop mod)
 const TAG := "comi-lan"
 enum {OFF, HOST, CLIENT}
 
@@ -65,7 +65,7 @@ func is_host() -> bool: return role == HOST
 func is_client() -> bool: return role == CLIENT
 func my_id() -> int: return multiplayer.get_unique_id() if role != OFF else 1
 
-## The modes a room can play: Team Deathmatch and Duel; N2: Zombies co-op (Extended edition);
+## The modes a room can play: Team Deathmatch and Duel; N2: Zombies co-op (with the Zombies mod);
 ## N3: King of the Hill and Drop the Bomb.
 const KOH := "King of the Hill"
 const BOMB := "Drop the Bomb"
@@ -110,7 +110,7 @@ func mods_diff(theirs: Array) -> String:
 		if not m in mine: parts.append("%s (yours only)" % m)
 	return ", ".join(PackedStringArray(parts)).to_upper() if not parts.is_empty() else "?"
 
-## Every player in the room can play Zombies (the Extended edition, or the Zombies mod in Classic).
+## Every player in the room can play Zombies (has the Zombies mod installed; "ext" keeps its old name).
 func all_extended() -> bool:
 	for id in players:
 		if not players[id].get("ext", false): return false

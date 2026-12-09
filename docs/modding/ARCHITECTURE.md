@@ -13,7 +13,7 @@ or the game systems it hooks into. Developer guides: [MODDING_GUIDE.md](MODDING_
 | M1 analysis and plan | done (this file) |
 | M2 core (`addons/modkit`, autoload `Mods`) | done: `tools/modkit_test.gd` (semver, manifests, resolver, events, hooks, registries, folder/zip/pck packages, path traversal, zip bombs, save store, manager boot/trust/safe mode/import/update/uninstall) |
 | M3–M5 API, hook points, registries | done: `game/modding/mod_api.gd` + `api/*.gd` (14 APIs), `game_hooks.gd` (10 hook points, 11 events), `game_registries.gd` (12 registries bound to DB tables; `DB` tables are `static var` now); `tools/modding_api_test.gd` plays a match on a mod map with a data mod and a script mod |
-| M6–M8 modes, Zombies as a mod, saves | done: "modes" registry + `GameModes`; Zombies moved to the built-in mod `mods/comi_zombies/` (the game asks the registry for its controller, bot brain, layouts, navmesh); progress mirrored in the mod's store; `ModdedSave` parks the items of missing mods; `player.cfg` save_version 2 + 3 backups; LAN protocol 7 with a mod fingerprint; `tools/modding_modes_saves_test.gd` |
+| M6–M8 modes, Zombies as a mod, saves | done: "modes" registry + `GameModes`; Zombies moved to the built-in mod `mods/comi_zombies/` (since then a Workshop mod in CoMI-Mod-Registry) (the game asks the registry for its controller, bot brain, layouts, navmesh); progress mirrored in the mod's store; `ModdedSave` parks the items of missing mods; `player.cfg` save_version 2 + 3 backups; LAN protocol 7 with a mod fingerprint; `tools/modding_modes_saves_test.gd` |
 | M9 Mod Manager UI | done: `game/ui/screens/mods.gd` (the MODS card of the main map, beside BASE): list, details, settings (loaded or not: `ModManager.setting_values/set_setting`), ENABLE/DISABLE, order, TRUST & ENABLE with confirm, DELETE, LOG, IMPORT (native picker on Android), profiles, SAFE MODE, RESTART (`Mods.restart`); `tools/mod_manager_ui_test.gd` |
 | M10 security and performance | done: wrong-type modifiers ignored, runtime error budget (`ModManager.mute`), guards table and costs in §3.2; `tools/modding_security_perf_test.gd` |
 | M11 SDK | done: `sdk/` (own Godot project, hidden from the game by `sdk/.gdignore`): Mod Creator dock, `ModSDK` + CLI (new / manifest / validate / export), four templates, generated API stubs and reference (`tools/gen_mod_sdk.gd`, `--check` in CI), MODDING_GUIDE, CONTRIBUTING, LICENSING; `ModExporter` (flat zip, pack zip, pck with imported assets) in modkit; raw assets in folder/zip mods (`ctx.load_resource`); rules modes (a mod mode on the deathmatch flow, lobby card); `replaces` conflicts; CI packs Zombies as a `.pck` release asset; `sdk/tests/sdk_test.gd` |
@@ -22,12 +22,11 @@ or the game systems it hooks into. Developer guides: [MODDING_GUIDE.md](MODDING_
 
 ## 1. The game today (analysis)
 
-Godot 4.7.2, GDScript, mobile renderer, Jolt physics. One project, two exports:
-
-| Export | Feature tag | Content |
-|---|---|---|
-| Classic (`com.hamani.comi.offline`) | none | the original game as ported |
-| Extended (`com.hamani.comi.extended`) | `extended` | Classic plus the Zombies survival mode |
+Godot 4.7.2, GDScript, mobile renderer, Jolt physics. One project, one app
+(`com.hamani.comi.offline`, the original game as ported). The Extended export (G25) is gone: its
+Zombies survival mode is the Workshop mod `comi_zombies` (CoMI-Mod-Registry, `sources/comi_zombies`).
+The analysis below (sections 1-3) was written while Zombies was built in; the file references to
+`res://mods/comi_zombies/` now point into that mod.
 
 ### 1.1 Autoloads (global services)
 
@@ -138,7 +137,7 @@ game/modding/             CoMI host: the public game API
                           StatsAPI, QuestAPI, UIAPI, SaveAPI, AudioAPI, InputAPI, ContentAPI (ModesAPI: M6)
   game_hooks.gd           GameHooks: the catalogue of hook points and events (names, args, docs)
   game_registries.gd      GameRegistries: the game's registries bound to the DB tables, the map list
-mods/<mod_id>/            built-in mods (same layout as external ones): comi_zombies
+mods/<mod_id>/            built-in mods (same layout as external ones): none ship now
 user://mods/              installed mods: folders, .zip, .pck; mods.cfg; logs/
 user://mod_data/<id>/     each mod's saved data
 sdk/                      the standalone modding SDK (Godot project, generated API, templates, tools)
@@ -246,11 +245,11 @@ requires every player to have the mode available (`GameModes.available`).
 ### 3.7 Modes and Zombies
 
 The "modes" registry (`GameModes.table`) holds the five original modes and the modes mods add:
-`{name, controller, bot_brain, layout, nav, lan, edition}`. Zombies is the built-in mod
-`comi_zombies` (type `overhaul`): its entry script registers the mode, and the game (match, lobby,
-LAN) asks `GameModes` for whether the mode is available and which scripts and files it uses. With
-`edition: "extended"`, the copy built into the game shows only in the Extended edition; the same
-mod imported by the player (a pack) plays in Classic too. Zombies progress (best round, OVERLORD
+`{name, controller, bot_brain, layout, nav, lan, edition}`. Zombies is the Workshop
+mod `comi_zombies` (type `overhaul`, CoMI-Mod-Registry): its entry script registers the mode, and
+the game (match, lobby, LAN) asks `GameModes` for whether the mode is available and which scripts
+and files it uses. (Until 1.0.1 it was built into the game with `edition: "extended"`, which shows a
+built-in copy only in an Extended build; the rule stays in `GameModes` for other mods.) Zombies progress (best round, OVERLORD
 slain) stays in the profile for the lobby, the end screen and LAN, and is mirrored in the mod's
 store (`user://mod_data/comi_zombies/progress.json`), which only ever grows and restores the profile
 after a reset.

@@ -45,7 +45,7 @@ Fields of `Map010_Net`: `name`, `modes`.
 
 ## `modes`
 
-6 original entries.
+5 original entries.
 Required fields: `name`.
 Fields of `tdm`: `name`, `lan`.
 
