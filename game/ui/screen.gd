@@ -4,7 +4,7 @@ extends Control
 
 var background: ColorRect
 var view: NGUIView
-var music_family := "Mus_menu"   # KEEP_MUSIC: leave whatever is playing
+var music_family := ""   # "": the menus play no music; KEEP_MUSIC: leave whatever is playing
 const KEEP_MUSIC := "keep"
 var currency_strip: HBoxContainer
 
@@ -29,7 +29,8 @@ func open_view(json: String, root: String, skip := []) -> void:
 	for p in view.nodes:
 		var nm: String = view.data[p].name
 		if nm == "Circle" or nm == "Image_Top_Fade" or nm.begins_with("Image_Shop_Notice") or nm == "Notice": view.nodes[p].visible = false
-	if music_family != KEEP_MUSIC: Game.play_music(music_family)
+	if music_family == "": Game.stop_music()
+	elif music_family != KEEP_MUSIC: Game.play_music(music_family)
 	if Profile.changed.is_connected(refresh_top) == false: Profile.changed.connect(refresh_top)
 	refresh_top()
 	var version := Label.new()
