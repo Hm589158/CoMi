@@ -98,7 +98,7 @@ godot --headless --path . --script tools/map_fixes_test.gd
 godot --headless --path . --script tools/prematch_test.gd
 godot --headless --path . --script tools/wing_test.gd
 godot --headless --path . --script tools/perf_test.gd
-godot --headless --path . --fixed-fps 60 --script tools/anim_test.gd   # split-body animation
+godot --headless --path . --fixed-fps 60 --script tools/anim_test.gd   # split-body animation; every suit upright (Role13 turned rig)
 godot --headless --path . --script tools/legacy_anim_test.gd            # legacy Unity Animation clips, UV scroll
 godot --headless --path . --script tools/smooth_g19_test.gd            # physics interpolation, room frame/seats, preview size
 godot --headless --path . --script tools/hit_feel_g20_test.gd          # full-screen hit effect, hit camera roll, dead FOV

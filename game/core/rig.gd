@@ -59,6 +59,7 @@ func setup(avatar_name: String) -> void:
 	for mi in skeleton.get_children():
 		if mi is MeshInstance3D and mi.skin != null:
 			mi.skeleton = NodePath("..")
+	_match_player_rig()
 	_add_prop_bone()
 	_add_head_nub()
 	_upbody = skeleton.find_bone(UPPER_ROOT)
@@ -117,6 +118,32 @@ func mount_props(types: Array, shop := false) -> void:
 		props[t] = fx
 		if m.hide_helmet:
 			for mi in avatar.find_children("helmet_*", "GeometryInstance3D", true, false): mi.visible = false
+
+## AvatarMounter puts every suit's mesh on Player.prefab's bones, which the shared clips animate.
+## Role13 (SUIT OF MYSTERY) ships a skeleton whose bone frames are turned (Spine 180 degrees,
+## Pelvis 90) although its skin is bound to Player.prefab's pose: the clips, which set Player.prefab
+## local rotations, laid the fighter on its side. Such a skeleton takes Player.prefab's rests.
+## The other suits match it (their few-mm bone lengths are kept).
+const RIG_TOLERANCE_DEG := 1.0
+func _match_player_rig() -> void:
+	var ref: Node = load("res://Assets/Resources/player/Player.prefab.scn").instantiate()
+	var rests := {}
+	for n in ref.find_children("*", "Node3D", true, false): rests[String(n.name)] = n.transform
+	ref.free()
+	var turned := false
+	for i in skeleton.get_bone_count():
+		var nm := skeleton.get_bone_name(i)
+		if not rests.has(nm): continue
+		var q: Quaternion = rests[nm].basis.get_rotation_quaternion()
+		if rad_to_deg(skeleton.get_bone_rest(i).basis.get_rotation_quaternion().angle_to(q)) > RIG_TOLERANCE_DEG:
+			turned = true
+			break
+	if not turned: return
+	for i in skeleton.get_bone_count():
+		var nm := skeleton.get_bone_name(i)
+		if rests.has(nm):
+			skeleton.set_bone_rest(i, rests[nm])
+			skeleton.reset_bone_pose(i)
 
 func _add_prop_bone() -> void:
 	if skeleton.find_bone("Bip01 Prop1") != -1: return

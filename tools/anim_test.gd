@@ -3,7 +3,8 @@ extends SceneTree
 ##   godot --headless --path . --fixed-fps 60 --script tools/anim_test.gd
 ## Clip lengths follow the keys, the halves cross-fade (no pop when the state changes), the legs move
 ## through the whole run cycle, a shot's clip fits the fire interval, the reload clip fits the reload
-## time and a death clip plays to its last key.
+## time and a death clip plays to its last key. Every suit stands upright in the shared clips (Role13,
+## SUIT OF MYSTERY, ships turned bone frames and used to lie on its side).
 var failures := 0
 const DT := 1.0 / 60.0
 const LIMBS := ["Bip01 L Thigh", "Bip01 R Thigh", "Bip01 L Calf", "Bip01 R Calf", "Bip01 L UpperArm", "Bip01 R UpperArm", "Bip01 Spine1"]
@@ -129,6 +130,43 @@ func _initialize() -> void:
 	check(absf(lo_s - 0.9) < 0.01 and absf(up_s - 1.2) < 0.01, "Sarutobi's legs run at x0.75 of the arms (%.2f / %.2f)" % [lo_s, up_s])
 	r.play("run", false, false, false, 1.2); r.tree.advance(DT)
 	check(absf(float(r.tree.get("parameters/lower_%s_s/scale" % r._slot.lower)) - 1.2) < 0.01, "other avatars run their legs at the full speed")
+
+	# every suit is posed upright by the shared clips (AvatarMounter: the mesh rides Player.prefab's
+	# bones). The skinning transform (bone pose x bind pose) of the body mesh must turn the mesh like
+	# Role02's in the same idle frame; a turned skeleton laid Role13 on its side.
+	var skin_turn := func(s) -> Dictionary:
+		var sk: Skeleton3D = s.skeleton
+		var out := {}
+		for mi in sk.get_children():
+			if not (mi is MeshInstance3D and mi.skin): continue
+			for i in mi.skin.get_bind_count():
+				var nm := String(mi.skin.get_bind_name(i))
+				var bi := sk.find_bone(nm)
+				if bi >= 0 and not out.has(nm): out[nm] = (sk.get_bone_global_pose(bi) * mi.skin.get_bind_pose(i)).basis.get_rotation_quaternion()
+		return out
+	var posed := func(model: String):
+		var s = load("res://game/core/rig.gd").new(); holder.add_child(s)
+		s.setup(model)
+		s.set_suffix("_SubmachineGuns")
+		s.tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+		for k in 10:
+			s.play("idle", false, false, false, 1.0); s.tree.advance(DT)
+		return s
+	var ref_rig = posed.call("Role02")
+	var ref_turn: Dictionary = skin_turn.call(ref_rig)
+	ref_rig.queue_free()
+	var lying := []
+	for f in DirAccess.get_files_at("res://Assets/Resources/avatars"):
+		if not f.ends_with(".prefab.scn"): continue
+		var model := f.get_slice(".prefab", 0)
+		var s = posed.call(model)
+		var worst := 0.0
+		var turn: Dictionary = skin_turn.call(s)
+		for nm in ["Bip01 Pelvis", "Bip01 Spine", "Bip01 Spine1", "Bip01 Head"]:
+			if turn.has(nm) and ref_turn.has(nm): worst = maxf(worst, rad_to_deg(turn[nm].angle_to(ref_turn[nm])))
+		if worst > 15.0: lying.append("%s %.0f deg" % [model, worst])
+		s.queue_free()
+	check(lying.is_empty(), "every suit stands upright in the idle pose %s" % [lying])
 
 	holder.queue_free()
 	await process_frame

@@ -1,16 +1,32 @@
-# Call of Mini Infinity — Godot Port
+<p align="center">
+  <img src="docs/images/banner.jpg" alt="Call of Mini Infinity: Godot Port" width="100%">
+</p>
 
-[![Android APK](https://github.com/Hm589158/CoMi/actions/workflows/android-apk.yml/badge.svg?branch=main)](https://github.com/Hm589158/CoMi/actions/workflows/android-apk.yml)
-[![Release](https://img.shields.io/github/v/release/Hm589158/CoMi?label=download)](https://github.com/Hm589158/CoMi/releases/latest)
+<h1 align="center">Call of Mini Infinity — Godot Port</h1>
 
-![A Team Deathmatch fight on an original map](docs/images/gameplay.jpg)
+<p align="center">
+  <a href="https://github.com/Hm589158/CoMi/releases/latest"><img src="https://img.shields.io/github/v/release/Hm589158/CoMi?label=download&style=for-the-badge&color=e8b03a" alt="Download"></a>
+  <a href="https://github.com/Hm589158/CoMi/actions/workflows/android-apk.yml"><img src="https://img.shields.io/github/actions/workflow/status/Hm589158/CoMi/android-apk.yml?branch=main&label=android%20build&style=for-the-badge" alt="Android build"></a>
+  <img src="https://img.shields.io/badge/Godot-4.7.2-478cbf?style=for-the-badge&logo=godotengine&logoColor=white" alt="Godot 4.7.2">
+</p>
 
-An offline port of **Call of Mini Infinity** to **Godot 4.7.2**, written in typed GDScript.
-It keeps the original maps, characters, weapons , and runs on Android and PC.
+<p align="center">
+  An offline port of <b>Call of Mini Infinity</b> to <b>Godot 4.7.2</b>, written in typed GDScript.<br>
+  It keeps the original maps, characters and weapons, and runs on Android and PC.
+</p>
 
-| Main map | In battle |
-| --- | --- |
-| ![The main map with the level badge, currencies and the MODS card](docs/images/lobby.jpg) | ![Bots trading fire across an original map](docs/images/battle.jpg) |
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/images/shot_shield.jpg" alt="Santa Claus suit beside a shield bubble on an original map"></td>
+    <td><img src="docs/images/shot_skills.jpg" alt="Skill effects in a Team Deathmatch"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/shot_station.jpg" alt="Suit of Mystery on the space station map"></td>
+    <td><img src="docs/images/shot_space.jpg" alt="A fighter on the open space map"></td>
+  </tr>
+</table>
 
 ## Download
 
