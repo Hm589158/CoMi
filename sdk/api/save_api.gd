@@ -13,3 +13,12 @@ func profile() -> Dictionary:
 ## Writes the game's save now (it also saves on its own after every change).
 func save_now() -> void:
 	pass
+
+## The profile's data of `ctx`'s mod: a Dictionary saved inside the player's profile (it moves with
+## it: cloud copies, backups). Keep it small and plain; write it back with set_profile_data. For
+## larger data, ctx.save.
+func profile_data(ctx: ModContext) -> Dictionary:
+	return {}
+
+func set_profile_data(ctx: ModContext, data: Dictionary, save := true) -> void:
+	pass

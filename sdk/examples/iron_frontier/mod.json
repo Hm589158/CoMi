@@ -1,0 +1,21 @@
+{
+  "manifest_version": 1,
+  "id": "iron_frontier",
+  "name": "Iron Frontier",
+  "version": "1.0.0",
+  "type": "total_conversion",
+  "description": "Platform example (a total conversion): its own main menu and armory, its own mode (Siege: hold the line against raider waves), factions, bots, currency, upgrades, rank and achievements, with the game's daily missions, tasks and streak voices off. MODS on its menu leads back to the Mod Manager; turn it off for the original game. Runs code: you must trust it.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "MIT",
+  "game_version": ">=0.19",
+  "api_version": "^1.1",
+  "entry": "main.gd",
+  "network": "mode",
+  "data": ["data/content.json"],
+  "services": {"comi.bot_brain": "^1"},
+  "optional_services": {"wave_kit.waves": "^1"},
+  "provides": {"iron_frontier.armory": "1.0.0"},
+  "replaces": ["lobby"],
+  "save_version": 1,
+  "tags": ["total conversion", "example"]
+}

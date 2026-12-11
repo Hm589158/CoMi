@@ -94,25 +94,65 @@ static func validate(path: String) -> Dictionary:
 	var regs: Array = info().get("registries", [])
 	var hook_re := RegEx.create_from_string("\\.(before|modify|after|replace)\\(\\s*\"([\\w.]+)\"")
 	var event_re := RegEx.create_from_string("\\.on\\(\\s*\"([\\w.]+)\"")
-	var reg_re := RegEx.create_from_string("\\.(register|override|patch|remove)\\(\\s*\"(\\w+)\"")
+	var reg_re := RegEx.create_from_string("\\.(register|override|patch|remove)\\(\\s*\"([\\w.]+)\"")
+	# names of other mods' hook points, events and registries ("<mod>.<name>"): the mods this one
+	# depends on, the providers of the services it uses (unknown here), and its own
+	var other_mods := [m.id]
+	other_mods.append_array(m.dependencies.keys())
+	other_mods.append_array(m.optional_dependencies.keys())
+	for sv in m.services.keys() + m.optional_services.keys(): other_mods.append(str(sv).get_slice(".", 0))
+	var theirs := func(n: String) -> bool: return n.contains(".") and n.get_slice(".", 0) in other_mods
+	_check_services(m, r)
 	for rel in ModExporter.list_files(path):
 		var text := FileAccess.get_file_as_string(path.path_join(rel)) if rel.get_extension() in ["gd", "json"] else ""
 		if rel.ends_with(".gd"):
 			for mm in hook_re.search_all(text):
-				if not mm.get_string(2) in hooks: r.warnings.append("%s: the game has no hook point \"%s\"" % [rel, mm.get_string(2)])
+				if not mm.get_string(2) in hooks and not theirs.call(mm.get_string(2)): r.warnings.append("%s: the game has no hook point \"%s\"" % [rel, mm.get_string(2)])
 			for mm in event_re.search_all(text):
 				var ev := mm.get_string(1)
-				if not ev in events and not ev.begins_with(m.id + ".") and not ev.begins_with("mods."):
+				if not ev in events and not theirs.call(ev) and not ev.begins_with("mods."):
 					r.warnings.append("%s: the game sends no event \"%s\" (a mod's own events start with \"%s.\")" % [rel, ev, m.id])
 			for mm in reg_re.search_all(text):
-				if not mm.get_string(2) in regs: r.warnings.append("%s: no registry \"%s\" (%s)" % [rel, mm.get_string(2), ", ".join(PackedStringArray(regs))])
+				if not mm.get_string(2) in regs and not theirs.call(mm.get_string(2)): r.warnings.append("%s: no registry \"%s\" (%s)" % [rel, mm.get_string(2), ", ".join(PackedStringArray(regs))])
 		elif rel in m.data:
 			var doc = JSON.parse_string(text)
 			for part in (doc if doc is Array else [doc]):
-				if part is Dictionary and part.has("registry") and not str(part.registry) in regs:
+				if part is Dictionary and part.has("registry") and not str(part.registry) in regs and not theirs.call(str(part.registry)):
 					r.errors.append("%s: no registry \"%s\" (%s)" % [rel, part.registry, ", ".join(PackedStringArray(regs))])
+				if part is Dictionary: _check_paths(part, path, rel, m, r)
 	r.ok = r.errors.is_empty()
 	return r
+
+## Services and systems in mod.json: the game's must exist in this game version, in range; a mod
+## may not offer a name of the game ("comi.").
+static func _check_services(m: ModManifest, r: Dictionary) -> void:
+	var game_sv: Dictionary = info().get("services", {})
+	var systems: Array = info().get("systems", [])
+	var game_id := str(info().get("game_id", "comi"))
+	for n in m.provides:
+		if str(n).begins_with(game_id + "."): r.errors.append("mod.json provides %s: names starting with \"%s.\" are the game's" % [n, game_id])
+	for n in m.services:
+		if not str(n).begins_with(game_id + "."): continue
+		if str(n) in systems: r.warnings.append("mod.json services: %s is a system (switch it with ctx.disable), not a service" % n)
+		elif not game_sv.has(n): r.errors.append("mod.json services: the game has no service %s (%s)" % [n, ", ".join(PackedStringArray(game_sv.keys()))])
+		elif not ModSemVer.satisfies(str(game_sv[n]), str(m.services[n])): r.errors.append("mod.json services: %s is %s here, outside %s" % [n, game_sv[n], m.services[n]])
+
+## Paths in a data file: "./" files must exist; scripts only from the game or, for a mod that runs
+## code, its own folder (the game refuses the rest).
+static func _check_paths(v: Variant, dir: String, rel: String, m: ModManifest, r: Dictionary, depth := 0) -> void:
+	if depth > 24: return
+	if v is Dictionary:
+		for k in v: _check_paths(v[k], dir, rel, m, r, depth + 1)
+	elif v is Array:
+		for x in v: _check_paths(x, dir, rel, m, r, depth + 1)
+	elif v is String:
+		var s := v as String
+		var ext := s.get_extension().to_lower()
+		if s.begins_with("./"):
+			if not FileAccess.file_exists(dir.path_join(s.substr(2))): r.errors.append("%s: %s is not in the mod" % [rel, s])
+			elif ext in ModContext.CODE_EXT and not m.runs_code(): r.errors.append("%s: %s is a script: a mod naming its own scripts must run code (type script, overhaul or total_conversion)" % [rel, s])
+		elif ext in ModContext.CODE_EXT and (s.begins_with("user://") or s.begins_with("res://mods/")):
+			r.errors.append("%s: %s belongs to another mod: entries may name only the game's scripts and the mod's own" % [rel, s])
 
 ## Packs the mod into build/<id>-<version>.<ext> (or `out`). See ModExporter.
 static func export_mod(dir: String, ext := "zip", out := "") -> Dictionary:

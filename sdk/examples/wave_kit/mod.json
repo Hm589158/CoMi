@@ -1,0 +1,16 @@
+{
+  "manifest_version": 1,
+  "id": "wave_kit",
+  "name": "Wave Kit",
+  "version": "1.0.0",
+  "type": "script",
+  "description": "Platform example (a library): enemy waves as a service other mods use. Unit types are a registry other mods add to; wave sizes go through its own hook point; it announces waves with its own events. Adds nothing on its own. Runs code: you must trust it.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "MIT",
+  "game_version": ">=0.19",
+  "api_version": "^1.1",
+  "entry": "main.gd",
+  "network": "content",
+  "provides": {"wave_kit.waves": "1.0.0"},
+  "tags": ["library", "example"]
+}

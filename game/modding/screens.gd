@@ -40,6 +40,8 @@ static func open(tree: SceneTree, screen_id: String) -> bool:
 				n.name = screen_id.replace(":", "_")
 				n.set_meta("screen_id", screen_id)
 				tree.change_scene_to_node(n)
+				# a total conversion's main menu stands for the game's: this start worked
+				if screen_id == "lobby" and GameMods.m(): GameMods.m().mark_boot_ok()
 				return true
 	push_warning("screen %s cannot be opened" % screen_id)
 	return false

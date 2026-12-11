@@ -27,7 +27,8 @@ var _subs: Array[int] = []
 var _hooks: Array[int] = []
 var _nodes: Array = []
 var _settings := {}
-var _cleanups: Array[Callable] = []
+var _cleanups: Array = []   # [Callable, WeakRef or null]: run at shutdown (skipped once the WeakRef is gone)
+var _prune_at := 64         # tidy _nodes / _cleanups of freed things when they grow past this
 var _own_registries: Array = []  # names of registries this mod created
 var _signals: Array = []         # [Signal, Callable] connected through connect_to
 
@@ -156,7 +157,7 @@ func script_problem(data: Variant, depth := 0) -> String:
 		if ext in CODE_EXT:
 			if own and manifest != null and manifest.runs_code(): return ""
 			if not own and not in_mods and s.begins_with("res://"): return ""
-			return "%s: an entry names the game's scripts, or its own mod's when that mod runs code (type script)" % s
+			return "%s: an entry names the game's scripts, or its own mod's when that mod runs code (type script, overhaul, total_conversion)" % s
 		if in_mods and not own: return "%s: an entry may not name a scene or resource of another mod" % s
 	return ""
 
@@ -325,17 +326,29 @@ func add_node(node: Node, parent: Node = null) -> Node:
 	if parent == null and manager: parent = manager.mod_root(id)
 	if parent: parent.add_child(node)
 	_nodes.append(node)
+	_grew()
 	return node
 
-## Something to run when the mod shuts down.
-func on_cleanup(cb: Callable) -> void:
-	_cleanups.append(cb)
+## Something to run when the mod shuts down. With `while_alive`, only while that object still
+## exists: the entry is dropped once it is freed (a fighter that died, a match that ended), so a mod
+## spawning thousands of things over a session does not pile up callbacks.
+func on_cleanup(cb: Callable, while_alive: Object = null) -> void:
+	_cleanups.append([cb, weakref(while_alive) if while_alive else null])
+	_grew()
+
+func _grew() -> void:
+	if _nodes.size() + _cleanups.size() < _prune_at: return
+	_nodes = _nodes.filter(func(n): return is_instance_valid(n))
+	_cleanups = _cleanups.filter(func(e): return e[1] == null or e[1].get_ref() != null)
+	_prune_at = maxi(64, (_nodes.size() + _cleanups.size()) * 2)
 
 ## Attaches a component (any Node; a ModComponent gets `host` and `ctx`) to a node of the game
 ## under "<mod_id>:<local_id>". Detached when the mod shuts down. See ModComponent.
 func attach(host_node: Node, comp: Node, local_id: String) -> Node:
 	var c := ModComponent.attach(host_node, comp, ModContentRegistry.make_id(id, local_id), self)
-	if c: _nodes.append(c)
+	if c:
+		_nodes.append(c)
+		_grew()
 	return c
 
 ## The component of this mod (local id) or of any mod (full id) on a node, or null.
@@ -363,9 +376,13 @@ func connect_to(sig: Signal, cb: Callable, flags := 0) -> void:
 
 ## Keeps a Node or a Resource alive while the mod runs; a Node is freed at shutdown.
 func track(obj: Object) -> Object:
-	if obj is Node: _nodes.append(obj)
-	else: _cleanups.append(func(): obj = null)
+	if obj is Node: _keep(obj)
+	else: on_cleanup(func(): obj = null)
 	return obj
+
+func _keep(n: Node) -> void:
+	_nodes.append(n)
+	_grew()
 
 # ---------------------------------------------------------------- settings
 func setting(key: String) -> Variant:
@@ -419,8 +436,9 @@ static func coerce_setting(spec: Dictionary, value: Variant) -> Variant:
 # ---------------------------------------------------------------- lifecycle
 ## Removes everything the mod added (called by the manager).
 func cleanup() -> void:
-	for cb in _cleanups:
-		if cb.is_valid(): cb.call()
+	for e in _cleanups:
+		var cb: Callable = e[0]
+		if (e[1] == null or e[1].get_ref() != null) and cb.is_valid(): cb.call()
 	_cleanups.clear()
 	for pair in _signals:
 		var sg: Signal = pair[0]

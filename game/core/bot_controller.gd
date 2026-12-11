@@ -205,7 +205,8 @@ func _physics_process(delta: float) -> void:
 		_think = 0.2
 		_tune()
 		_scan()
-	if target != null and (not is_instance_valid(target) or not target.alive):
+	# (a fighter a mod removed is freed, and a freed reference compares equal to null: check the state too)
+	if (target != null or state == FIGHT) and (not is_instance_valid(target) or not target.alive):
 		target = null; state = ROAM
 	elif target != null and target.cloaked and state == FIGHT:
 		state = CHASE; _lost_t = 0.0

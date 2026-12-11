@@ -33,13 +33,18 @@ func settings() -> Dictionary:
 func setting(key: String, default: Variant = null) -> Variant:
 	return null
 
-## Opens a menu screen: "lobby", "shop", "options", "lan", or a mod's scene path (res://...tscn).
+## Opens a menu screen: a "screens" registry id ("lobby", "shop", "options", "lan", a mod's
+## "<mod>:<id>"), or a scene path (res://...tscn, user://...).
 func goto(screen: String) -> void:
 	pass
 
 ## The name of the scene on screen ("lobby", "match", ...).
 func current_screen() -> String:
 	return ""
+
+## The screens a mod can open: [{id, scene|script}] (the "screens" registry).
+func screens() -> Array:
+	return []
 
 func time_scale() -> float:
 	return 0.0

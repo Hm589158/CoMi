@@ -1,0 +1,20 @@
+{
+  "manifest_version": 1,
+  "id": "nemesis",
+  "name": "Nemesis",
+  "version": "1.0.0",
+  "type": "script",
+  "description": "Platform example: the bot that kills you remembers it. It becomes your named Nemesis, gains a trait each time it wins again, and comes back for you in later matches (saved in your profile). Take it down for trophies. Other mods add traits to its registry. Runs code: you must trust it.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "MIT",
+  "game_version": ">=0.19",
+  "api_version": "^1.1",
+  "entry": "main.gd",
+  "network": "mode",
+  "data": ["data/content.json"],
+  "optional_services": {"shadow_army.legion": "^1"},
+  "settings": [
+    {"key": "delay", "type": "float", "default": 12.0, "min": 0.0, "max": 60.0, "step": 1.0, "label": "Seconds before it appears"}
+  ],
+  "tags": ["gameplay", "example"]
+}

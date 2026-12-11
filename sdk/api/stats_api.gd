@@ -21,3 +21,26 @@ func session() -> Dictionary:
 ## The experience needed for each level: {"2": 250, ...} (levels registry).
 func level_table() -> Dictionary:
 	return {}
+
+## Modifiers: a fighter's stat as the game reads it is base * (product of muls) + (sum of adds).
+## The stats the game reads this way: speed, jump, gravity, fire_interval (lower = faster),
+## damage_out, damage_in (lower = tougher), heal_in, control (<= 0: stunned). A mod may use its own
+## stat names and read them with modified(). `key` names the modifier (the same key replaces it);
+## `seconds` > 0 makes it run out. Keys starting with the mod id are removed with clear_modifiers.
+func add_modifier(a: Actor, stat: String, key: String, mul := 1.0, add := 0.0, seconds := 0.0) -> void:
+	pass
+
+func remove_modifier(a: Actor, stat: String, key: String) -> void:
+	pass
+
+## Removes every modifier whose key starts with `prefix`.
+func clear_modifiers(a: Actor, prefix: String) -> void:
+	pass
+
+## `base` with a fighter's modifiers of `stat`.
+func modified(a: Actor, stat: String, base: float) -> float:
+	return 0.0
+
+## The modifiers on a fighter: {stat: {key: [mul, add, until_msec]}} (a copy).
+func modifiers(a: Actor) -> Dictionary:
+	return {}

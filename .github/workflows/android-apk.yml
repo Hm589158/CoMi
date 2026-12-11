@@ -127,6 +127,16 @@ jobs:
           godot --headless --path sdk --script tests/sdk_test.gd 2>&1 | tee sdk.log
           grep -q "SDK TEST: PASS" sdk.log
 
+      # Modding platform: services, systems and mods' own extension points (modkit), and the five
+      # reference mods of sdk/examples (built with the SDK only) played together in real matches
+      - name: Modding platform
+        run: |
+          godot --headless --path . --script tools/modkit_platform_test.gd 2>&1 | tee mkp.log
+          grep -q "MODKIT PLATFORM TEST: PASS" mkp.log
+          godot --headless --path . --script tools/modding_reference_mods_test.gd 2>&1 | tee mref.log
+          grep -q "MODDING REFERENCE MODS TEST: PASS" mref.log
+          ! grep -q "SCRIPT ERROR" mref.log
+
       # Workshop: the registry template's tools (schemas, rules, package checks) and the game's
       # Workshop (index, downloads, integrity, installs, rollback, blocklist) against a local server
       - name: Workshop

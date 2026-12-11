@@ -96,3 +96,17 @@ func nav_point(pos: Vector3) -> Vector3:
 	if m == null: return pos
 	var map := m.get_world_3d().navigation_map
 	return NavigationServer3D.map_get_closest_point(map, pos) if NavigationServer3D.map_is_active(map) else pos
+
+## Starts a match from a menu (a mod screen, a total conversion's own menu): `mode` a mode name
+## ("Team Deathmatch", a mod mode's "name"), `map` a map id of the "maps" registry ("" keeps the
+## current one). `options`: bots_per_team (1..6), kill_limit, time_limit (seconds). False when the
+## mode cannot be played now or a match is running.
+func start_match(mode: String, map := "", options := {}) -> bool:
+	if in_match() or not GameModes.available(mode): return false
+	if map != "" and not GameRegistries.maps.has(map): return false
+	Game.settings.mode = mode
+	if map != "": Game.settings.map = map
+	for k in ["bots_per_team", "kill_limit", "time_limit"]:
+		if options.has(k): Game.settings[k] = int(options[k])
+	Game.start_match()
+	return true

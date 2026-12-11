@@ -57,7 +57,7 @@ func spawn_bot(spec: Dictionary, ctx: ModContext = null) -> Actor:
 	var a: Actor = m.spawn_actor(spec)
 	if a and ctx:
 		a.set_meta("mod_owner", ctx.id)
-		ctx.on_cleanup(func(): if is_instance_valid(a) and is_instance_valid(m): m.remove_actor(a))
+		ctx.on_cleanup(func(): if is_instance_valid(a) and is_instance_valid(m): m.remove_actor(a), a)
 	return a
 
 ## Takes a fighter a mod added (or any bot) out of the match for good.

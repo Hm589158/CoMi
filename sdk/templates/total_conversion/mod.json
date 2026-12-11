@@ -1,0 +1,18 @@
+{
+  "manifest_version": 1,
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "version": "1.0.0",
+  "type": "total_conversion",
+  "description": "A total conversion: its own main menu, mode, factions, bots, currency and rules, on the game's engine.",
+  "authors": ["You"],
+  "license": "MIT",
+  "game_version": "{{game_min}}",
+  "api_version": "^1.1",
+  "entry": "main.gd",
+  "network": "mode",
+  "data": ["data/content.json"],
+  "services": {"comi.bot_brain": "^1"},
+  "replaces": ["lobby"],
+  "tags": ["total conversion"]
+}

@@ -20,7 +20,7 @@ func _init() -> void:
 	DirAccess.make_dir_recursive_absolute(root_dir)
 	var info := ModSDK.info()
 	check(info.get("game_version", "") != "" and info.get("api_version", "").begins_with("1.") and info.get("hooks", []).size() >= 10, "sdk_info.json: game %s, API %s" % [info.get("game_version"), info.get("api_version")])
-	check(ModSDK.templates() == PackedStringArray(["content", "data", "overhaul", "script"]), "four templates %s" % str(ModSDK.templates()))
+	check(ModSDK.templates() == PackedStringArray(["content", "data", "library", "overhaul", "script", "total_conversion"]), "six templates %s" % str(ModSDK.templates()))
 	# ---- every template makes a mod that passes, and exports
 	for t in ModSDK.templates():
 		var id := "t_" + t
@@ -55,6 +55,29 @@ func _init() -> void:
 	check(not e.ok and "\n".join(e.errors).contains("spaceships"), "a data file naming a missing registry is an error")
 	_write(root_dir.path_join("t_data/sneaky.gd"), "extends Node\n")
 	check(not ModSDK.export_mod(root_dir.path_join("t_data"), "zip", TMP + "/out/sneaky.zip").ok and not FileAccess.file_exists(TMP + "/out/sneaky.zip"), "a data mod with a script is not exported")
+	# ---- platform checks: services, paths in data, other mods' extension points
+	DirAccess.remove_absolute(root_dir.path_join("t_data/sneaky.gd"))
+	var lib := ModSDK.validate(root_dir.path_join("t_library"))
+	check(lib.ok and lib.warnings.is_empty(), "the library template's own hook, event and registry pass")
+	_write(root_dir.path_join("t_script/uses.gd"), "extends RefCounted\nfunc go(c):\n\tc.modify(\"t_library.points\", func(v, a): return v)\n\tc.on(\"t_library.scored\", func(p): pass)\n\tc.register(\"t_library.bonuses\", \"x\", {\"points\": 1})\n")
+	ModSDK.write_manifest(root_dir.path_join("t_script"), {"services": {"t_library.counter": "^1"}})
+	var uses := ModSDK.validate(root_dir.path_join("t_script"))
+	var ut := "\n".join(uses.warnings)
+	check(uses.ok and not ut.contains("t_library."), "a mod using a library's service may use its hook, event and registry %s" % ut)
+	ModSDK.write_manifest(root_dir.path_join("t_script"), {"services": {"comi.nope": "^1"}})
+	check(not ModSDK.validate(root_dir.path_join("t_script")).ok, "a game service that does not exist is an error")
+	ModSDK.write_manifest(root_dir.path_join("t_script"), {"services": {"comi.bot_brain": "^9"}})
+	check(not ModSDK.validate(root_dir.path_join("t_script")).ok, "a game service out of range is an error")
+	ModSDK.write_manifest(root_dir.path_join("t_script"), {"services": {"comi.bot_brain": "^1"}, "provides": {"comi.mine": "1.0.0"}})
+	check(not ModSDK.validate(root_dir.path_join("t_script")).ok, "a mod may not provide a game name")
+	ModSDK.write_manifest(root_dir.path_join("t_script"), {"provides": {}})
+	_write(root_dir.path_join("t_data/content.json"), "[{\"registry\": \"brains\", \"entries\": {\"b\": {\"script\": \"./brain.gd\"}}}]")
+	var miss := ModSDK.validate(root_dir.path_join("t_data"))
+	check(not miss.ok and "\n".join(miss.errors).contains("./brain.gd"), "a ./ path that is not in the mod is an error")
+	_write(root_dir.path_join("t_data/content.json"), "[{\"registry\": \"brains\", \"entries\": {\"b\": {\"script\": \"user://mods/other/brain.gd\"}}}]")
+	var steal := ModSDK.validate(root_dir.path_join("t_data"))
+	check(not steal.ok and "\n".join(steal.errors).contains("another mod"), "naming another mod's script is an error")
+	_write(root_dir.path_join("t_data/content.json"), "[{\"registry\": \"weapons\", \"entries\": {}}]")
 	# ---- examples with imported assets: pack zip and pck
 	for d in ModSDK.mod_dirs():
 		if not d.begins_with("res://examples/"): continue
