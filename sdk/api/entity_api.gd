@@ -2,9 +2,10 @@
 # Source: game/modding/api/entity_api.gd
 class_name EntityAPI
 extends RefCounted
-## api.entity: the fighters (Actor) in the current match. An Actor exposes: team, display_name,
-## alive, hp, max_hp, shield, max_shield, kills, deaths, is_player, avatar_id, weapon_id,
-## global_position; signals died, damaged.
+## api.entity: the fighters (Actor) in the current match and the things in the world. An Actor
+## exposes: team, faction, display_name, alive, hp, max_hp, shield, max_shield, kills, deaths,
+## is_player, avatar_id, weapon_id, weapon, global_position; signals died, damaged. Components
+## (ModComponent) add a mod's own data and behaviour to any node.
 
 func actors() -> Array:
 	return []
@@ -16,9 +17,64 @@ func alive(team := -1) -> Array:
 func enemies_of(a: Actor) -> Array:
 	return []
 
+## Living fighters friendly to `a` (itself excluded).
+func allies_of(a: Actor) -> Array:
+	return []
+
+## Living fighters of a faction.
+func in_faction(faction: String) -> Array:
+	return []
+
 func find(display_name: String) -> Actor:
 	return null
 
 ## The nearest living enemy of `a`, or null.
 func nearest_enemy(a: Actor) -> Actor:
+	return null
+
+## Living fighters within `radius` of `pos` (nearest first).
+func in_radius(pos: Vector3, radius: float) -> Array:
+	return []
+
+## Adds a fighter to the match (offline matches; null in LAN rooms or outside a match). `spec`:
+##   team 0/1, faction, name, avatar, weapon, secondary (ids), brain (a "brains" id or a script path;
+##   default the game's bot), position (Vector3; else a spawn point of its side), yaw, respawn
+##   (false: it leaves the match when it dies), score (false: its kills and death count for
+##   nothing), roster (true: listed on the end screen), level (0..6, armour / weapon upgrades),
+##   abilities (ids to grant), statuses (ids to apply).
+## The fighters a mod spawns are removed when it shuts down if `ctx` is given.
+func spawn_bot(spec: Dictionary, ctx: ModContext = null) -> Actor:
+	return null
+
+## Takes a fighter a mod added (or any bot) out of the match for good.
+func despawn(a: Actor) -> void:
+	pass
+
+## Brings a fallen fighter back now at `pos` (or a spawn point of its side).
+func revive(a: Actor, pos = null) -> void:
+	pass
+
+## Whether a mod added this fighter (api.entity.spawn_bot).
+func is_spawned(a: Actor) -> bool:
+	return false
+
+## Attaches a component (ModComponent) to any node; freed with the node or the mod.
+func attach(ctx: ModContext, host: Node, comp: ModComponent, local_id: String) -> ModComponent:
+	return null
+
+## The component `id` ("<mod>:<name>") on a node, or null.
+func component(host: Node, id: String) -> ModComponent:
+	return null
+
+## The component ids on a node.
+func components(host: Node) -> Array:
+	return []
+
+## Every node carrying component `id`.
+func with_component(id: String) -> Array:
+	return []
+
+## A new world object from the "entities" registry ({name, scene} or {name, script}); add it with
+## api.world.spawn_entity to put it in the match.
+func make(entity_id: String) -> Node3D:
 	return null

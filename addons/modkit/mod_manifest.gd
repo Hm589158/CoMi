@@ -26,6 +26,9 @@ extends RefCounted
 ##   "save_version": 1,                   // version of the data the mod saves
 ##   "network": "content",                // content (every LAN player needs it) | client (cosmetic, local only) | mode (needed only in rooms that play a mode it adds)
 ##   "replaces": ["main_menu"],           // what it takes over: two mods replacing the same thing conflict
+##   "provides": {"waves": "1.2.0"},      // services it offers other mods (ctx.provide), name -> version
+##   "services": {"waves": "^1"},         // services it needs: a provider (a mod or the game) loads first
+##   "optional_services": {"nemesis": "^1"},  // used when present: their provider loads first
 ##   "tags": ["weapons"], "icon": "icon.png"
 ## }
 ## ```
@@ -60,6 +63,9 @@ var settings: Array = []
 var save_version := 1
 var network := "content"
 var replaces: Array = []
+var provides := {}
+var services := {}
+var optional_services := {}
 var tags: Array = []
 var icon := ""
 var raw := {}
@@ -117,6 +123,9 @@ static func from_dict(d: Dictionary) -> ModManifest:
 	m.dependencies = _dict(d, "dependencies", m)
 	m.optional_dependencies = _dict(d, "optional_dependencies", m)
 	m.conflicts = _dict(d, "conflicts", m)
+	m.provides = _dict(d, "provides", m)
+	m.services = _dict(d, "services", m)
+	m.optional_services = _dict(d, "optional_services", m)
 	m._check()
 	return m
 
@@ -137,6 +146,14 @@ func _check() -> void:
 			if str(dep) == id: errors.append("%s names the mod itself" % pair[0])
 	for dep in dependencies:
 		if conflicts.has(dep): errors.append("%s is both a dependency and a conflict" % dep)
+	for sv in provides:
+		if not ModServiceRegistry.valid_name(str(sv)): errors.append("provides: %s is not a service name (lower case words joined by dots)" % sv)
+		elif not ModSemVer.is_valid(str(provides[sv])): errors.append("provides: %s needs a version (1.0.0), not %s" % [sv, provides[sv]])
+		if services.has(sv) or optional_services.has(sv): errors.append("provides %s and also needs it" % sv)
+	for pair in [["services", services], ["optional_services", optional_services]]:
+		for sv in pair[1]:
+			if not ModServiceRegistry.valid_name(str(sv)): errors.append("%s: %s is not a service name" % [pair[0], sv])
+			elif not ModSemVer.is_valid_range(str(pair[1][sv])): errors.append("%s: %s has an invalid range %s" % [pair[0], sv, pair[1][sv]])
 	for key in ["load_after", "load_before", "authors", "tags", "replaces"]:
 		for v in get(key):
 			if typeof(v) != TYPE_STRING: errors.append("\"%s\" must hold strings" % key)
@@ -205,7 +222,7 @@ func to_dict() -> Dictionary:
 		if get(key) != "": d[key] = get(key)
 	d["game_version"] = game_version
 	d["api_version"] = api_version
-	for key in ["dependencies", "optional_dependencies", "conflicts"]:
+	for key in ["dependencies", "optional_dependencies", "conflicts", "provides", "services", "optional_services"]:
 		if not (get(key) as Dictionary).is_empty(): d[key] = get(key)
 	for key in ["authors", "load_after", "load_before", "data", "settings", "replaces", "tags"]:
 		if not (get(key) as Array).is_empty(): d[key] = get(key)

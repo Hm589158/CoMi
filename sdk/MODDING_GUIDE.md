@@ -15,10 +15,11 @@ A folder (or a `.zip` / `.pck`) with a `mod.json` at its root. The game finds mo
 
 While you work, point the game at your SDK folder: `godot --path <game> -- --mods-dir=<sdk>/mods`.
 
-Six working mods to copy from are in [examples/](examples/): `neon_arsenal` (content),
+Working mods to copy from are in [examples/](examples/): `neon_arsenal` (content),
 `neon_arsenal_plus` (a dependency), `vampire_rules` (a play mode), `hardcore` (combat rules),
-`streak_hud` (an overlay) and `veteran_ranks` (progression with a save migration). The game's
-test `tools/modding_examples_test.gd` installs and plays every one of them.
+`streak_hud` (an overlay) and `veteran_ranks` (progression with a save migration); the game's
+test `tools/modding_examples_test.gd` installs and plays every one of them. The platform's
+reference mods (§9) go further: a library, Shadow Army, Nemesis, Tower Defense and a total conversion.
 
 ### Levels
 
@@ -146,7 +147,8 @@ ctx.emit("my_mod.boss_down", {"round": 20})   # your own events start with your 
 ### The API (`ctx.api`)
 
 `game, player, combat, entity, world, inventory, skills, stats, quest, ui, save, audio, input,
-content`: [docs/api/api.md](docs/api/api.md). Within API 1.x these only grow. The game's own
+content`, and since 1.1 `factions, ai, status, abilities, movement, weapons, economy, progression,
+net, systems` (§9): [docs/api/api.md](docs/api/api.md). Within API 1.x these only grow. The game's own
 scripts (`game/...`) are **not** part of the API: using them works but may break in any update.
 
 ### Your own save data
@@ -204,12 +206,84 @@ layouts, controller and bot brain, built as a mod: read it for a large example (
 
 ## 8. Total conversions
 
-A `total_conversion` has the powers of an overhaul. To take over the menus, listen to
-`screen.opened` and open your own scene with `api.game.goto("res://mods/<id>/menu.tscn")` (in a
-pack), and declare `"replaces": ["main_menu"]` so that two total conversions never load together.
-Base content can be hidden with `removes` in data, and is restored when the mod is turned off.
+A `total_conversion` keeps the game's engine (fighters, weapons, maps, net code) and replaces what
+the player sees and plays. Start from the **total_conversion** template:
 
-## 9. Testing, packaging, troubleshooting
+- **Main menu**: override the `screens` entry `lobby` with your screen
+  (`{"registry": "screens", "overrides": {"lobby": {"script": "./screens/menu.gd"}}}`). Every way back
+  to the menu (end screen, pause, back buttons) then leads to it. A screen is a scene (`scene`) or a
+  `Control` script built in code (`script`: works from a folder or zip without a pack). Add screens of
+  your own (`my_tc:armory`) and open them with `api.game.goto("my_tc:armory")`. Start a match from
+  your menu with `api.world.start_match(mode, map, {bots_per_team, kill_limit, time_limit})`.
+- **Rules**: your own mode (`modes`, with `time_limit`, `kill_limit`, `bots`, `respawn`), factions,
+  bot brains, currencies, effects, abilities (§9).
+- **Systems**: switch off what you do not want: `ctx.disable("comi.tasks")`, `comi.daily_missions`,
+  `comi.killstreak_voice`, `comi.bot_form`, `comi.kill_feed`, `comi.match_music`, `comi.bots`,
+  `comi.respawn` ([docs/api/services.md](docs/api/services.md)).
+- Declare `"replaces": ["lobby"]` so that two conversions never load together.
+- The Mod Manager, the Workshop and the loading screen cannot be replaced: give your menu a MODS
+  button (`api.game.goto("mods")`). Turning the mod off gives the player the original game back.
+  Base content can be hidden with `remove` in data, and is restored when the mod is turned off.
+
+## 9. The platform: systems, services and extension points (API 1.1)
+
+Everything below is undone when the mod shuts down, and the game's own content goes through the same
+registries, hooks and services as yours.
+
+**Services between mods.** A mod offers an object under a name and others use it:
+
+```json
+"provides": {"waves.spawner": "1.2.0"}           // the library's mod.json
+"services": {"waves.spawner": "^1.2"}            // a user's mod.json ("optional_services": soft)
+```
+```gdscript
+ctx.provide("waves.spawner", spawner)            // the library
+var sp = ctx.service("waves.spawner", "^1")      // a user (null when missing / off / out of range)
+ctx.when_service("waves.spawner", func(sp): ...) // optional integration
+ctx.replace_service("comi.bot_brain", "my_mod:guard")   // put your implementation over one
+```
+Look a service up when you use it (`ctx.service`), and do not keep it in a variable: its provider
+can be turned off while your mod runs, and a kept one would point at a stopped mod. `when_service`
+is for work to do once it appears (registering your entries in its registry). A service object and
+its mod's script often point at each other; let go in `_mod_shutdown` (`service.lib = null`) so the
+two are freed when the mod stops or is reloaded.
+The resolver loads providers first, blocks a mod whose required service is missing or out of range
+and refuses two providers of one name. A library also declares **its own** hook points
+(`ctx.declare_hook("wave_size")` → `waves.wave_size`), events (`ctx.declare_event`) and registries
+(`ctx.create_registry("spawn_tables")`); other mods use them exactly like the game's. Template:
+**library**.
+
+**Game systems** are switches (`ctx.disable(name)`, `api.systems`); a system stays off while any mod
+keeps it off.
+
+| Area | Registry (data) | API | Hooks / events |
+|---|---|---|---|
+| Factions | `factions` {name, team, color, relations} | `api.factions` (of, set_faction, hostile, set_relation) | every hostility check of the game asks them |
+| Fighters | — | `api.entity.spawn_bot(spec, ctx)`, `despawn`, `revive`, `in_radius`, `allies_of` | `actor.death` (keep alive), `actor.respawn_time`, `match.kill_score` |
+| AI | `brains` {name, script extends `BotBrain`} | `api.ai` (set_brain, move_to, follow, attack, target_of) | `ai.target`; service `comi.bot_brain` |
+| Stats, movement | — | `api.stats.add_modifier(a, stat, key, mul, add, seconds)`, `api.movement` (knockback, teleport, can_act) | `actor.speed`, `actor.jump`, `combat.crit_chance`, `combat.heal` |
+| Status effects | `status_effects` {duration, tick, damage, heal, stats, adds, stacks, independent, script} | `api.status` | `status.apply`; `status.applied` / `status.removed` |
+| Abilities | `abilities` {name, cooldown, charges, script, key, color, icon} | `api.abilities` (grant, use, revoke) | `ability.use`; `ability.used/granted/revoked` |
+| Weapons | `weapon_behaviors` {script}; a weapon row's `"behavior"` | `api.weapons` (give, held, shoot) | `weapon.fire`, `weapon.stats` |
+| World | `entities` {scene or script}; a map's `"script"` controller | `api.world` (spawn_entity, raycast, line_of_sight, nav_point, end_match, add_score, start_match) | — |
+| Modes | `modes` + `bots`, `time_limit` (0: no limit), `kill_limit` (0: none), `respawn` | the controller's `setup`, `on_died` (true: handled), `result()` | `match.*` |
+| UI | `screens`, `menu_entries` {label, screen, color, order} | `api.ui.add_hud`, `add_hud_button`, `open_screen` | `ui.screen` |
+| Economy | `currencies` {name, color, start, max} | `api.economy` (add, spend, balance; gold/crystal/obsidian too) | `economy.gain`; `economy.changed` |
+| Progression | `tracks`, `achievements` | `api.progression` (add_exp, level, count, unlock) | `progression.level_up`, `achievement.unlocked` |
+| Save | — | `api.save.profile_data(ctx)` / `set_profile_data` (inside the player's profile) | — |
+| LAN | — | `api.net.send(ctx, name, data)`, `listen(ctx, channel, cb)`, `is_authority` | — |
+| Components | — | `ctx.attach(node, ModComponent, "id")`, `api.entity.component`, `with_component` | — |
+
+**Paths in data.** A text starting with `./` names a file of your mod wherever it is installed
+(`"script": "./brains/guard.gd"`). An entry may name the game's scripts, and your mod's own scripts
+only when your mod runs code: a data mod naming another mod's script is refused (that would run code
+the player never trusted).
+
+**Reference mods** built only with this SDK are in [examples/](examples/): `wave_kit` (a library
+service), `shadow_army`, `nemesis`, `tower_defense` and `iron_frontier` (a total conversion). The
+game's test `tools/modding_reference_mods_test.gd` plays every one of them.
+
+## 10. Testing, packaging, troubleshooting
 
 1. **Check**: the dock's *Check* or `mod_cli.gd -- validate <id>` runs the game's own checks and
    warns about hook, event and registry names the game does not have.

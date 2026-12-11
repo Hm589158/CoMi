@@ -37,6 +37,7 @@ var config: ModConfig
 var registry := ModRegistry.new()
 var events := ModEventBus.new()
 var hooks := ModHookBus.new()
+var services := ModServiceRegistry.new()   # services and switchable systems (the host's and mods')
 var registries := {}               # name -> ModContentRegistry
 var trap := ModErrorTrap.new()
 var resolution: ModResolver.Result
@@ -249,7 +250,7 @@ func resolve() -> void:
 			e.state = ModEntry.State.UNTRUSTED
 			on = false
 		if on: enabled[e.id] = true
-	resolution = ModResolver.resolve(mods, enabled, config.order if config else [], {"game_id": game_id, "game_version": game_version})
+	resolution = ModResolver.resolve(mods, enabled, config.order if config else [], {"game_id": game_id, "game_version": game_version, "services": services.versions_of(game_id)})
 	for id in resolution.blocked:
 		var e := registry.get_entry(id)
 		e.state = ModEntry.State.BLOCKED
@@ -285,6 +286,7 @@ func make_context(e: ModEntry) -> ModContext:
 	ctx.api = api
 	ctx.events = events
 	ctx.hooks = hooks
+	ctx.services = services
 	ctx.registries = registries
 	ctx.root_path = e.root_path
 	ctx.manager = self
@@ -448,6 +450,11 @@ func diagnostics() -> String:
 		lines.append("- %s (duplicate, ignored: %s)" % [e.id, e.package.path])
 	for c in hooks.conflicts:
 		lines.append("hook conflict: %s replaced by %s (also asked by %s)" % [c.hook, c.winner, c.loser])
+	for c in services.conflicts:
+		lines.append("service conflict: %s is provided by %s (refused for %s)" % [c.service, c.provider, c.refused])
+	for sv in services.list():
+		if sv.provider != game_id or sv.answering != game_id or not sv.enabled:
+			lines.append("%s %s %s: provider %s, answering %s%s" % [sv.kind, sv.name, sv.version, sv.provider, sv.answering, "" if sv.enabled else ", OFF by " + ", ".join(PackedStringArray(sv.off_by))])
 	for r in registries.values():
 		for c in r.conflicts:
 			lines.append("content conflict: %s %s.%s changed by %s" % [c.registry, c.id, c.field, " and ".join(PackedStringArray(c.mods))])

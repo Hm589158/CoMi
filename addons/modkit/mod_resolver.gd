@@ -11,7 +11,11 @@ extends RefCounted
 ##  3. A cycle of required dependencies blocks every mod in it ("circular dependency: a -> b -> a").
 ##     A cycle made only of soft order rules (optional dependencies, load_after/before) drops those
 ##     rules, with a warning.
-##  4. Order: dependencies first; among mods free to go, the user's order, then higher priority,
+##  2b. Services: a required service ("services" in mod.json) must be provided by the game (host
+##     "services") or by a loadable mod's "provides", in range; its provider loads first. Two mods
+##     providing the same service are in conflict; a mod cannot "provide" a service of the game
+##     (it replaces it at run time instead, ctx.replace_service).
+##  4. Order: dependencies and service providers first; among mods free to go, the user's order, then higher priority,
 ##     then id. The result is the same on every machine for the same input.
 ## Blocking is repeated until nothing changes (a blocked dependency blocks its dependents).
 
@@ -50,12 +54,29 @@ static func resolve(mods: Dictionary, enabled: Dictionary, user_order: Array, ho
 					changed = true
 					break
 			if not live.has(id): continue
+			for sv in m.services:
+				var why := _service_problem(str(sv), str(m.services[sv]), mods, live, host)
+				if why != "":
+					r.block(id, why)
+					live.erase(id)
+					changed = true
+					break
+			if not live.has(id): continue
+			for sv in m.provides:
+				if (host.get("services", {}) as Dictionary).has(str(sv)):
+					r.block(id, "provides %s, a service of the game itself (replace it at run time instead)" % sv)
+					live.erase(id)
+					changed = true
+					break
+			if not live.has(id): continue
 			for other in _sorted(live.keys(), rank):
 				if other == id or not live.has(other): continue
 				var om: ModManifest = mods[other]
 				var clash := (m.conflicts.has(other) and ModSemVer.satisfies(om.version, str(m.conflicts[other]))) \
 					or (om.conflicts.has(id) and ModSemVer.satisfies(m.version, str(om.conflicts[id])))
 				var shared := m.replaces.filter(func(x): return x in om.replaces)
+				for sv in m.provides:
+					if om.provides.has(sv): shared.append("service " + str(sv))
 				if clash or not shared.is_empty():
 					var loser: String = other if rank[id] < rank[other] else id
 					var winner: String = id if loser == other else other
@@ -70,6 +91,9 @@ static func resolve(mods: Dictionary, enabled: Dictionary, user_order: Array, ho
 		hard[id] = []
 		for dep in mods[id].dependencies:
 			if live.has(str(dep)): hard[id].append(str(dep))
+		for sv in mods[id].services:
+			for p in _providers(str(sv), mods, live):
+				if not p in hard[id]: hard[id].append(p)
 	for cyc in _cycles(hard, rank):
 		var path := " -> ".join(PackedStringArray(cyc + [cyc[0]]))
 		for id in cyc:
@@ -86,6 +110,14 @@ static func resolve(mods: Dictionary, enabled: Dictionary, user_order: Array, ho
 					live.erase(id)
 					changed = true
 					break
+			if not live.has(id): continue
+			for sv in mods[id].services:
+				var why := _service_problem(str(sv), str(mods[id].services[sv]), mods, live, host)
+				if why != "":
+					r.block(id, why)
+					live.erase(id)
+					changed = true
+					break
 	# ordering graph: edge a -> b means a loads before b
 	var before := {}   # id -> {id: true} that must come first
 	for id in live: before[id] = {}
@@ -98,6 +130,12 @@ static func resolve(mods: Dictionary, enabled: Dictionary, user_order: Array, ho
 			if not live.has(d): continue
 			if ModSemVer.satisfies(mods[d].version, str(m.optional_dependencies[dep])): before[id][d] = true
 			else: r.warn(id, "optional %s %s is not in range %s; ignored" % [d, mods[d].version, m.optional_dependencies[dep]])
+		for sv in m.services:
+			for p in _providers(str(sv), mods, live): before[id][p] = true
+		for sv in m.optional_services:
+			for p in _providers(str(sv), mods, live):
+				if ModSemVer.satisfies(str(mods[p].provides[sv]), str(m.optional_services[sv])): before[id][p] = true
+				else: r.warn(id, "optional service %s %s of %s is not in range %s; ignored" % [sv, mods[p].provides[sv], p, m.optional_services[sv]])
 		for a in m.load_after:
 			if live.has(str(a)): before[id][str(a)] = true
 		for b in m.load_before:
@@ -115,7 +153,7 @@ static func resolve(mods: Dictionary, enabled: Dictionary, user_order: Array, ho
 		for i in cyc.size():
 			var a: String = cyc[i]
 			var b: String = cyc[(i + 1) % cyc.size()]
-			if before[a].has(b) and not mods[a].dependencies.has(b):
+			if before[a].has(b) and not mods[a].dependencies.has(b) and not _needs_service_of(mods[a], mods[b]):
 				before[a].erase(b)
 				r.warn(a, "order rule with %s dropped: it formed a loop (%s)" % [b, " -> ".join(PackedStringArray(cyc))])
 				dropped = true
@@ -152,6 +190,33 @@ static func _dep_problem(dep: String, rng: String, mods: Dictionary, live: Dicti
 	if not ModSemVer.satisfies(mods[dep].version, rng): return "needs %s %s, found %s" % [dep, rng, mods[dep].version]
 	if not live.has(dep): return "needs %s, which cannot load" % dep
 	return ""
+
+## Why a required service cannot be had ("" when it can).
+static func _service_problem(sv: String, rng: String, mods: Dictionary, live: Dictionary, host: Dictionary) -> String:
+	var hs: Dictionary = host.get("services", {})
+	if hs.has(sv):
+		return "" if ModSemVer.satisfies(str(hs[sv]), rng) else "needs the game's service %s %s, this game has %s" % [sv, rng, hs[sv]]
+	var any := false
+	for p in _providers(sv, mods, live):
+		any = true
+		if ModSemVer.satisfies(str(mods[p].provides[sv]), rng): return ""
+	if any: return "needs service %s %s; the active provider has another version" % [sv, rng]
+	for id in mods:
+		if (mods[id] as ModManifest).provides.has(sv): return "needs service %s %s from %s, which is not active" % [sv, rng, id]
+	return "needs service %s %s, which no installed mod provides" % [sv, rng]
+
+## The live mods that declare `sv` in "provides", by id.
+static func _providers(sv: String, mods: Dictionary, live: Dictionary) -> Array:
+	var out := []
+	for id in live:
+		if (mods[id] as ModManifest).provides.has(sv): out.append(id)
+	out.sort()
+	return out
+
+static func _needs_service_of(a: ModManifest, b: ModManifest) -> bool:
+	for sv in a.services:
+		if b.provides.has(sv): return true
+	return false
 
 ## Rank: user order first (listed mods in that order), then priority (high first), then id.
 static func _rank(mods: Dictionary, user_order: Array) -> Dictionary:

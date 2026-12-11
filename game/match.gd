@@ -29,6 +29,9 @@ var is_bomb := false
 var zombies = null                  # G25 Zombies controller (the comi_zombies Workshop mod, when installed)
 var is_zombies := false
 var mod_mode = null                 # Modding: a mod's rules mode (GameModes.is_rules_mode): deathmatch flow + its controller
+var mode_entry := {}                 # Modding: the mod mode's registry entry (bots, time_limit, kill_limit, respawn, ...)
+var timeless := false                # Modding: no time limit (the clock counts up; a mode or api.world.end_match ends it)
+var map_controller = null            # Modding: the map's own script ("script" in its maps entry)
 var tasks: TaskTracker = null       # G11 mode / loop tasks (not in the Shooting Range)
 var daily_gold := 0                 # daily mission paid at the end of this match
 var _level_before := 0              # Hola_EndUI: level-ups = final level vs the level before the battle
@@ -64,6 +67,13 @@ func _ready() -> void:
 	if s.get("mode", "") == ZOMBIES_MODE and not is_zombies: s.mode = "Team Deathmatch"
 	time_left = float(s.time_limit)
 	kill_limit = int(s.kill_limit)
+	if GameModes.is_rules_mode(str(s.get("mode", ""))) and not net_match:
+		mode_entry = GameModes.entry(str(s.mode))
+		if mode_entry.has("time_limit"):
+			time_left = float(mode_entry.time_limit)
+			timeless = time_left <= 0.0
+		if mode_entry.has("kill_limit"): kill_limit = int(mode_entry.kill_limit) if int(mode_entry.kill_limit) > 0 else 1 << 30
+	Factions.refresh_simple()
 	if not _load_map(s.map):
 		over = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -73,7 +83,7 @@ func _ready() -> void:
 	hud.match_node = self
 	add_child(hud)
 	_level_before = Profile.level
-	if not is_training and not is_zombies:
+	if not is_training and not is_zombies and Mods.services.enabled("comi.tasks"):
 		tasks = TaskTracker.new()
 		tasks.name = "TaskTracker"
 		add_child(tasks)
@@ -132,15 +142,22 @@ func _ready() -> void:
 	add_child(music)
 	if music.stream:
 		if music.stream is AudioStreamWAV: music.stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		if can_process(): music.play()   # built under Loading_NGUI (disabled): start_music() plays it at reveal
+		if can_process() and Mods.services.enabled("comi.match_music"): music.play()   # built under Loading_NGUI (disabled): start_music() plays it at reveal
 	if not Game.is_touch(): Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	for m in Game.get_meta_list():
 		if str(m).begins_with("preloaded_"): Game.remove_meta(m)   # loading screen kept these cached
+	var map_script := str(GameRegistries.maps.get(str(s.map), {}).get("script", ""))
+	if map_script != "" and ResourceLoader.exists(map_script):   # modding: the map's own controller
+		map_controller = load(map_script).new()
+		if map_controller is Node:
+			map_controller.name = "MapScript"
+			add_child(map_controller)
+		if map_controller.has_method("setup"): map_controller.setup(self)
 	if Mods.events.has_listeners("match.started"):
 		Mods.events.emit("match.started", {"mode": str(s.get("mode", "")), "map": str(s.map), "match": self})
 
 func start_music() -> void:
-	if music and music.stream and not music.playing: music.play()
+	if music and music.stream and not music.playing and Mods.services.enabled("comi.match_music"): music.play()
 
 ## Loading_NGUI keeps its art up while this runs (the match is in the tree but disabled): the camera
 ## sweeps the arena so every surface's pipeline and texture is ready before the first visible frame
@@ -293,7 +310,7 @@ func _make_actor(team: int, name: String, avatar: String, weapon: String, is_pla
 		pc.hud = hud
 		a.add_child(pc)
 	else:
-		var bc: Node = brain.new() if brain else BotController.new()
+		var bc: Node = brain.new() if brain else Brains.make_default()
 		bc.name = "Controller"
 		a.add_child(bc)
 	_place(a)
@@ -325,6 +342,8 @@ func _spawn_teams() -> void:
 	player = _make_actor(1, s.player_name, s.avatar, s.weapon, true, s.secondary)
 	hud.player = player
 	if is_training or is_zombies: return   # Shooting Range: targets from TrainRange; Zombies: ZombieMode
+	# modding: a mod mode without bots ("bots": false), or a mod that switched the deathmatch bots off
+	if mode_entry.get("bots", true) == false or not Mods.services.enabled("comi.bots"): return
 	# RoomUI: the bots seated in the room are the ones that play (Game meta "roster")
 	var roster: Array = Game.get_meta("roster", [])
 	if Game.has_meta("roster"): Game.remove_meta("roster")
@@ -445,7 +464,7 @@ func _place(a: Actor) -> bool:
 	for p in pts:
 		var nearest := INF
 		for o in get_tree().get_nodes_in_group("actors"):
-			if o != a and o.alive and o.team != a.team:
+			if o != a and o.alive and Factions.hostile(o, a):
 				nearest = minf(nearest, o.global_position.distance_to(p.global_position))
 		var sc := nearest + randf() * 8.0
 		if sc > best_score: best_score = sc; best = p
@@ -479,20 +498,31 @@ func _on_died(victim: Actor, killer, wid: String, headshot: bool) -> void:
 		return
 	if net: net.on_died(victim, killer, wid, headshot)
 	if is_zombies: return   # Zombies: ZombieMode ends the run when the player goes down
-	if killer != null and is_instance_valid(killer) and killer != victim:
+	if mod_mode and mod_mode.has_method("on_died") and mod_mode.on_died(victim, killer, wid, headshot) == true:
+		return   # modding: the mode handled this death (its own score and respawns)
+	var counts: bool = not (victim.has_meta("no_score") or (killer != null and is_instance_valid(killer) and killer.has_meta("no_score")))
+	if killer != null and is_instance_valid(killer) and killer != victim and not counts:
+		killer.kills += 1
+		killer.on_kill(victim)
+	elif killer != null and is_instance_valid(killer) and killer != victim:
 		killer.kills += 1
 		killer.streak = killer.streak + 1 if killer.combo_left > 0.0 or killer.streak == 0 else 1
 		killer.combo_left = killer.kill_break_time()
 		killer.on_kill(victim)
-		if not objective(): score[killer.team] += 1   # KOH / BOMB: only the objective scores
+		if not objective(): score[killer.team] += _kill_points(killer, victim)   # KOH / BOMB: only the objective scores
 		if killer == player:
 			var vox := {2: "Vox_DoubleKill", 3: "Vox_TripleKill", 4: "Vox_QuadraKill", 5: "Vox_MegaKill"}
-			if vox.has(mini(player.streak, 5)): Sfx.play2d(self, vox[mini(player.streak, 5)], -2.0)
-	elif not objective():
+			if vox.has(mini(player.streak, 5)) and Mods.services.enabled("comi.killstreak_voice"): Sfx.play2d(self, vox[mini(player.streak, 5)], -2.0)
+	elif not objective() and counts:
 		score[1 - victim.team] += 1  # suicide / fall gives the point away
 	if tasks: tasks.on_died(victim, killer, wid, headshot)
-	hud.kill_feed(killer, victim, wid, headshot)
-	_respawn[victim] = RESPAWN_PLAYER if is_human(victim) else RESPAWN_BOT
+	if Mods.services.enabled("comi.kill_feed"): hud.kill_feed(killer, victim, wid, headshot)
+	var stays_down: bool = not is_human(victim) and (victim.has_meta("no_respawn") or mode_entry.get("respawn", true) == false
+		or not Mods.services.enabled("comi.respawn"))
+	if stays_down:
+		get_tree().create_timer(3.0).timeout.connect(func(): if is_instance_valid(victim) and not victim.alive: remove_actor(victim))
+	else:
+		_respawn[victim] = respawn_time(victim)
 	if bomb: bomb.on_actor_died(victim)
 	if not objective() and (score[0] >= kill_limit or score[1] >= kill_limit): _end()
 
@@ -506,10 +536,69 @@ func _net_died(victim: Actor, killer, wid: String, headshot: bool) -> void:
 		player.combo_left = player.kill_break_time()
 		player.on_kill(victim)
 		var vox := {2: "Vox_DoubleKill", 3: "Vox_TripleKill", 4: "Vox_QuadraKill", 5: "Vox_MegaKill"}
-		if vox.has(mini(player.streak, 5)): Sfx.play2d(self, vox[mini(player.streak, 5)], -2.0)
+		if vox.has(mini(player.streak, 5)) and Mods.services.enabled("comi.killstreak_voice"): Sfx.play2d(self, vox[mini(player.streak, 5)], -2.0)
 	if tasks: tasks.on_died(victim, killer, wid, headshot)
-	hud.kill_feed(killer, victim, wid, headshot)
-	_respawn[victim] = RESPAWN_PLAYER if is_human(victim) else RESPAWN_BOT
+	if Mods.services.enabled("comi.kill_feed"): hud.kill_feed(killer, victim, wid, headshot)
+	_respawn[victim] = respawn_time(victim)
+
+## Points a kill is worth (1; hook match.kill_score).
+func _kill_points(killer: Actor, victim: Actor) -> int:
+	if not Mods.hooks.active("match.kill_score"): return 1
+	return maxi(0, int(Mods.hooks.modify("match.kill_score", 1, {"killer": killer, "victim": victim, "mode": str(Game.settings.get("mode", ""))})))
+
+## Seconds before a fallen fighter comes back (hook actor.respawn_time).
+func respawn_time(a: Actor) -> float:
+	var t := RESPAWN_PLAYER if is_human(a) else RESPAWN_BOT
+	if Mods.hooks.active("actor.respawn_time"): t = float(Mods.hooks.modify("actor.respawn_time", t, {"actor": a, "is_player": a == player}))
+	return maxf(0.0, t)
+
+# ---------------------------------------------------------------- modding: fighters added by mods
+## Adds a fighter to the match (api.entity.spawn_bot). `spec`:
+##   team 0/1 (its side: spawn points, score), faction ("" = its team's), name, avatar, weapon,
+##   secondary, brain (a "brains" registry id or a script path; default the game's bot brain),
+##   position (Vector3; else a spawn point of its side), respawn (false: it leaves the match when it
+##   dies), score (false: its kills and death score nothing), roster (true: listed on the end screen),
+##   level (its armour / weapon upgrade level 0..6), abilities (ids to grant), statuses (ids to apply).
+## Offline matches only (a LAN match keeps the same roster on every machine): null in LAN rooms.
+func spawn_actor(spec: Dictionary) -> Actor:
+	if over or net_match or map_root == null: return null
+	var team := clampi(int(spec.get("team", 0)), 0, 1)
+	var nm := str(spec.get("name", "Bot"))
+	var av := str(spec.get("avatar", "epuip_002"))
+	if not DB.AVATARS.has(av): av = "epuip_002"
+	var wp := str(spec.get("weapon", "weapon_001"))
+	if not DB.WEAPONS.has(wp): wp = "weapon_001"
+	var sec := str(spec.get("secondary", ""))
+	if sec != "" and not DB.WEAPONS.has(sec): sec = ""
+	var brain_script: Script = Brains.script_of(str(spec.get("brain", "")))
+	var a := _make_actor(team, nm, av, wp, false, sec, brain_script)
+	if spec.has("level"): a.bot_upgrades = clampi(int(spec.level), 0, 6)
+	if str(spec.get("faction", "")) != "": Factions.set_faction(a, str(spec.faction))
+	a.set_meta("mod_spawn", true)
+	if spec.get("respawn", true) == false: a.set_meta("no_respawn", true)
+	if spec.get("score", true) == false: a.set_meta("no_score", true)
+	if spec.get("roster", false) != true: a.set_meta("roster_hidden", true)
+	if spec.get("position") is Vector3:
+		a.spawn_at(Transform3D(Basis(Vector3.UP, float(spec.get("yaw", 0.0))), spec.position))
+	for ab in spec.get("abilities", []): AbilitySet.grant(a, str(ab))
+	for st in spec.get("statuses", []): StatusEffects.apply(a, str(st))
+	return a
+
+## Takes a fighter out of the match for good (a summon that expired, a dead wave creep).
+func remove_actor(a: Actor) -> void:
+	if not is_instance_valid(a) or a == player: return
+	_respawn.erase(a)
+	a.remove_from_group("actors")
+	a.queue_free()
+
+## Ends the match now (api.world.end_match): `won` for the player's side; the usual rewards (hook
+## match.rewards) and end screen follow.
+func end_by_mod(won: bool) -> void:
+	if over: return
+	var t: int = player.team if is_instance_valid(player) else 1
+	score[t] = maxi(score[t], score[1 - t]) + (1 if won else 0)
+	if not won: score[1 - t] = score[t] + 1
+	_end()
 
 ## King of the Hill and Drop the Bomb score their objective, not kills.
 func objective() -> bool:
@@ -536,10 +625,11 @@ func _process(delta: float) -> void:
 		for a in _respawn.keys(): _respawn[a] = maxf(0.0, _respawn[a] - delta)
 		if Input.is_action_just_pressed("pause"): toggle_pause()
 		return
-	time_left -= delta
+	if timeless: time_left += delta
+	else: time_left -= delta
 	if koh: score = koh.points.duplicate()
 	if bomb: score = bomb.points.duplicate()
-	if time_left <= 0.0:
+	if not timeless and time_left <= 0.0:
 		time_left = 0.0
 		_end(); return
 	for a in _respawn.keys():
@@ -629,10 +719,10 @@ func _end() -> void:
 	var rewards := Profile.apply_match(player.kills, player.deaths, won, mode, score[player.team])
 	# G12: this match feeds the player's form, which tunes the next match's enemy bots
 	var form_before: float = Profile.bot_form
-	if not net_match:   # LAN bots follow the room's level, not this player's form
+	if not net_match and Mods.services.enabled("comi.bot_form"):   # LAN bots follow the room's level, not this player's form
 		Profile.bot_form = BotTier.next_form(form_before, player.kills, player.deaths, won, score[0] == score[1])
 	Profile.save_data()
-	daily_gold = Profile.daily_finish_reward()
+	daily_gold = Profile.daily_finish_reward() if Mods.services.enabled("comi.daily_missions") else 0
 	rewards.levels = Profile.level - _level_before   # includes level-ups paid by task rewards
 	rewards.level_up = Profile.pay_level_ups(rewards.levels)
 	rewards.obsidian = Profile.pay_challenge() if won else 0   # G14c Daily Challenge
@@ -649,6 +739,9 @@ func _end() -> void:
 		"tasks_done": tasks.completed.duplicate() if tasks else [], "daily_gold": daily_gold,
 		"bot_level": Profile.level, "bot_form": Profile.bot_form, "bot_form_before": form_before, "lan": net_match}
 	if net_match: Net.match_over()
+	if mod_mode and mod_mode.has_method("result"):   # modding: the mode adds its own results (end screen, listeners)
+		var extra = mod_mode.result()
+		if extra is Dictionary: Game.last_result.merge(extra, true)
 	if Mods.events.has_listeners("match.ended"):
 		Mods.events.emit("match.ended", {"mode": mode, "map": str(Game.settings.map), "result": Game.last_result})
 	music.stop()
@@ -719,6 +812,6 @@ func end_training(finished: bool) -> void:
 
 func roster() -> Array:
 	if is_zombies: return [player]
-	var l := get_tree().get_nodes_in_group("actors")
+	var l := get_tree().get_nodes_in_group("actors").filter(func(x): return not x.has_meta("roster_hidden"))
 	l.sort_custom(func(x, y): return x.kills > y.kills or (x.kills == y.kills and x.deaths < y.deaths))
 	return l

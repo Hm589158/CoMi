@@ -65,6 +65,6 @@ func _physics_process(delta: float) -> void:
 		_frame += 1
 		if _frame % 2 == 0:
 			for e in get_tree().get_nodes_in_group("actors"):
-				if e.alive and e.team != team and e.global_position.distance_to(global_position) < MINE_TRIGGER + 0.38:
+				if e.alive and Factions.hostile(e, self) and e.global_position.distance_to(global_position) < MINE_TRIGGER + 0.38:
 					explode(); return
 		if _mine_t > MINE_LIFE: explode()

@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	var hit := Weapon.cast(self, global_position, global_position + step, owner_actor.shot_exclude(), -1, 4)
 	if hit:
 		var c = hit.collider
-		if c is Actor and c.alive and c.team != owner_actor.team and not c.cloaked and owner_actor.hero:
+		if c is Actor and c.alive and Factions.hostile(c, owner_actor) and not c.cloaked and owner_actor.hero:
 			owner_actor.hero.set_marked(c)
 		queue_free(); return
 	global_position += step

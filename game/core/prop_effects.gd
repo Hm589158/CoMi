@@ -198,7 +198,7 @@ func _pet_tick(delta: float) -> void:
 	var best = null
 	var bd := PET_RANGE
 	for e in actor.get_tree().get_nodes_in_group("actors"):
-		if not e.alive or e.team == actor.team: continue
+		if not e.alive or not Factions.hostile(e, actor): continue
 		var d: float = pet.global_position.distance_to(e.global_position)
 		if d < bd: bd = d; best = e
 	if best == null: return

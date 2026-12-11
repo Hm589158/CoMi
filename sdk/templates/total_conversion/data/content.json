@@ -1,0 +1,11 @@
+[
+  {"registry": "screens", "overrides": {"lobby": {"script": "./screens/menu.gd"}}},
+  {"registry": "factions", "entries": {
+    "raiders": {"name": "RAIDERS", "team": 0, "color": "#e0802a"},
+    "wardens": {"name": "WARDENS", "team": 1, "color": "#2ac8e0"}}},
+  {"registry": "brains", "entries": {"raider": {"name": "Raider", "script": "./brains/raider.gd"}}},
+  {"registry": "modes", "entries": {"siege": {"name": "{{name}} Siege", "controller": "./mode.gd", "desc": "Hold out for 3 minutes.",
+    "lan": false, "time_limit": 180, "kill_limit": 0, "bots": true}}},
+  {"registry": "currencies", "entries": {"scrap": {"name": "Scrap", "color": "#c0a060"}}},
+  {"registry": "status_effects", "entries": {"rally": {"name": "Rally", "duration": 6.0, "stats": {"speed": 1.2, "damage_out": 1.25}}}}
+]

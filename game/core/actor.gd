@@ -21,6 +21,9 @@ const JUMP_VELOCITY := 7.5
 const MAX_FALL := 40.0              # the original falls at a fixed speed; never let gravity pile up
 
 var team := 0
+## Modding: the fighter's faction (Factions; "" = its team's, "red" / "blue"). Who it may hurt and
+## who its bots shoot at follow the faction relations.
+var faction := ""
 var display_name := ""
 var is_player := false
 var avatar_id := "epuip_002"
@@ -96,6 +99,74 @@ var net_life := 0               # the host's count of this fighter's spawns (sta
 var net_index := -1             # the fighter's index in the match roster (the same on every peer)
 var net_ups := {}               # another player's item upgrade levels (id -> 0..6)
 var tag_level := -1             # the level on the name tag (-1: the player's, as the bots take it)
+
+# ---------------------------------------------------------------- modding: stat modifiers, knockback
+## Stat modifiers by source: stat -> {key: [mul, add, until_msec (0 = lasting)]}. The stats:
+##   speed, damage_out, damage_in, fire_interval, jump, gravity, heal_in, control (0 = stunned:
+##   it cannot move, aim or fire). Status effects, abilities and mods add them through api.stats /
+##   api.status; the game's own multipliers stay where they were.
+var stat_mods := {}
+var _stat_cache := {}
+var _stat_timed := false
+## Knockback velocity (api.movement.knockback): added to the walk, fades out.
+var knockback_velocity := Vector3.ZERO   # (named so a mod fighter extending Actor keeps its own "push")
+const PUSH_DAMP := 6.0
+
+## `base` with this fighter's modifiers of `stat` applied (mul first, then add).
+func stat(stat_name: String, base: float) -> float:
+	if stat_mods.is_empty(): return base
+	var c = _stat_cache.get(stat_name)
+	if c == null:
+		var m := 1.0
+		var add := 0.0
+		for k in stat_mods.get(stat_name, {}):
+			var v: Array = stat_mods[stat_name][k]
+			m *= float(v[0]); add += float(v[1])
+		c = [m, add]
+		_stat_cache[stat_name] = c
+	return base * c[0] + c[1]
+
+## Adds (or replaces) the modifier `key` of a stat; `seconds` > 0 makes it run out.
+func add_stat_mod(stat_name: String, key: String, mul := 1.0, add := 0.0, seconds := 0.0) -> void:
+	var until := Time.get_ticks_msec() + int(seconds * 1000.0) if seconds > 0.0 else 0
+	stat_mods.get_or_add(stat_name, {})[key] = [mul, add, until]
+	if until > 0: _stat_timed = true
+	_stat_cache.erase(stat_name)
+
+func remove_stat_mod(stat_name: String, key: String) -> void:
+	if not stat_mods.has(stat_name): return
+	(stat_mods[stat_name] as Dictionary).erase(key)
+	if (stat_mods[stat_name] as Dictionary).is_empty(): stat_mods.erase(stat_name)
+	_stat_cache.erase(stat_name)
+
+## Removes every modifier whose key starts with `prefix` (a mod's or a status effect's).
+func clear_stat_mods(prefix: String) -> void:
+	for st in stat_mods.keys():
+		for k in (stat_mods[st] as Dictionary).keys():
+			if str(k).begins_with(prefix): remove_stat_mod(st, k)
+
+func _expire_stat_mods() -> void:
+	var now := Time.get_ticks_msec()
+	var any := false
+	for st in stat_mods.keys():
+		for k in (stat_mods[st] as Dictionary).keys():
+			var until := int(stat_mods[st][k][2])
+			if until > 0:
+				if until <= now: remove_stat_mod(st, k)
+				else: any = true
+	_stat_timed = any
+
+## Stunned (a "control" modifier at 0): no move, aim or fire.
+func controlled() -> bool:
+	return stat_mods.has("control") and stat("control", 1.0) <= 0.0
+
+func knockback(v: Vector3) -> void:
+	knockback_velocity += v
+	if v.y > 0.0: velocity.y = maxf(velocity.y, v.y)
+
+## Whether this fighter and `other` fight each other (factions).
+func hostile_to(other: Object) -> bool:
+	return Factions.hostile(self, other)
 
 func setup(p_team: int, p_name: String, p_avatar: String, p_weapon: String, p_world: Node3D, p_secondary := "") -> void:
 	secondary_id = p_secondary
@@ -275,6 +346,8 @@ func switch_weapon() -> void:
 func spawn_at(xf: Transform3D) -> void:
 	var reviving := not alive
 	_life_id += 1
+	var se := StatusEffects.of(self, false)   # a new life carries no wounds, burns or buffs of the last one
+	if se: se.clear()
 	global_position = xf.origin + Vector3.UP * 0.1
 	aim_yaw = xf.basis.get_euler().y
 	aim_pitch = 0.0
@@ -388,8 +461,9 @@ func speed() -> float:
 	if _killed_since_spawn: s *= 1.0 + tv("104")   # Killer Instinct
 	if _fire_anim_t > 0.0: s *= 1.0 + FIRE_SLOWDOWN
 	if prop_fx: s *= prop_fx.speed_mul()
-	if Mods.hooks.active("actor.speed"): return float(Mods.hooks.modify("actor.speed", s * mode_speed, {"actor": self}))
-	return s * mode_speed
+	s = stat("speed", s * mode_speed)
+	if Mods.hooks.active("actor.speed"): return float(Mods.hooks.modify("actor.speed", s, {"actor": self}))
+	return s
 
 ## Falling without dropping: the capsule sits in a crease between colliders too steep to stand on
 ## (Map012 Collider04), so it is never "on the floor" and could neither walk nor jump out. Treat it as
@@ -442,6 +516,9 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	_tick_status(delta)
+	if _stat_timed: _expire_stat_mods()
+	if not stat_mods.is_empty() and controlled():
+		move_input = Vector3.ZERO; trigger = false; jump_request = false
 	rotation.y = aim_yaw
 	rig.pitch = aim_pitch
 	if jump_request and hero and hero.on_jump(): jump_request = false   # Engi whisperer hovers instead
@@ -449,13 +526,17 @@ func _physics_process(delta: float) -> void:
 		jump_request = false
 	else:
 		var mv := move_input.limit_length(1.0) * speed()
-		velocity.x = mv.x; velocity.z = mv.z
+		velocity.x = mv.x + knockback_velocity.x; velocity.z = mv.z + knockback_velocity.z
+		if knockback_velocity != Vector3.ZERO: knockback_velocity = knockback_velocity.move_toward(Vector3.ZERO, PUSH_DAMP * delta * maxf(1.0, knockback_velocity.length()))
 		if is_on_floor() or _wedged:
 			if jump_request:
-				velocity.y = JUMP_VELOCITY
-				Sfx.play3d(world, "fs_jump_lit", global_position, -8.0, 20.0)
+				var jv := stat("jump", JUMP_VELOCITY)
+				if Mods.hooks.active("actor.jump"): jv = float(Mods.hooks.modify("actor.jump", jv, {"actor": self}))
+				if jv > 0.0:
+					velocity.y = jv
+					Sfx.play3d(world, "fs_jump_lit", global_position, -8.0, 20.0)
 		else:
-			velocity.y = maxf(velocity.y - GRAVITY * delta, -MAX_FALL)
+			velocity.y = maxf(velocity.y - stat("gravity", GRAVITY) * delta, -MAX_FALL)
 		jump_request = false
 		var p0 := global_position
 		move_and_slide()
@@ -502,6 +583,9 @@ func _animate(v: Vector3, delta: float, grounded: bool) -> void:
 func _puppet_physics(delta: float) -> void:
 	if not alive: return
 	_tick_status(delta)
+	if _stat_timed: _expire_stat_mods()
+	if not stat_mods.is_empty() and controlled():
+		move_input = Vector3.ZERO; trigger = false; jump_request = false
 	rotation.y = aim_yaw
 	rig.pitch = aim_pitch
 	if hero: hero.puppet_tick(delta)   # N4: dashes and doll flights end here too
@@ -562,7 +646,7 @@ func net_skill_used(slot: int, of_hero := false) -> void:
 
 ## Fanaticism doubles the rate of fire.
 func fire_interval_mul() -> float:
-	return (hero.fire_interval_mul() if hero else 1.0) * mode_fire
+	return stat("fire_interval", (hero.fire_interval_mul() if hero else 1.0) * mode_fire)
 
 # ---------------------------------------------------------------- talents (Player.cs uses of Talent.enTalentType)
 ## Talent value at the learned level (TalentConfig Values), 0 when not learned.
@@ -595,6 +679,7 @@ func crit_chance() -> float:
 	var c := tv("103") + (hero.crit_bonus() if hero else 0.0) + (prop_fx.crit_bonus() if prop_fx else 0.0)
 	if weapon.type == Weapon.HANDGUN and (hero == null or hero.handgun_crit()):
 		for i in _weapon_level() + 1: c += HANDGUN_CRIT[i]
+	if Mods.hooks.active("combat.crit_chance"): c = float(Mods.hooks.modify("combat.crit_chance", c, {"actor": self, "weapon": weapon.id}))
 	return clampf(c, 0.0, 1.0)
 
 func crit_ratio() -> float:
@@ -606,7 +691,7 @@ func crit_ratio() -> float:
 ## Kamikaze: more damage while the own shield is gone.
 func out_damage_mul() -> float:
 	var m := 1.0 + tv("1002") if shield <= 0.0 else 1.0
-	return m * (prop_fx.damage_mul() if prop_fx else 1.0)
+	return stat("damage_out", m * (prop_fx.damage_mul() if prop_fx else 1.0))
 
 ## GameData.GetPVPKillBreakTime (Flame Mask and Warrior suit add 5 s each).
 ## Player.HandleHitInfo, once per weapon hit on the shooter's side (before the target's OnHit):
@@ -635,6 +720,9 @@ func on_kill(victim = null) -> void:
 ## Player.GetHealed: HP only, capped at max HP.
 func heal(amount: float) -> void:
 	if not alive or amount <= 0.0: return
+	amount = stat("heal_in", amount)
+	if Mods.hooks.active("combat.heal"): amount = float(Mods.hooks.modify("combat.heal", amount, {"actor": self}))
+	if amount <= 0.0: return
 	hp = minf(max_hp, hp + amount)
 
 ## `explode`: WeaponHitInfo.hitBackType HitBack_Explode (splash damage; the camera rolls harder).
@@ -645,7 +733,7 @@ func take_damage(amount: float, attacker, headshot: bool, wid: String, pierce :=
 	# has no attacker and is not a weapon hit
 	last_hit_raw = amount if attacker != null else 0.0
 	if not is_instance_valid(attacker): attacker = null
-	if attacker != null and attacker != self and attacker.team == team: return  # no friendly fire
+	if attacker != null and attacker != self and not Factions.hostile(attacker, self): return  # no friendly fire (factions)
 	if invuln > 0.0 or (hero and hero.invulnerable()):   # spawn protection / Engi whisperer's Transform
 		if attacker != null and attacker != self: hit_blocked.emit(attacker, "immune")
 		return
@@ -657,6 +745,7 @@ func take_damage(amount: float, attacker, headshot: bool, wid: String, pierce :=
 	if cloaked: amount *= CLOAK_DAMAGE
 	if prop_fx: amount *= prop_fx.taken_mul()   # Yeti suit
 	if wid == "weapon_013" and shield > 0.0 and not pierce: amount *= FIRESTORM_SHIELD_MUL
+	amount = stat("damage_in", amount)
 	if Mods.hooks.active("combat.damage_taken"):   # modding: BEFORE may cancel the hit, MODIFY changes it
 		var v = Mods.hooks.run("combat.damage_taken", {"target": self, "attacker": attacker, "amount": amount,
 			"headshot": headshot, "weapon": wid, "pierce": pierce, "explode": explode}, func(h): return h.amount, null)
@@ -673,6 +762,9 @@ func take_damage(amount: float, attacker, headshot: bool, wid: String, pierce :=
 		var s := minf(shield, a)
 		shield -= s; a -= s
 	hp = maxf(0.0, hp - a)
+	if hp <= 0.0 and Mods.hooks.active("actor.death"):   # modding: BEFORE may keep it alive (last stand, revive)
+		var da := {"actor": self, "killer": attacker, "weapon": wid, "headshot": headshot}
+		if not Mods.hooks.run_before("actor.death", da): hp = maxf(1.0, float(da.get("hp", 1.0)))
 	# Piercing rounds leave the shield intact; report only the resources actually lost.
 	var applied := before - (hp + maxf(0.0, shield))
 	if had_shield and shield <= 0.0 and hero: hero.on_shield_break()
@@ -691,18 +783,10 @@ func take_damage(amount: float, attacker, headshot: bool, wid: String, pierce :=
 func _hurt_sound() -> void:
 	Sfx.play3d(world, "Vox_hurt", global_position, -6.0, 25.0)
 
-## Sawshark wounds bleed: two ticks, one second apart (they hit the shield first).
+## Sawshark wounds bleed: two ticks, one second apart (they hit the shield first). The status
+## effect "bleed" (StatusEffects), one independent application per wound; death clears it.
 func _bleed(amount: float, attacker) -> void:
-	for k in 2:
-		var tm := Timer.new()
-		tm.one_shot = true; tm.wait_time = 1.0 + k; tm.autostart = true
-		tm.timeout.connect(_bleed_tick.bind(amount, attacker, tm, _life_id))
-		add_child(tm)
-
-func _bleed_tick(amount: float, attacker, tm: Timer, life_id: int) -> void:
-	tm.queue_free()
-	if alive and life_id == _life_id:
-		take_damage(amount, attacker if is_instance_valid(attacker) else null, false, "weapon_014_bleed")
+	StatusEffects.apply(self, "bleed", attacker if is_instance_valid(attacker) else null, {"damage": amount})
 
 func _die(killer, wid: String, headshot: bool) -> void:
 	alive = false

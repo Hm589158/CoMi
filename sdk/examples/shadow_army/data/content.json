@@ -1,0 +1,8 @@
+[
+  {"registry": "factions", "entries": {"shadows": {"name": "SHADOWS", "team": 1, "color": "#8a4aff"}}},
+  {"registry": "status_effects", "entries": {"shade": {"name": "Shade", "color": "#5a2a8a", "duration": 0,
+    "stats": {"damage_out": 0.8, "speed": 1.15, "damage_in": 1.25}}}},
+  {"registry": "brains", "entries": {"shadow": {"name": "Shadow", "script": "./shadow_brain.gd"}}},
+  {"registry": "abilities", "entries": {"command": {"name": "COMMAND", "cooldown": 8.0, "script": "./command.gd", "key": "C", "color": "#6a3ad8"}}},
+  {"registry": "achievements", "entries": {"legion": {"name": "Legion", "desc": "Raise 25 shadows", "counter": "shadow_army:raised", "goal": 25, "reward": {"crystal": 5}}}}
+]

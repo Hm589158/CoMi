@@ -20,3 +20,21 @@ func layer() -> CanvasLayer:
 ## The HUD of the current match, or null.
 func hud() -> Node:
 	return null
+
+## Adds a Control to the HUD of the current match (under the pause menu, above the world); freed
+## with the match, or with `ctx`'s mod. Null outside a match.
+func add_hud(ctx: ModContext, control: Control) -> Control:
+	return null
+
+## A HUD button (touch and mouse) in a match, at `pos` (viewport pixels; anchored bottom-right when
+## `pos` is negative, as an offset from that corner). Null outside a match.
+func add_hud_button(ctx: ModContext, text: String, on_press: Callable, pos := Vector2(-160, -420), size := Vector2(130, 64)) -> Button:
+	return null
+
+## Opens a screen of the "screens" registry (or a scene path).
+func open_screen(screen_id: String) -> void:
+	pass
+
+## The main menu buttons mods added: [{id, label, screen, color, order}].
+func menu_entries() -> Array:
+	return []

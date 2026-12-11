@@ -52,7 +52,7 @@ func _fire_point() -> Vector3:
 func _process(delta: float) -> void:
 	if dead: return
 	_born += delta
-	if _target != null and (not is_instance_valid(_target) or not _target.alive or _target.team == team
+	if _target != null and (not is_instance_valid(_target) or not _target.alive or not Factions.hostile(_target, self)
 			or global_position.distance_to(_target.global_position) > RADIUS):
 		_target = null
 	if _target == null: _target = _find_target()
@@ -87,7 +87,7 @@ func _find_target() -> Actor:
 	var best: Actor = null
 	var best_d := RADIUS * RADIUS
 	for a in get_tree().get_nodes_in_group("actors"):
-		if not a.alive or a.team == team: continue   # like the original, cloaking does not hide from turrets
+		if not a.alive or not Factions.hostile(a, self): continue   # like the original, cloaking does not hide from turrets
 		var d := global_position.distance_squared_to(a.global_position)
 		if d < best_d: best = a; best_d = d
 	return best
@@ -108,7 +108,7 @@ func _shoot() -> void:
 	var to := _target.global_position + Vector3.UP * 1.0
 	var dir := (to - from).normalized()
 	var ex: Array[RID] = SkillItem.friendly_rids(get_tree(), team)
-	var hit := Weapon.cast(self, from, from + dir * 100.0, ex, team)
+	var hit := Weapon.cast(self, from, from + dir * 100.0, ex, team, 0, self)
 	var end := from + dir * 100.0
 	if hit:
 		end = hit.position

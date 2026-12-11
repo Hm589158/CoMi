@@ -33,8 +33,20 @@ var stats := {}            # name -> [calls, usec]
 var on_fault: Callable
 
 ## The host declares its hook points (name, whether BEFORE may cancel, docs of args and value).
-func declare(name: String, cancellable: bool, doc: String, args := {}, value_doc := "") -> void:
-	_points[name] = {"cancellable": cancellable, "doc": doc, "args": args, "value": value_doc}
+## `owner`: "" for the host; a mod that declares hook points of its own (other mods take part in
+## its operations the same way) owns them, and they go away with it (`undeclare_owner`).
+func declare(name: String, cancellable: bool, doc: String, args := {}, value_doc := "", owner := "") -> void:
+	_points[name] = {"cancellable": cancellable, "doc": doc, "args": args, "value": value_doc, "owner": owner}
+
+## Removes the hook points `owner` declared (its handlers by other mods stay until they shut down,
+## and simply never run again).
+func undeclare_owner(owner: String) -> int:
+	var n := 0
+	for name in _points.keys():
+		if str(_points[name].get("owner", "")) == owner and owner != "":
+			_points.erase(name)
+			n += 1
+	return n
 
 func is_declared(name: String) -> bool: return _points.has(name)
 func points() -> Dictionary: return _points

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 1,
+  "id": "shadow_army",
+  "name": "Shadow Army",
+  "version": "1.0.0",
+  "type": "script",
+  "description": "Platform example: the enemies you take down rise again as your shadows. They join your side (their own faction), follow you, fight what threatens you and fade after a while. COMMAND (an ability) sends them all at the enemy you face. Offers the service shadow_army.legion to other mods. Runs code: you must trust it.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "MIT",
+  "game_version": ">=0.19",
+  "api_version": "^1.1",
+  "entry": "main.gd",
+  "network": "mode",
+  "data": ["data/content.json"],
+  "provides": {"shadow_army.legion": "1.0.0"},
+  "settings": [
+    {"key": "max_shadows", "type": "int", "default": 4, "min": 1, "max": 8, "label": "Shadows at once"},
+    {"key": "lifetime", "type": "float", "default": 45.0, "min": 10.0, "max": 120.0, "step": 5.0, "label": "Seconds a shadow lasts"}
+  ],
+  "tags": ["gameplay", "example"]
+}

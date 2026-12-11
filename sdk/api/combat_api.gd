@@ -18,10 +18,18 @@ func kill(target: Actor, killer: Actor = null) -> void:
 	pass
 
 ## A blast at `pos`: full damage within `full_range`, falling to `min_percent` at `radius`;
-## hits enemies of `attacker`'s team (everyone if attacker is null). Shows the game's explosion.
+## hits the enemies of `attacker` (factions; everyone if attacker is null). Shows the game's explosion.
 func blast(pos: Vector3, damage_amount: float, radius: float, attacker: Actor = null, min_percent := 0.4, weapon := "") -> int:
 	return 0
 
 ## Whether `a` and `b` would hurt each other.
 func are_enemies(a: Actor, b: Actor) -> bool:
 	return false
+
+func is_alive(a: Actor) -> bool:
+	return false
+
+## A hit with the game's crit roll and damage bonuses of `attacker` (talents, props, modifiers):
+## [damage, crit].
+func roll_hit(attacker: Actor, base: float, can_crit := true) -> Array:
+	return []

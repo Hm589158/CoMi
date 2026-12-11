@@ -17,7 +17,7 @@ extends RefCounted
 ##     ctx.on("actor.died", func(p): if p.actor == api.player.actor(): api.ui.notify("Down!"))
 ## ```
 
-const VERSION := "1.0.0"
+const VERSION := "1.1.0"   # 1.1: factions, ai, status, abilities, economy, progression, net, systems, weapons, movement
 var game: GameAPI   ## versions, edition, screens, settings, time
 var player: PlayerAPI   ## the player's profile and fighter
 var combat: CombatAPI   ## damage, healing, blasts
@@ -32,6 +32,16 @@ var save: SaveAPI   ## the game's save (a mod's own data: ctx.save)
 var audio: AudioAPI   ## sounds and music
 var input: InputAPI   ## a mod's input actions
 var content: ContentAPI   ## the content registries (read)
+var factions: FactionsAPI   ## who fights whom (1.1)
+var ai: AIAPI   ## bot brains and orders (1.1)
+var status: StatusAPI   ## status effects on fighters (1.1)
+var abilities: AbilitiesAPI   ## active abilities (1.1)
+var movement: MovementAPI   ## knockback, teleport, speed (1.1)
+var weapons: WeaponsAPI   ## the guns fighters hold, weapon behaviors (1.1)
+var economy: EconomyAPI   ## currencies (1.1)
+var progression: ProgressionAPI   ## a mod's tracks, counters, achievements (1.1)
+var net: NetAPI   ## LAN rooms and mod messages (1.1)
+var systems: SystemsAPI   ## the game's systems and the services of the game and mods (1.1)
 
 func version() -> String:
 	return ""

@@ -5,6 +5,7 @@
 #   2. the Zombies package of the community registry (a code mod): ZOMBIES_PCK=<file>, or with
 #      ZOMBIES_FROM_REGISTRY=1 downloaded from Hm589158/CoMI-Mod-Registry and checked against the
 #      SHA-256 its index lists (CI does this). Neither: that part is skipped, and says so.
+#   2b. the five platform reference mods of sdk/examples, exported as .zip by the SDK's CLI
 #   3. run the exported pack (--main-pack) with tools/exported_pack_check.gd from outside it,
 #      player mods in a temporary folder
 # Usage: tools/exported_build_test.sh [godot binary]
@@ -33,6 +34,12 @@ PY
 fi
 ZARG=()
 if [ -n "$ZPCK" ]; then ZARG=("--zombies-pck=$ZPCK"); fi
+# the platform's reference mods (sdk/examples), packaged by the SDK's own CLI
+mkdir -p "$TMP/ref"
+for id in wave_kit shadow_army nemesis tower_defense iron_frontier; do
+  "$GODOT" --headless --path "$ROOT/sdk" --script tools/mod_cli.gd -- export "examples/$id" zip "$TMP/ref/$id.zip" > "$TMP/ref_$id.log" 2>&1 || { cat "$TMP/ref_$id.log"; exit 1; }
+done
+ZARG+=("--reference-mods=$TMP/ref")
 # outside the project folder, so nothing but the pack is res://
 cd "$TMP"
 cp "$ROOT/tools/exported_pack_check.gd" "$TMP/check.gd"

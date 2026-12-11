@@ -66,7 +66,7 @@ func _shoot() -> void:
 	var ex: Array[RID] = owner_actor.shot_exclude()
 	ex.append(body.get_rid())
 	ex.append_array(SkillItem.friendly_rids(get_tree(), team))
-	var hit := Weapon.cast(self, aim_from, aim_from + dir * 300.0, ex, team)
+	var hit := Weapon.cast(self, aim_from, aim_from + dir * 300.0, ex, team, 0, self)
 	var end := aim_from + dir * 300.0
 	if hit:
 		end = hit.position

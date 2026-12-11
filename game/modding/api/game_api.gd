@@ -17,9 +17,10 @@ func is_mobile() -> bool: return OS.has_feature("mobile")
 func settings() -> Dictionary: return Game.settings.duplicate(true)
 func setting(key: String, default: Variant = null) -> Variant: return Game.settings.get(key, default)
 
-## Opens a menu screen: "lobby", "shop", "options", "lan", or a mod's scene path (res://...tscn).
+## Opens a menu screen: a "screens" registry id ("lobby", "shop", "options", "lan", a mod's
+## "<mod>:<id>"), or a scene path (res://...tscn, user://...).
 func goto(screen: String) -> void:
-	if screen.begins_with("res://"):
+	if screen.begins_with("res://") or screen.begins_with("user://"):
 		Engine.time_scale = 1.0
 		Mods.get_tree().paused = false
 		Mods.get_tree().change_scene_to_file(screen)
@@ -29,7 +30,15 @@ func goto(screen: String) -> void:
 ## The name of the scene on screen ("lobby", "match", ...).
 func current_screen() -> String:
 	var sc := Mods.get_tree().current_scene
-	return sc.scene_file_path.get_file().get_basename() if sc else ""
+	if sc == null: return ""
+	if sc.has_meta("screen_id"): return str(sc.get_meta("screen_id"))
+	return sc.scene_file_path.get_file().get_basename()
+
+## The screens a mod can open: [{id, scene|script}] (the "screens" registry).
+func screens() -> Array:
+	var out := []
+	for id in Screens.table: out.append(({"id": id} as Dictionary).merged(Screens.table[id]))
+	return out
 
 func time_scale() -> float: return Engine.time_scale
 func set_time_scale(v: float) -> void: Engine.time_scale = clampf(v, 0.05, 4.0)

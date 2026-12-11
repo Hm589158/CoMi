@@ -1,0 +1,16 @@
+[
+  {"registry": "modes", "entries": {"td": {"name": "Tower Defense", "controller": "./mode.gd", "lan": false,
+    "bots": false, "time_limit": 0, "kill_limit": 0,
+    "desc": "Creeps come in waves for your core. Build towers (BUILD) with the gold they drop and hold five waves."}}},
+  {"registry": "factions", "entries": {"creeps": {"name": "CREEPS", "team": -1, "color": "#60d040"}}},
+  {"registry": "currencies", "entries": {"gold": {"name": "TD Gold", "color": "#ffd040"}}},
+  {"registry": "status_effects", "entries": {"armored": {"name": "Armored", "duration": 0, "stats": {"damage_in": 0.55, "speed": 0.8}}}},
+  {"registry": "brains", "entries": {"creep": {"name": "Creep", "script": "./creep_brain.gd"}}},
+  {"registry": "entities", "entries": {
+    "tower": {"name": "Tower", "script": "./tower.gd"},
+    "core": {"name": "Core", "script": "./core.gd"}}},
+  {"registry": "abilities", "entries": {"build": {"name": "BUILD 50", "cooldown": 1.0, "script": "./build.gd", "key": "B", "color": "#c89a20"}}},
+  {"registry": "wave_kit.unit_types", "entries": {
+    "creep": {"name": "Creep", "weapon": "weapon_002", "level": 0, "brain": "tower_defense:creep", "faction": "tower_defense:creeps"},
+    "tank": {"name": "Tank", "weapon": "weapon_001", "level": 3, "brain": "tower_defense:creep", "faction": "tower_defense:creeps", "statuses": ["tower_defense:armored"]}}}
+]

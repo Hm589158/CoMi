@@ -11,7 +11,7 @@ signal session_ended(reason)   # the connection ended (refused, host left, faile
 
 const GAME_PORT := 27415
 const BEACON_PORT := 27416
-const PROTOCOL := 7            # a peer with another protocol is refused (different builds); 2: N2 Zombies; 3: N3 KOH, Bomb; 4: N4 heroes; 5: N6 rejoin; 6: Z9 OVERLORD; 7: mods (fingerprint)
+const PROTOCOL := 8            # a peer with another protocol is refused (different builds); 2: N2 Zombies; 3: N3 KOH, Bomb; 4: N4 heroes; 5: N6 rejoin; 6: Z9 OVERLORD; 7: mods (fingerprint); 8: mod messages
 const MAX_PLAYERS := 4         # the host included
 const BEACON_EVERY := 1.0
 const ROOM_TTL := 3.5          # a room not heard from for this long leaves the list
@@ -690,6 +690,17 @@ func sync_start(m: Node) -> void:
 		await get_tree().process_frame
 		t += get_process_delta_time()
 	if _go_data != null and is_instance_valid(m) and m.get("net"): m.net.apply_go(_go_data, _go_extra)
+
+## Modding (api.net, NetMessages): a mod's message to the room (`peer` 0) or to one machine.
+func send_mod(channel: String, data: Variant, peer := 0) -> bool:
+	if role == OFF: return false
+	if peer == 0: _mod_msg.rpc(channel, data)
+	elif peer != my_id(): _mod_msg.rpc_id(peer, channel, data)
+	return true
+
+@rpc("any_peer", "call_remote", "reliable")
+func _mod_msg(channel: String, data: Variant) -> void:
+	NetMessages.receive(channel, data, multiplayer.get_remote_sender_id())
 
 @rpc("any_peer", "call_remote", "reliable")
 func _loaded_msg() -> void:

@@ -36,3 +36,56 @@ func spawn_points(team: int) -> Array:
 ## Map ids of a mode kind ("tdm", "koh", "bomb").
 func maps(kind := "tdm") -> Array:
 	return []
+
+## The mode's registry entry (a copy): name, controller, bots, time_limit, kill_limit, respawn, ...
+func mode_entry() -> Dictionary:
+	return {}
+
+## The map's own controller (the "script" of its "maps" entry), or null.
+func map_controller() -> Object:
+	return null
+
+## Whether the match has no time limit (the clock counts up).
+func timeless() -> bool:
+	return false
+
+func set_time_left(seconds: float) -> void:
+	pass
+
+## Adds points to a side's score (the match ends at its kill limit as usual).
+func add_score(team: int, points: int) -> void:
+	pass
+
+## Ends the match now; `won` for the player's side. Rewards and the end screen follow.
+func end_match(won: bool) -> void:
+	pass
+
+func is_over() -> bool:
+	return false
+
+## Puts a world object in the match: an "entities" id or a Node3D, at `pos` (yaw radians). The
+## object is freed with the match, or with the mod when `ctx` is given; its setup(match, params) runs
+## once it is placed. Null outside a match.
+func spawn_entity(what: Variant, pos: Vector3, yaw := 0.0, ctx: ModContext = null, params := {}) -> Node3D:
+	return null
+
+## The first thing hit on the way from `from` to `to`: {position, normal, collider} or {}.
+## `exclude`: nodes (CollisionObject3D) to ignore; `mask` the physics layers (default: world and
+## fighters).
+func raycast(from: Vector3, to: Vector3, exclude: Array = [], mask := 0xFFFFFFFF) -> Dictionary:
+	return {}
+
+## Whether `to` can be seen from `from` (nothing of the world in between).
+func line_of_sight(from: Vector3, to: Vector3) -> bool:
+	return false
+
+## The nearest point of the navmesh to `pos` (bots walk there), or `pos` without a navmesh.
+func nav_point(pos: Vector3) -> Vector3:
+	return Vector3.ZERO
+
+## Starts a match from a menu (a mod screen, a total conversion's own menu): `mode` a mode name
+## ("Team Deathmatch", a mod mode's "name"), `map` a map id of the "maps" registry ("" keeps the
+## current one). `options`: bots_per_team (1..6), kill_limit, time_limit (seconds). False when the
+## mode cannot be played now or a match is running.
+func start_match(mode: String, map := "", options := {}) -> bool:
+	return false

@@ -1,0 +1,5 @@
+[
+  {"registry": "currencies", "entries": {"trophies": {"name": "Trophies", "color": "#e0b040"}}},
+  {"registry": "achievements", "entries": {"slayer": {"name": "Nemesis Slayer", "desc": "Defeat a nemesis", "counter": "nemesis:defeated", "goal": 1, "reward": {"gold": 500}}}},
+  {"registry": "status_effects", "entries": {"marked": {"name": "Nemesis", "color": "#ff3030", "duration": 0, "stats": {"damage_in": 0.85}}}}
+]

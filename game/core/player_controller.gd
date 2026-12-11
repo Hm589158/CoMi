@@ -96,7 +96,7 @@ func _look(rel: Vector2) -> void:
 	if a.zoomed:
 		# keep the on-screen speed of the scope the same at any zoom depth
 		s *= 0.35 * zoom_fov() / ZOOM_FOV
-		if hud and hud.aim_target != null and is_instance_valid(hud.aim_target) and hud.aim_target.team != a.team:
+		if hud and hud.aim_target != null and is_instance_valid(hud.aim_target) and Factions.hostile(hud.aim_target, a):
 			s *= AIM_FRICTION
 	yaw -= rel.x * s
 	pitch = clampf(pitch - rel.y * s, deg_to_rad(-60), deg_to_rad(65))
@@ -259,7 +259,7 @@ func _aim(unit: RemoteUnit) -> void:
 	var start := cam_pos + dir * maxf(0.0, (eye - cam_pos).dot(dir))
 	var ex2: Array[RID] = a.shot_exclude()
 	if unit and unit.body: ex2.append(unit.body.get_rid())
-	var h2 := Weapon.cast(a, start, start + dir * 400.0, ex2, a.team)   # through allies, onto enemy hitboxes
+	var h2 := Weapon.cast(a, start, start + dir * 400.0, ex2, a.team, 0, a)   # through allies, onto enemy hitboxes
 	var to: Vector3 = h2.position if h2 else start + dir * 400.0
 	if hud:
 		hud.aim_target = h2.collider if h2 and h2.collider is Actor and not h2.collider.cloaked else null
@@ -268,7 +268,7 @@ func _aim(unit: RemoteUnit) -> void:
 		# teammate in front of an enemy reads green (Aim_Team). Shots pass through teammates here, so this
 		# is a separate ray that does not skip them.
 		var h3 := Weapon.cast(a, start, start + dir * 400.0, ex2)
-		hud.aim_team = h3.has("collider") and h3.collider is Actor and h3.collider.team == a.team
+		hud.aim_team = h3.has("collider") and h3.collider is Actor and not Factions.hostile(h3.collider, a)
 	if unit:
 		unit.aim_from = start; unit.aim_to = to
 		return

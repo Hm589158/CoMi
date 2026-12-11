@@ -144,10 +144,15 @@ func refresh_maps() -> void:
 	KOH_MAPS = GameRegistries.map_list("koh")
 	BOMB_MAPS = GameRegistries.map_list("bomb")
 
+## Opens a menu screen by name through the "screens" registry (Screens): the game's own, a mod's
+## ("<mod>:<id>"), or a mod's replacement of a game screen. Hook ui.screen may send it elsewhere.
 func goto(screen: String) -> void:
 	Engine.time_scale = 1.0
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://game/ui/screens/%s.tscn" % screen)
+	if Mods.hooks.active("ui.screen"):
+		var to = Mods.hooks.modify("ui.screen", screen, {"from": Mods.api.game.current_screen() if Mods.api else ""})
+		if to is String and to != "": screen = to
+	if not Screens.open(get_tree(), screen) and screen != "lobby": Screens.open(get_tree(), "lobby")
 
 var last_result := {}
 

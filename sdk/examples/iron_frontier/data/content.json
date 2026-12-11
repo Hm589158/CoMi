@@ -1,0 +1,16 @@
+[
+  {"registry": "screens", "overrides": {"lobby": {"script": "./screens/menu.gd"}},
+    "entries": {"armory": {"script": "./screens/armory.gd"}}},
+  {"registry": "factions", "entries": {
+    "wardens": {"name": "WARDENS", "team": 1, "color": "#2ac8e0", "relations": {"iron_frontier:raiders": "enemy"}},
+    "raiders": {"name": "RAIDERS", "team": 0, "color": "#e0802a"}}},
+  {"registry": "brains", "entries": {"raider": {"name": "Raider", "script": "./brains/raider.gd"}}},
+  {"registry": "modes", "entries": {"siege": {"name": "Iron Frontier Siege", "controller": "./mode.gd", "lan": false,
+    "time_limit": 180, "kill_limit": 0, "bots": true, "desc": "Hold the line for three minutes."}}},
+  {"registry": "currencies", "entries": {"scrap": {"name": "Scrap", "color": "#c0a060"}}},
+  {"registry": "tracks", "entries": {"rank": {"name": "Frontier Rank", "levels": [100, 200, 400, 800], "max_level": 5}}},
+  {"registry": "achievements", "entries": {
+    "first_siege": {"name": "First Siege", "desc": "Survive a siege", "counter": "iron_frontier:sieges", "goal": 1, "reward": {"iron_frontier:scrap": 20}},
+    "veteran": {"name": "Veteran", "desc": "Survive 10 sieges", "counter": "iron_frontier:sieges", "goal": 10, "reward": {"iron_frontier:scrap": 200}}}},
+  {"registry": "status_effects", "entries": {"rally": {"name": "Rally", "color": "#2ac8e0", "duration": 6.0, "stats": {"speed": 1.2, "damage_out": 1.25}}}}
+]

@@ -30,6 +30,21 @@ var _err_t := 0.0
 var _burst_t := 0.0
 var _skill_t := 1.0
 var _nav_goal_set := false
+## Modding (BotBrain, api.ai): orders. A goal to walk to and hold, a node to stay near, a fighter to
+## go after first.
+var order_goal = null          # Vector3 or null
+var follow_node: Node3D = null
+var follow_range := 5.0
+var forced_target: Actor = null
+
+## A brain's choice of the enemy to fight among those it can see (`best`: the nearest one seen, or
+## null). Return another fighter, or null to stay out of fights. Hook ai.target follows.
+func choose_target(best: Actor) -> Actor:
+	return best
+
+## A brain's choice of where to walk when it is not fighting (null: the game's own choice).
+func roam_goal() -> Variant:
+	return null
 
 func _ready() -> void:
 	a = get_parent()
@@ -47,7 +62,7 @@ func _ready() -> void:
 ## live kill balance of this match (BotTier). Re-read on every scan, so a match can swing.
 func _tune() -> void:
 	var p = a.world.get("player") if a.world else null
-	var enemy: bool = p != null and is_instance_valid(p) and p.team != a.team
+	var enemy: bool = p != null and is_instance_valid(p) and Factions.hostile(p, a)
 	var live := BotTier.live_bias(p.kills, p.deaths) if enemy else 0.0
 	skill = BotTier.skill_at(BotTier.aim_progress(Profile.level, Profile.bot_form, enemy, live))
 
@@ -72,13 +87,25 @@ func _scan() -> void:
 	var best_d := INF
 	var fwd := -a.global_basis.z
 	for o in a.get_tree().get_nodes_in_group("actors"):
-		if o == a or not o.alive or o.team == a.team or o.cloaked: continue   # cloaked enemies are invisible
+		if o == a or not o.alive or not Factions.hostile(o, a) or o.cloaked: continue   # cloaked enemies are invisible
 		var to: Vector3 = o.global_position - a.global_position
 		var d := to.length()
 		if d > skill.view: continue
 		if d > 12.0 and fwd.dot(to / d) < -0.2 and o != a.last_attacker: continue  # behind & far: unnoticed
 		if d < best_d and _visible(o):
 			best = o; best_d = d
+	if forced_target != null:
+		if not is_instance_valid(forced_target) or not forced_target.alive: forced_target = null
+		elif _visible(forced_target): best = forced_target
+		elif best == null:   # out of sight: go where it is
+			_last_seen = forced_target.global_position
+			state = CHASE
+			_lost_t = 0.0
+			return
+	best = choose_target(best)
+	if Mods.hooks.active("ai.target"):
+		var v = Mods.hooks.modify("ai.target", best, {"brain": self, "actor": a})
+		best = v if v is Actor else null
 	if best != null:
 		if target != best:
 			_seen_t = 0.0
@@ -98,6 +125,15 @@ func _set_navigation_goal(goal: Vector3, force := false) -> void:
 		_nav_goal_set = true
 
 func _new_roam_goal() -> void:
+	var g = roam_goal()
+	if g == null and follow_node != null and is_instance_valid(follow_node):
+		var off := Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)).normalized() * randf_range(1.5, follow_range)
+		g = follow_node.global_position + off
+	if g == null and order_goal is Vector3: g = order_goal
+	if g is Vector3:
+		_set_navigation_goal(g, true)
+		_goal_t = 1.2 if follow_node != null else 4.0
+		return
 	# Mix random navmesh points with the spawn areas so the teams actually meet.
 	var map := a.get_world_3d().navigation_map
 	var p := Vector3.ZERO
@@ -169,7 +205,8 @@ func _physics_process(delta: float) -> void:
 		_think = 0.2
 		_tune()
 		_scan()
-	if target != null and (not is_instance_valid(target) or not target.alive):
+	# (a fighter a mod removed is freed, and a freed reference compares equal to null: check the state too)
+	if (target != null or state == FIGHT) and (not is_instance_valid(target) or not target.alive):
 		target = null; state = ROAM
 	elif target != null and target.cloaked and state == FIGHT:
 		state = CHASE; _lost_t = 0.0

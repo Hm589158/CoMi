@@ -177,11 +177,11 @@ func _explode(g: RigidBody3D, dmg: float) -> void:
 	var r: float = cfg.max_range
 	var owner_ok := is_instance_valid(a)
 	for x in get_tree().get_nodes_in_group("actors"):
-		if not x.alive or (owner_ok and (x == a or x.team == a.team)): continue
+		if not x.alive or (owner_ok and (x == a or not Factions.hostile(x, a))): continue
 		var d: float = pos.distance_to(x.global_position)
 		if d < r: x.take_damage(dmg * (1.0 - d / r * (1.0 - cfg.min_percent)), a if owner_ok else null, false, "skill_3", false, true)
 	for it in get_tree().get_nodes_in_group("skill_items"):
-		if owner_ok and it.team == a.team: continue
+		if owner_ok and not Factions.hostile(it, a): continue
 		var d2: float = pos.distance_to(it.global_position)
 		if d2 < r: it.take_damage(dmg * (1.0 - d2 / r * (1.0 - cfg.min_percent)), a if owner_ok else null)
 	var w := _world()

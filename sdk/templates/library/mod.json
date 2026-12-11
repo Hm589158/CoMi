@@ -1,0 +1,16 @@
+{
+  "manifest_version": 1,
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "version": "1.0.0",
+  "type": "script",
+  "description": "A library: a service other mods use (ctx.service), with its own hook point, event and registry.",
+  "authors": ["You"],
+  "license": "MIT",
+  "game_version": "{{game_min}}",
+  "api_version": "^1.1",
+  "entry": "main.gd",
+  "network": "content",
+  "provides": {"{{id}}.counter": "1.0.0"},
+  "tags": ["library"]
+}

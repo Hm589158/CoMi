@@ -46,6 +46,7 @@ func _ready() -> void:
 	if img != "": view.add_hit(img, Vector2(view.data[img].widget.w, view.data[img].widget.h))
 	view.show_node(view.find_path("MapPopPanel/TaskInfo"), false)   # shown per mode in _show_map_pop
 	_mods_card()
+	_mod_entries()
 	if Game.has_meta("open_submap"):
 		Game.remove_meta("open_submap")
 		_show_sub(true)
@@ -92,6 +93,48 @@ func _mods_card() -> void:
 		var tw := _mods_badge.create_tween().set_loops()
 		tw.tween_property(_mods_badge, "scale", Vector2(1.15, 1.15), 0.5).set_trans(Tween.TRANS_SINE)
 		tw.tween_property(_mods_badge, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_SINE)
+
+## Modding: the main-menu buttons of the "menu_entries" registry (Screens.entries), in a column on
+## the left edge; each opens its screen. None: nothing is added.
+var mod_entry_buttons: Array[Button] = []
+func _mod_entries() -> void:
+	var list := Screens.entries()
+	if list.is_empty(): return
+	var layer := CanvasLayer.new()
+	layer.name = "ModMenuEntries"
+	layer.layer = 5
+	add_child(layer)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	box.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	box.position = Vector2(24, get_viewport().get_visible_rect().size.y * 0.5 - list.size() * 37)
+	layer.add_child(box)
+	for e in list:
+		var b := Button.new()
+		b.name = "Entry_" + str(e.id).replace(":", "_")
+		b.text = str(e.label)
+		b.custom_minimum_size = Vector2(190, 64)
+		b.focus_mode = Control.FOCUS_NONE
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color.html(e.color) if Color.html_is_valid(e.color) else Color(0.16, 0.42, 0.85)
+		sb.border_color = Color(1, 1, 1, 0.85)
+		sb.set_border_width_all(3)
+		sb.set_corner_radius_all(12)
+		b.add_theme_stylebox_override("normal", sb)
+		var hv := sb.duplicate() as StyleBoxFlat
+		hv.bg_color = sb.bg_color.lightened(0.15)
+		b.add_theme_stylebox_override("hover", hv)
+		b.add_theme_stylebox_override("pressed", hv)
+		b.add_theme_font_override("font", NGUIView.font("res://game/ui/fonts/BN Elements.ttf"))
+		b.add_theme_font_size_override("font_size", 24)
+		b.add_theme_color_override("font_outline_color", Color(0.02, 0.06, 0.15))
+		b.add_theme_constant_override("outline_size", 5)
+		var to := str(e.screen)
+		b.pressed.connect(func():
+			Sfx.play2d(get_tree().root, "UI_click", -6.0)
+			Game.goto(to))
+		box.add_child(b)
+		mod_entry_buttons.append(b)
 
 ## "!" when the mods need the player, the number of active player mods otherwise, "" for none.
 static func mods_badge() -> String:

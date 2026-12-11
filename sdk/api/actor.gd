@@ -20,3 +20,33 @@ var shield: float
 var max_shield: float
 var kills: int
 var deaths: int
+var faction: String
+var weapon: Weapon
+var streak: int
+var cloaked: bool
+var invuln: float
+var world: Node3D
+
+func speed() -> float:
+	return 0.0
+
+## `base` with this fighter's modifiers of `stat` applied (mul first, then add).
+func stat(stat_name: String, base: float) -> float:
+	return 0.0
+
+## Stunned (a "control" modifier at 0): no move, aim or fire.
+func controlled() -> bool:
+	return false
+
+## Whether this fighter and `other` fight each other (factions).
+func hostile_to(other: Object) -> bool:
+	return false
+
+func eye() -> Vector3:
+	return Vector3.ZERO
+
+func aim_dir() -> Vector3:
+	return Vector3.ZERO
+
+func aim_origin() -> Vector3:
+	return Vector3.ZERO

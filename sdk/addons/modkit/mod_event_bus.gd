@@ -21,8 +21,17 @@ var declared := {}         # event -> {doc, payload: {field: doc}} (the host's c
 
 ## Declares an event the host emits (documentation and checks; listening to undeclared events is
 ## allowed: mods may define their own, by convention "<mod_id>.<name>").
-func declare(event: String, doc: String, payload := {}) -> void:
-	declared[event] = {"doc": doc, "payload": payload}
+func declare(event: String, doc: String, payload := {}, owner := "") -> void:
+	declared[event] = {"doc": doc, "payload": payload, "owner": owner}
+
+## Removes the events `owner` (a mod) declared.
+func undeclare_owner(owner: String) -> int:
+	var n := 0
+	for event in declared.keys():
+		if owner != "" and str(declared[event].get("owner", "")) == owner:
+			declared.erase(event)
+			n += 1
+	return n
 
 func subscribe(event: String, cb: Callable, priority := 0, owner := "", filter: Variant = null) -> int:
 	_seq += 1

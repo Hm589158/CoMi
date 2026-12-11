@@ -1,0 +1,21 @@
+{
+  "manifest_version": 1,
+  "id": "tower_defense",
+  "name": "Tower Defense",
+  "version": "1.0.0",
+  "type": "overhaul",
+  "description": "Platform example: a new play mode. Creeps come in waves (from Wave Kit) for your core; build towers with the gold they drop (BUILD, key B) and hold. No time limit, no deathmatch bots. Runs code: you must trust it.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "MIT",
+  "game_version": ">=0.19",
+  "api_version": "^1.1",
+  "entry": "main.gd",
+  "network": "mode",
+  "data": ["data/content.json"],
+  "services": {"wave_kit.waves": "^1"},
+  "settings": [
+    {"key": "start_gold", "type": "int", "default": 150, "min": 0, "max": 1000, "label": "Gold at the start"},
+    {"key": "core_hp", "type": "int", "default": 100, "min": 10, "max": 500, "label": "Core health"}
+  ],
+  "tags": ["mode", "example"]
+}

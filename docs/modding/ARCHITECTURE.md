@@ -2,8 +2,8 @@
 
 This document records how the game is built today, what has to change for mods, and the
 architecture of the modding system built on top. Read it first, before changing the modding code
-or the game systems it hooks into. Developer guides: [MODDING_GUIDE.md](MODDING_GUIDE.md)
-(making mods), [API reference](api/README.md) (generated), [../../CONTRIBUTING.md](../../CONTRIBUTING.md)
+or the game systems it hooks into. Developer guides: [MODDING_GUIDE.md](../../sdk/MODDING_GUIDE.md)
+(making mods), [API reference](../../sdk/docs/api/api.md) (generated), [CONTRIBUTING.md](../../sdk/CONTRIBUTING.md)
 (changing the game itself).
 
 ## 0. Status
@@ -18,6 +18,7 @@ or the game systems it hooks into. Developer guides: [MODDING_GUIDE.md](MODDING_
 | M10 security and performance | done: wrong-type modifiers ignored, runtime error budget (`ModManager.mute`), guards table and costs in §3.2; `tools/modding_security_perf_test.gd` |
 | M11 SDK | done: `sdk/` (own Godot project, hidden from the game by `sdk/.gdignore`): Mod Creator dock, `ModSDK` + CLI (new / manifest / validate / export), four templates, generated API stubs and reference (`tools/gen_mod_sdk.gd`, `--check` in CI), MODDING_GUIDE, CONTRIBUTING, LICENSING; `ModExporter` (flat zip, pack zip, pck with imported assets) in modkit; raw assets in folder/zip mods (`ctx.load_resource`); rules modes (a mod mode on the deathmatch flow, lobby card); `replaces` conflicts; CI packs Zombies as a `.pck` release asset; `sdk/tests/sdk_test.gd` |
 | M12 example mods, exported build | done: six examples in `sdk/examples` (content, dependency, gameplay rules mode, system, UI, progression with a save migration), `tools/modding_examples_test.gd` (installed through IMPORT, played in a match, update, parking, conflicts, corruption, safe mode, no-mods run, costs), `tools/exported_build_test.sh` (exported Classic pack + the Zombies mod .pck, in CI); the loader reads a player mod's entry script from disk (no cached older version) and a mounted player pack is never taken for a built-in mod |
+| Platform (API 1.1) | done, see §5: services and switchable systems (`ModServiceRegistry`), mods' own hook points / events / registries, components (`ModComponent`), resources owned by `ctx` (nodes, timers, signals, components, spawned fighters); the game's systems as extension points (factions, status effects, abilities, bot brains, weapon behaviours, entities, currencies, progression tracks and achievements, menu screens and entries, net messages, native systems); 10 new API facades; SDK templates library / total_conversion, validator checks for services and paths; five reference mods built with the SDK only (`sdk/examples`: wave_kit, shadow_army, nemesis, tower_defense, iron_frontier); `tools/modkit_platform_test.gd`, `tools/modding_platform_test.gd`, `tools/modding_reference_mods_test.gd` |
 | Workshop | done: community mod Workshop on a public GitHub registry (`workshop/registry/`: schemas, CI, blocklist), `WorkshopService` + providers + download queue in modkit, the WORKSHOP screen, SDK `publish` / `registry-check` / `serve`; see [WORKSHOP.md](WORKSHOP.md); `tools/workshop_test.gd`, `tools/workshop_ui_test.gd`, the exported build test |
 
 ## 1. The game today (analysis)
@@ -294,3 +295,69 @@ after a reset.
   autoloads exist, which breaks Actor for the run (true before modding too). Tests use it untyped.
 - **IDs.** Content added by mods uses `mod_id:item_id`. The original content keeps its ids
   (`weapon_001`); in registries it belongs to the `comi` namespace.
+
+## 5. The platform (API 1.1)
+
+The goal: a mod builds a new system, a large overhaul or a total conversion with the SDK alone,
+never editing the game. Every part of the game a mod may change goes through one of five generic
+mechanisms, and **the game's own systems use the same ones** (no private back door):
+
+| Mechanism | Where | What it is for |
+|---|---|---|
+| Registries | `ModContentRegistry`, `GameRegistries` | data tables (add, override, patch in layers, undone per owner). Mods create their own (`ctx.create_registry`) |
+| Hook points | `ModHookBus`, `GameHooks.POINTS` | the game asks mods while it works (before / modify / replace / after, cancel). Mods declare their own (`ctx.declare_hook`) |
+| Events | `ModEventBus`, `GameHooks.EVENTS` | the game tells mods what happened. Mods declare and emit their own |
+| Services and systems | `ModServiceRegistry`, `GameSystems` | named implementations with a version: a mod provides one (`ctx.provide`), others require it in mod.json (`services`, `optional_services`, resolved before loading) or replace it (`ctx.replace_service`, `replaces` for exclusivity). A *system* is a game feature that can be switched off (`ctx.disable`) |
+| Components | `ModComponent` | a node a mod attaches to any game node (`ctx.attach`), found by id (`api.entity.component`, `with_component`) |
+
+### 5.1 The game's systems behind them
+
+| Area | Extension point (static host class in `game/modding/`) | API facade |
+|---|---|---|
+| Factions / teams | `Factions` (registry `factions`, relations; `simple` fast path compares teams while no mod states a relation or gives a fighter a faction) | `api.factions` |
+| Spawning, entities | `match.spawn_actor / remove_actor`, registry `entities` (scenes or scripts with `setup(match, params)`) | `api.entity`, `api.world.spawn_entity` |
+| AI | registry `brains` (scripts extending the game's `BotBrain`: `choose_target`, `roam_goal`, orders), service `comi.bot_brain` (the brain every bot gets), hook `ai.target` | `api.ai` |
+| Movement, stats | stat modifiers on the actor (speed, damage in / out, ...), knockback, teleport | `api.movement`, `api.stats` |
+| Combat, weapons | hooks `combat.crit_chance`, `combat.heal`, `weapon.fire`, `actor.death` (cancel = stays up), registry `weapon_behaviors` | `api.combat`, `api.weapons` |
+| Status effects, abilities | `StatusEffects`, `AbilitySet` (registries `status_effects`, `abilities`: a key and a HUD button) | `api.status`, `api.abilities` |
+| Modes, maps | registry `modes` (rules modes: `bots`, `time_limit` 0 = timeless, `kill_limit`, `respawn`; a controller with `setup`, `on_died`, `result`), `maps` with a map `script` | `api.world` (`start_match`, `end_match`, `set_time_left`, ...) |
+| UI | `Screens` (registry `screens`: override "lobby" for a new main menu, add screens), `menu_entries`, HUD nodes and buttons owned by the mod | `api.ui`, `api.game.goto` |
+| Economy, progression | `Economy` (currencies), `Progression` (tracks, counters, achievements with rewards); saved in the profile | `api.economy`, `api.progression` |
+| Saving | the mod's own store, plus `api.save.profile_data` (kept in the player's profile) | `api.save` |
+| Networking | `NetMessages` (a mod's own LAN messages, namespaced) | `api.net` |
+| Native systems | `GameSystems` (daily missions, tasks, streak voices, bot form, respawn, ...: switchable) | `api.systems` |
+
+### 5.2 Lifecycle and resources
+
+Everything a mod makes through `ctx` belongs to it and is undone when it stops or reloads:
+registry layers, hooks, listeners, services and replacement layers, switched-off systems, nodes,
+timers, signal connections, components, fighters it spawned (`api.entity.spawn_bot(spec, ctx)`) and
+cleanup callbacks. A callback tied to an object (`ctx.on_cleanup(cb, obj)`) is dropped once that
+object is freed, and `ctx` tidies freed nodes as it grows, so a mod spawning thousands of things in
+a session does not accumulate them. The reference test checks that the five mods' scripts are
+freed after shutdown (a service that points back at its mod lets go in `_mod_shutdown`).
+
+### 5.3 Conflicts and order
+
+The resolver orders providers before their users (`services`, `optional_services`), refuses a mod
+whose required service is missing or out of range, refuses two providers of one service and two
+mods that `replaces` the same thing. Several mods may stack replacement layers on a service without
+`replaces`; the last to load answers. Registries keep a layer per owner; removing a mod removes its
+layers only.
+
+### 5.4 Limits found and handled
+
+- A freed node compares equal to `null` in Godot 4: code holding a fighter a mod may remove checks
+  `is_instance_valid` (the bot's target check also looks at its FIGHT state).
+- A fighter that leaves the match is removed from the `actors` group before it is freed.
+- Mods extend the game's classes (the Zombies mod's fighter extends `Actor`): a new member of a
+  base class must not take a name a published mod already uses (`push` clashed with the Zombies
+  fighter and broke its scripts, so the knockback is `knockback_velocity`). The exported build test
+  plays the registry's Zombies package in CI to catch this.
+- Tool scripts compile before the autoloads: host classes reach the `Mods` autoload through
+  `GameMods.m()` and load `BotController` by path.
+- Mod scripts may live only in the mod's own folder (`./`), and only in a mod that runs code;
+  scenes and resources of another mod's folder are refused (`ModContext.script_problem`).
+- Rules modes are offline; LAN play of a mod mode still needs game code (net sync of its state).
+- No sandbox: code mods are trusted by the player (§3.2).
+
