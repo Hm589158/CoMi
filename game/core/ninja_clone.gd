@@ -86,7 +86,7 @@ func _kill() -> void:
 ## Enemies inside the blade box (local -Z is forward here).
 func _gather() -> void:
 	for e in get_tree().get_nodes_in_group("actors"):
-		if not e.alive or e.team == owner_actor.team: continue
+		if not e.alive or not Factions.hostile(e, owner_actor): continue
 		var l: Vector3 = global_transform.affine_inverse() * (e.global_position + Vector3.UP)
 		if absf(l.x) < BOX_HALF.x and absf(l.y - 1.0) < BOX_HALF.y and absf(-l.z - BOX_Z) < BOX_HALF.z:
 			_hit[e] = true

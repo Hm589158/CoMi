@@ -41,6 +41,7 @@ const WORKSHOP_SOURCES := [{"kind": "github", "repository": "Hm589158/CoMI-Mod-R
 var manager: ModManager
 var events: ModEventBus
 var hooks: ModHookBus
+var services: ModServiceRegistry   # the game's systems and services, and the ones mods offer
 var api: ModAPI
 var workshop: WorkshopService
 ## apply_changes() finished: the ModManager.reload summary, plus "message" when it could not run.
@@ -73,7 +74,9 @@ func _ready() -> void:
 	})
 	events = manager.events
 	hooks = manager.hooks
+	services = manager.services
 	GameHooks.declare_all(hooks, events)
+	GameSystems.declare(services, GAME_ID)
 	GameRegistries.create_all(manager)
 	var wdir := _arg(args, "--workshop-dir=", WORKSHOP_DIR)
 	manager.blocklist = WorkshopService.blocklist_for_boot(wdir)
@@ -107,7 +110,7 @@ func _on_scene_changed() -> void:
 	if manager.restart_required: _auto_apply.call_deferred()   # changes made during a match or a LAN room
 	if not events.has_listeners("screen.opened"): return
 	var sc := get_tree().current_scene
-	if sc: events.emit("screen.opened", {"screen": sc.scene_file_path.get_file().get_basename(), "node": sc})
+	if sc: events.emit("screen.opened", {"screen": str(sc.get_meta("screen_id", sc.scene_file_path.get_file().get_basename())), "node": sc})
 
 static func game_version() -> String:
 	return str(ProjectSettings.get_setting("application/config/version", "0.0.0"))

@@ -84,10 +84,10 @@ func _physics_process(delta: float) -> void:
 func _boom() -> void:
 	_boom_t = -1.0
 	for e in get_tree().get_nodes_in_group("actors"):
-		if e.alive and e.team != owner_actor.team and e.global_position.distance_to(_ground) < radius:
+		if e.alive and Factions.hostile(e, owner_actor) and e.global_position.distance_to(_ground) < radius:
 			e.take_damage(damage, owner_actor, false, "skill_119")
 	for it in get_tree().get_nodes_in_group("skill_items"):
-		if it.team != owner_actor.team and it.global_position.distance_to(_ground) < radius: it.take_damage(damage, owner_actor)
+		if Factions.hostile(it, owner_actor) and it.global_position.distance_to(_ground) < radius: it.take_damage(damage, owner_actor)
 	FX.explosion(get_parent(), _ground + Vector3.UP, 4.0)
 	Sfx.play3d(get_parent(), "Sniper_Skill_Lv4_03", _ground, 2.0, 90.0)
 	_cleanup()

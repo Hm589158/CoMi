@@ -56,7 +56,7 @@ func _burst() -> void:
 	FX.explosion(get_parent(), global_position, RADIUS * 0.7)
 	Sfx.play3d(get_parent(), "Lentiwhisperer_Skill_Lv6_3_a" if _next % 2 == 1 else "Lentiwhisperer_Skill_Lv6_3_b", global_position, 2.0, 90.0)
 	for e in get_tree().get_nodes_in_group("actors"):
-		if not e.alive or (ok and e.team == owner_actor.team): continue
+		if not e.alive or (ok and not Factions.hostile(e, owner_actor)): continue
 		var d: float = global_position.distance_to(e.global_position + Vector3.UP * 0.7)
 		if d >= RADIUS: continue
 		var dmg := DAMAGE * (1.0 - d / RADIUS * (1.0 - MIN_PART))
@@ -65,6 +65,6 @@ func _burst() -> void:
 			dmg *= owner_actor.out_damage_mul()
 		e.take_damage(dmg, owner_actor if ok else null, false, "skill_109")
 	for it in get_tree().get_nodes_in_group("skill_items"):
-		if ok and it.team == owner_actor.team: continue
+		if ok and not Factions.hostile(it, owner_actor): continue
 		var d2: float = global_position.distance_to(it.global_position)
 		if d2 < RADIUS: it.take_damage(DAMAGE * (1.0 - d2 / RADIUS * (1.0 - MIN_PART)), owner_actor if ok else null)

@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 			var ab := UnityFX.spawn(a.world, "propseffect/Prop_Death_Head_Absorb", Transform3D(Basis.IDENTITY, global_position + Vector3.UP))
 			if ab: ab.fly(a.global_position + Vector3.UP, 12.0)
 			queue_free(); return
-		if kind == "acid" and a.team != owner_actor.team:
+		if kind == "acid" and Factions.hostile(a, owner_actor):
 			_done = true
 			_burst()
 			queue_free(); return
@@ -50,7 +50,7 @@ func _physics_process(delta: float) -> void:
 func _burst() -> void:
 	var world := get_parent()
 	for e in get_tree().get_nodes_in_group("actors"):
-		if not e.alive or e.team == owner_actor.team: continue
+		if not e.alive or not Factions.hostile(e, owner_actor): continue
 		if (e.global_position + Vector3.UP * 0.7).distance_to(global_position) < PropEffects.ACID_RANGE:
 			e.take_damage(e.max_hp * 0.2, owner_actor, false, "prop_acid", true)
 	var fx := UnityFX.spawn(world, "propseffect/Prop_Frankenstein_Head_BOOM", Transform3D(Basis.IDENTITY, global_position))

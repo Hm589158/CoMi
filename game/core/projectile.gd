@@ -93,7 +93,7 @@ func _physics_process(delta: float) -> void:
 		excl.append_array(shooter.shot_exclude())
 		excl.append_array(SkillItem.friendly_rids(get_tree(), shooter.team))
 		team = shooter.team
-	var hit := Weapon.cast(self, global_position, global_position + step, excl, team)
+	var hit := Weapon.cast(self, global_position, global_position + step, excl, team, 0, shooter if is_instance_valid(shooter) else null)
 	if hit:
 		_direct_head = hit.get("head", false)
 		_explode(hit.position, hit.normal, hit.collider)
@@ -104,14 +104,14 @@ func _seek() -> void:
 	var best = null
 	var best_d := SEEKER_RADIUS
 	for a in get_tree().get_nodes_in_group("actors"):
-		if not a.alive or a.team == shooter.team: continue
+		if not a.alive or not Factions.hostile(a, shooter): continue
 		var d: float = a.global_position.distance_to(global_position)
 		if d < best_d: best = a; best_d = d
 	if best == null: return
 	var to: Vector3 = best.global_position + Vector3.UP
 	var excl: Array[RID] = shooter.shot_exclude()
 	excl.append_array(SkillItem.friendly_rids(get_tree(), shooter.team))
-	var hit := Weapon.cast(self, global_position, global_position + (to - global_position).normalized() * 100.0, excl, shooter.team)
+	var hit := Weapon.cast(self, global_position, global_position + (to - global_position).normalized() * 100.0, excl, shooter.team, 0, shooter)
 	if hit.is_empty(): return
 	FX.tracer(get_parent(), global_position, hit.position, Color(0.5, 0.85, 1.0, 0.9), 0.025)
 	if hit.collider is Actor:
@@ -144,7 +144,7 @@ func _explode(pos: Vector3, normal: Vector3, direct) -> void:
 		Sfx.play3d(world, "Weap_explo_med", pos, 2.0, 90.0)
 		for a in get_tree().get_nodes_in_group("actors"):
 			if not a.alive: continue
-			if is_instance_valid(shooter) and a != shooter and a.team == shooter.team: continue
+			if is_instance_valid(shooter) and a != shooter and not Factions.hostile(a, shooter): continue
 			var d: float = (a.global_position + Vector3.UP * 0.7).distance_to(pos)
 			if d < splash:
 				var f := 1.0 - (d / splash) * (1.0 - splash_min)
@@ -153,7 +153,7 @@ func _explode(pos: Vector3, normal: Vector3, direct) -> void:
 					f *= 0.5
 				a.take_damage((snap_damage if a != shooter else damage) * f, shooter if is_instance_valid(shooter) else null, false, weapon_id, false, true)
 		for it in get_tree().get_nodes_in_group("skill_items"):
-			if is_instance_valid(shooter) and it.team == shooter.team: continue
+			if is_instance_valid(shooter) and not Factions.hostile(it, shooter): continue
 			var idist: float = (it.global_position + Vector3.UP * 0.7).distance_to(pos)
 			if idist < splash: it.take_damage(snap_damage * (1.0 - (idist / splash) * (1.0 - splash_min)), shooter if is_instance_valid(shooter) else null)
 		for t in get_tree().get_nodes_in_group("train_targets"):

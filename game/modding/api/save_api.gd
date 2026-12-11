@@ -17,3 +17,15 @@ func profile() -> Dictionary:
 func save_now() -> void:
 	Profile.save_data()
 	Game.save_profile()
+
+## The profile's data of `ctx`'s mod: a Dictionary saved inside the player's profile (it moves with
+## it: cloud copies, backups). Keep it small and plain; write it back with set_profile_data. For
+## larger data, ctx.save.
+func profile_data(ctx: ModContext) -> Dictionary:
+	return (Profile.mod_data.get(ctx.id, {}) as Dictionary).duplicate(true)
+func set_profile_data(ctx: ModContext, data: Dictionary, save := true) -> void:
+	if not NetMessages.plain(data):
+		ctx.logger.warn("profile data must be plain (no objects)")
+		return
+	Profile.mod_data[ctx.id] = data.duplicate(true)
+	if save: Profile.save_data()

@@ -80,6 +80,13 @@ var train_best := {}         # difficulty -> best score
 var zombie_best := 0         # G25 Zombies (the mod): the highest round reached
 var zombie_overlord := false # Z9: THE OVERLORD slain (each run starts with 30000 points and every perk)
 var parked := {}             # modding: items of mods that are not loaded, kept until they return (ModdedSave)
+## Modding: what mods keep in the player's own save (it travels with player.cfg, its backups and
+## resets; entries of a mod that is not loaded are kept as they are):
+var mod_wallet := {}         # currency id ("<mod>:<id>") -> amount (api.economy)
+var mod_tracks := {}         # progression track id -> experience (api.progression)
+var mod_counters := {}       # counter name -> number (api.progression.count)
+var mod_achievements := {}   # achievement id -> unix time it was unlocked
+var mod_data := {}           # mod id -> Dictionary (ctx-free profile data: api.save.profile_data)
 ## The save's format (player.cfg [meta] save_version): 1 = before modding, 2 = mod ids and "parked".
 const SAVE_VERSION := 2
 const BACKUPS := 3
@@ -738,6 +745,7 @@ func pay_challenge() -> int:
 ## Gold and EXP paid during a match (tasks): GameData.AddGold / AddExp, with level-ups.
 func add_reward(g: int, e: int) -> int:
 	e = exp_gain("task", e)
+	g = Economy.gained("gold", g, "reward")
 	gold += g; exp += e
 	var ups := 0
 	while exp_to_next() > 0 and exp >= exp_to_next():
@@ -881,7 +889,7 @@ func save_data() -> void:
 	for k in ["gold", "crystal", "obsidian", "level", "exp", "weapons", "avatars", "equip", "avatar",
 			"slot_unlocked", "kills", "deaths", "wins", "matches", "player_name",
 			"train_day", "train_runs", "train_best", "skills", "skill_equip", "skill_slot2", "talents", "evolve", "bought_talent_points", "professions", "hero_sets", "hero_set2", "battle_set", "props", "prop_sets", "bomb_guide_times", "mode_tasks", "daily_day", "bot_form", "challenge_day", "challenge_wins",
-			"zombie_best", "zombie_overlord", "parked"]:
+			"zombie_best", "zombie_overlord", "parked", "mod_wallet", "mod_tracks", "mod_counters", "mod_achievements", "mod_data"]:
 		cf.set_value("p", k, get(k))
 	cf.save(PATH)
 
@@ -901,7 +909,7 @@ func load_data() -> void:
 	for k in ["gold", "crystal", "obsidian", "level", "exp", "weapons", "avatars", "equip", "avatar",
 			"slot_unlocked", "kills", "deaths", "wins", "matches", "player_name",
 			"train_day", "train_runs", "train_best", "skills", "skill_equip", "skill_slot2", "talents", "evolve", "bought_talent_points", "professions", "hero_sets", "hero_set2", "battle_set", "props", "prop_sets", "bomb_guide_times", "mode_tasks", "daily_day", "bot_form", "challenge_day", "challenge_wins",
-			"zombie_best", "zombie_overlord", "parked"]:
+			"zombie_best", "zombie_overlord", "parked", "mod_wallet", "mod_tracks", "mod_counters", "mod_achievements", "mod_data"]:
 		set(k, cf.get_value("p", k, get(k)))
 	_level_seen = level
 	var from_version := int(cf.get_value("meta", "save_version", 1))
@@ -918,6 +926,7 @@ func reset() -> void:
 	slot_unlocked = [true, false, false]
 	train_day = ""; train_runs = 0; train_best = {}; zombie_best = 0; zombie_overlord = false
 	parked = {}
+	mod_wallet = {}; mod_tracks = {}; mod_counters = {}; mod_achievements = {}; mod_data = {}
 	bomb_guide_times = 1
 	mode_tasks = {}; daily_day = ""; bot_form = 0.0; obsidian = 0; challenge_day = ""; challenge_wins = 0
 	skills = {}; skill_equip = ["", ""]; skill_slot2 = false

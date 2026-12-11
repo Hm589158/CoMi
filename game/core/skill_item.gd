@@ -72,7 +72,7 @@ static func from_hit(collider) -> SkillItem:
 func take_damage(amount: float, attacker, _headshot := false, _wid := "") -> void:
 	if dead or amount <= 0.0: return
 	if Net.is_client() and not Net.applying: return   # N3 LAN: the host breaks skill objects ("idie")
-	if attacker != null and is_instance_valid(attacker) and attacker.team == team: return
+	if attacker != null and is_instance_valid(attacker) and not Factions.hostile(attacker, self): return
 	if avoid_chance > 0.0 and randf() < avoid_chance: return
 	hp -= amount
 	if hp <= 0.0:

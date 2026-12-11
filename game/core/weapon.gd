@@ -17,7 +17,9 @@ static func head_mul() -> float: return randf_range(1.25, 1.75)
 ## hitbox}; the shooter's own hitboxes (in `ex`), dead actors and, when `team` >= 0, that team's
 ## actors are passed through (port choice: allies never soak a shot that did nothing to them).
 const MAX_CAST_PASSES := 16
-static func cast(node: Node3D, from: Vector3, to: Vector3, ex: Array[RID], team := -1, extra_mask := 0) -> Dictionary:
+## `shooter`: when mods gave fighters factions, the fighters it may not hurt are skipped by faction
+## (Factions.hostile) instead of by `team`.
+static func cast(node: Node3D, from: Vector3, to: Vector3, ex: Array[RID], team := -1, extra_mask := 0, shooter: Object = null) -> Dictionary:
 	var space := node.get_world_3d().direct_space_state
 	var excl: Array[RID] = ex.duplicate()
 	# A skipped fighter drops out whole (body box and head sphere), so the bound only has to
@@ -30,7 +32,7 @@ static func cast(node: Node3D, from: Vector3, to: Vector3, ex: Array[RID], team 
 		var c = hit.collider
 		if c is Hitbox:
 			var a: Actor = c.actor
-			if not is_instance_valid(a) or not a.alive or a.get_rid() in ex or (team >= 0 and a.team == team):
+			if not is_instance_valid(a) or not a.alive or a.get_rid() in ex or (team >= 0 and (a.team == team if shooter == null or Factions.simple else not Factions.hostile(a, shooter))):
 				if is_instance_valid(a): excl.append_array(a.shot_exclude())
 				else: excl.append(c.get_rid())
 				continue
@@ -76,6 +78,10 @@ var _trigger_prev := false
 var interval := 0.15
 var projectile := false
 var _attack_id := 0   # invalidates delayed attack callbacks on death or weapon switch
+## Modding: the weapon's behaviour script ("behavior" in its WEAPONS row: a "weapon_behaviors"
+## registry id). Its `fire(weapon, origin, dir) -> bool` runs on every shot; true = it fired the
+## shot itself (the game's bullets, pellets or blade are skipped; sound, recoil and ammo stay).
+var behavior: Object = null
 ## Engi tracer (WeaponEnemyProtoss): up to EnergyCapacity charges, one every 60/EnergyRestoreAmount s;
 ## a shot fires every stored charge as a homing bullet and empties the gun. No reload.
 var protoss := false
@@ -142,6 +148,8 @@ func setup(weapon_id: String, owner_actor) -> void:
 		if d is Dictionary: data = d
 	type = data.Type
 	actor = owner_actor
+	var bid := str(data.get("behavior", ""))
+	if bid != "": behavior = WeaponBehaviors.make(bid, self)
 	interval = 60.0 / maxf(1.0, float(data.AttrRPM))
 	projectile = type != KNIFE and float(data.BulletSpeed) > 0.0 and float(data.BulletSpeed) < 100.0
 	if int(data.AmmoCapacity) > 0 and int(data.AmmoCapacity) < 100000:
@@ -508,6 +516,15 @@ func _fire() -> void:
 	actor.on_weapon_fired()
 	var origin: Vector3 = actor.aim_origin()
 	var dir: Vector3 = actor.aim_dir()
+	if Mods.hooks.active("weapon.fire"):   # modding: BEFORE may cancel the shot (after its sound) or bend it
+		var fa := {"actor": actor, "weapon": self, "id": id, "origin": origin, "dir": dir}
+		if not Mods.hooks.run_before("weapon.fire", fa):
+			_shot_mul = 1.0; _shot_big = false; _shot_add = 0.0; _shot_bullet = ""
+			return
+		if fa.dir is Vector3 and (fa.dir as Vector3).length() > 0.01: dir = (fa.dir as Vector3).normalized()
+	if behavior != null and behavior.has_method("fire") and behavior.fire(self, origin, dir) == true:
+		_shot_mul = 1.0; _shot_big = false; _shot_add = 0.0; _shot_bullet = ""
+		return
 	match type:
 		KNIFE:
 			if HERO_KNIFE.has(id): _hero_knife()
@@ -547,7 +564,7 @@ func _bullets_per_shot() -> int:
 func _ray(from: Vector3, to: Vector3) -> Dictionary:
 	var ex: Array[RID] = actor.shot_exclude()
 	ex.append_array(SkillItem.friendly_rids(actor.get_tree(), actor.team))   # allied skill objects let shots through
-	return cast(actor, from, to, ex, actor.team)
+	return cast(actor, from, to, ex, actor.team, 0, actor)
 
 func _hitscan(origin: Vector3, dir: Vector3, dmg: float, range := 300.0) -> void:
 	var hit := _ray(origin, origin + dir * range)
@@ -597,7 +614,7 @@ func _shotgun(origin: Vector3, dir: Vector3) -> void:
 func _melee() -> void:
 	var fwd: Vector3 = -actor.global_basis.z
 	for a in actor.get_tree().get_nodes_in_group("actors"):
-		if a == actor or not a.alive or a.team == actor.team: continue
+		if a == actor or not a.alive or not Factions.hostile(a, actor): continue
 		var to: Vector3 = a.global_position - actor.global_position
 		if to.length() < 2.6 and fwd.dot(to.normalized()) > 0.35:
 			a.take_damage(actor.handle_hit(damage_roll())[0], actor, false, id)   # DoDamage -> HandleHitInfo per hit
@@ -624,7 +641,7 @@ func _find_lock():
 	var best = null
 	var best_d := INF
 	for a in actor.get_tree().get_nodes_in_group("actors"):
-		if not a.alive or a.team == actor.team or a.cloaked: continue
+		if not a.alive or not Factions.hostile(a, actor) or a.cloaked: continue
 		var to: Vector3 = a.global_position + Vector3.UP - origin
 		if rad_to_deg(fwd.angle_to(to)) > PROTOSS_LOCK_DEG or to.length() > 300.0: continue
 		var hit := _ray(origin, a.global_position + Vector3.UP)
@@ -675,20 +692,26 @@ func _knife_check(attack_id: int) -> void:
 	var c: Vector3 = actor.global_position + Vector3.UP
 	var hit := false
 	for a in actor.get_tree().get_nodes_in_group("actors"):
-		if a == actor or not a.alive or a.team == actor.team: continue
+		if a == actor or not a.alive or not Factions.hostile(a, actor): continue
 		var to: Vector3 = a.global_position + Vector3.UP - c
 		if to.length() < HERO_KNIFE_RANGE + 0.38 and rad_to_deg(fwd.angle_to(Vector3(to.x, 0, to.z))) < 120.0:
 			a.take_damage(actor.handle_hit(damage_roll())[0], actor, false, id)
 			_knife_fx(a)
 			hit = true
 	for it in actor.get_tree().get_nodes_in_group("skill_items"):
-		if it.team == actor.team: continue
+		if not Factions.hostile(it, actor): continue
 		if (it.global_position + Vector3.UP - c).length() < HERO_KNIFE_RANGE + 0.5: it.take_damage(actor.handle_hit(damage_roll())[0], actor, false, id)
 	for t in actor.get_tree().get_nodes_in_group("train_targets"):
 		if (t.global_position + Vector3.UP - c).length() < HERO_KNIFE_RANGE + 0.3: t.take_damage(damage_roll(), actor, false, id)
 	if hit: Sfx.play3d(actor.world, "act_imp_knife", actor.global_position, -2.0)
 
-func _spawn_projectile(dir: Vector3) -> void:
+## Modding (api.weapons, behaviours): one shot of this weapon's kind along `dir` from the aim: a
+## projectile when the weapon fires projectiles, else a hitscan bullet. `damage` < 0: the weapon's.
+func shoot(dir: Vector3, damage := -1.0) -> void:
+	if projectile: _spawn_projectile(dir, damage)
+	else: _hitscan(actor.aim_origin(), dir.normalized(), damage if damage >= 0.0 else damage_roll())
+
+func _spawn_projectile(dir: Vector3, damage := -1.0) -> void:
 	var p := Projectile.new()
 	if id == "weapon_072" and actor.hero and actor.hero.marked != null and is_instance_valid(actor.hero.marked):
 		p.homing = actor.hero.marked   # HunterArrowBulletScript: bolts chase the marked enemy
@@ -696,7 +719,7 @@ func _spawn_projectile(dir: Vector3) -> void:
 	if id == "weapon_017": p.life = 4.0   # AttackRange = BulletSpeed x 4
 	p.shooter = actor
 	p.weapon_id = id
-	p.damage = damage_roll()
+	p.damage = damage if damage >= 0.0 else damage_roll()
 	p.speed = maxf(20.0, float(data.BulletSpeed))
 	p.splash = 4.0 * splash_mul if type == ROCKET else 0.0
 	p.self_safe = blast_safe

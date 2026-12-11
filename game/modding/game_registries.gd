@@ -19,7 +19,18 @@ extends RefCounted
 ## | play_modes    | DB.PLAY_MODES         | a play mode's config row                           |
 ## | maps          | (built here)          | {name, modes: ["tdm"|"koh"|"bomb"], scene, art, nav, base_map} |
 ## | levels        | DB.LEVEL_EXP          | experience to reach a level: {"exp": int}           |
-## | modes         | GameModes.table       | a play mode: {name, controller, bot_brain, layout, nav, lan, edition} |
+## | modes         | GameModes.table       | a play mode: {name, controller, bot_brain, layout, nav, lan, edition, bots, time_limit, kill_limit, respawn} |
+## | factions      | Factions.table        | {name, team (0/1/-1), color, relations: {faction: enemy/ally/neutral}} |
+## | status_effects| StatusEffects.table   | {name, duration, tick, damage, heal, stats, adds, stacks, independent, script} |
+## | abilities     | AbilitySet.table      | {name, cooldown, charges, script, key, color, icon} |
+## | brains        | Brains.table          | a bot brain: {name, script} (extends BotBrain) |
+## | weapon_behaviors | WeaponBehaviors.table | {name, script}: named by a weapon's "behavior" |
+## | entities      | Entities.table        | a world object: {name, scene} or {name, script} |
+## | currencies    | Economy.table         | {name, color, start, max, icon} (gold, crystal, obsidian: the game's) |
+## | tracks        | Progression.tracks    | {name, levels: [exp...] or step, max_level} |
+## | achievements  | Progression.achievements | {name, desc, counter, goal, reward: {currency: n}} |
+## | screens       | Screens.table         | a menu screen: {scene} or {script} (lobby, shop, ... the game's) |
+## | menu_entries  | Screens.menu_entries  | a main-menu button: {label, screen, color, order} |
 ##
 ## Mod data files use them by name (see ModContext.apply_data):
 ##   {"registry": "weapons", "entries": {"laser": {"base": "weapon_005", "Name": "Laser"}},
@@ -67,6 +78,40 @@ static func create_all(mgr: ModManager) -> void:
 	for lv in DB.LEVEL_EXP: levels[lv] = {"exp": int(DB.LEVEL_EXP[lv])}
 	var lr := _add(mgr, "levels", levels, "", {"required": ["exp"]})
 	lr.changed.connect(_sync_levels)
+	# the platform's registries: the game's own entries go through them like a mod's
+	Factions.table.clear()
+	Factions.table.merge(Factions.BASE.duplicate(true))
+	Factions.overrides.clear()
+	var fr := _add(mgr, "factions", Factions.table, "", {"required": ["name"]})
+	fr.allow_remove_base = false
+	fr.changed.connect(func(_id): Factions.rebuild())
+	Factions.rebuild()
+	_fill(StatusEffects.table, StatusEffects.BASE)
+	_add(mgr, "status_effects", StatusEffects.table, "", {"required": ["name"]})
+	_fill(AbilitySet.table, {})
+	_add(mgr, "abilities", AbilitySet.table, "", {"required": ["name", "script"]})
+	_fill(Brains.table, Brains.BASE)
+	_add(mgr, "brains", Brains.table, "", {"required": ["script"]}).allow_remove_base = false
+	_fill(WeaponBehaviors.table, {})
+	_add(mgr, "weapon_behaviors", WeaponBehaviors.table, "", {"required": ["script"]})
+	_fill(Entities.table, {})
+	_add(mgr, "entities", Entities.table, "", {"required": ["name"]})
+	_fill(Economy.table, Economy.BASE)
+	var cr := _add(mgr, "currencies", Economy.table, "", {"required": ["name"]})
+	cr.allow_remove_base = false
+	cr.allow_override_base = false
+	_fill(Progression.tracks, {})
+	_add(mgr, "tracks", Progression.tracks, "", {"required": ["name"]})
+	_fill(Progression.achievements, {})
+	_add(mgr, "achievements", Progression.achievements, "", {"required": ["name"]})
+	_fill(Screens.table, Screens.base())
+	_add(mgr, "screens", Screens.table).allow_remove_base = false
+	_fill(Screens.menu_entries, {})
+	_add(mgr, "menu_entries", Screens.menu_entries, "", {"required": ["label", "screen"]})
+
+static func _fill(table: Dictionary, base: Dictionary) -> void:
+	table.clear()
+	table.merge(base.duplicate(true))
 
 static func _add(mgr: ModManager, reg_name: String, table: Dictionary, base := "", schema := {}) -> ModContentRegistry:
 	var r := ModContentRegistry.new(reg_name, table, NAMESPACE)

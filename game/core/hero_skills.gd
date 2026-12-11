@@ -321,7 +321,7 @@ func _free_dir(check: float, angles: Array) -> Array:
 	return out
 
 func _enemies() -> Array:
-	return a.get_tree().get_nodes_in_group("actors").filter(func(x): return x.alive and x.team != a.team)
+	return a.get_tree().get_nodes_in_group("actors").filter(func(x): return x.alive and Factions.hostile(x, a))
 
 func _los(from: Vector3, to: Vector3) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(from, to, 1, [a.get_rid()])
@@ -595,7 +595,7 @@ func _blast(pos: Vector3, etype: String, mul: float, wid: String, base := -1.0) 
 		var d: float = pos.distance_to(e.global_position + Vector3.UP * 0.7)
 		if d < r: e.take_damage(dmg * (1.0 - d / r * (1.0 - float(cfg.min_percent))), a, false, wid, false, true)
 	for it in a.get_tree().get_nodes_in_group("skill_items"):
-		if it.team == a.team: continue
+		if not Factions.hostile(it, a): continue
 		var d2: float = pos.distance_to(it.global_position)
 		if d2 < r: it.take_damage(dmg * (1.0 - d2 / r * (1.0 - float(cfg.min_percent))), a)
 	FX.explosion(_world(), pos + Vector3.UP * 0.3, minf(r * 0.5, 3.5))

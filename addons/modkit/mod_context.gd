@@ -115,11 +115,61 @@ func _hook(hook: String, phase: int, cb: Callable, priority: int, condition: Var
 func registry(name: String) -> ModContentRegistry:
 	return registries.get(name)
 
+## A copy of `data` where every text starting with "./" names a file of this mod ("./brains/
+## guard.gd" -> "<root_path>brains/guard.gd"), wherever the mod is installed (a folder, a zip, a
+## pack). Entries given to register / override / patch and data files go through it.
+func local_paths(data: Variant) -> Variant:
+	if data is String:
+		return path((data as String).substr(2)) if (data as String).begins_with("./") else data
+	if data is Dictionary:
+		var out := {}
+		for k in data: out[k] = local_paths(data[k])
+		return out
+	if data is Array:
+		return (data as Array).map(func(x): return local_paths(x))
+	return data
+
+const CODE_EXT := ["gd", "gdc", "cs"]
+const SCENE_EXT := ["tscn", "scn", "tres", "res"]
+
+## Why `data` may not go in a registry ("" when it may). An entry can name scripts (a brain, an
+## ability, a weapon behavior): the game's own, and a mod's own only when that mod runs code (the
+## player trusted it). A data mod naming another mod's script would run code nobody trusted; a
+## scene or resource of another mod's folder could carry one.
+func script_problem(data: Variant, depth := 0) -> String:
+	if depth > 24: return "entry nested too deep"
+	if data is Dictionary:
+		for k in data:
+			var p := script_problem(data[k], depth + 1)
+			if p != "": return p
+	elif data is Array:
+		for x in data:
+			var p := script_problem(x, depth + 1)
+			if p != "": return p
+	elif data is String:
+		var s := data as String
+		var ext := s.get_extension().to_lower()
+		if not (ext in CODE_EXT or ext in SCENE_EXT): return ""
+		var own := root_path != "" and s.begins_with(root_path)
+		var in_mods := s.begins_with("user://") or s.begins_with("res://mods/") \
+			or (manager != null and (s.begins_with(str(manager.builtin_dir) + "/") or s.begins_with(str(manager.user_dir) + "/")))
+		if ext in CODE_EXT:
+			if own and manifest != null and manifest.runs_code(): return ""
+			if not own and not in_mods and s.begins_with("res://"): return ""
+			return "%s: an entry names the game's scripts, or its own mod's when that mod runs code (type script)" % s
+		if in_mods and not own: return "%s: an entry may not name a scene or resource of another mod" % s
+	return ""
+
 ## Adds `local_id` (becomes "<mod_id>:<local_id>") to a registry. Returns the full id or "".
 func register(registry_name: String, local_id: String, data: Dictionary) -> String:
 	var r := registry(registry_name)
 	if r == null:
 		logger.error("no registry \"%s\"" % registry_name)
+		return ""
+	data = local_paths(data)
+	var bad := script_problem(data)
+	if bad != "":
+		logger.error("%s %s: %s" % [registry_name, local_id, bad])
 		return ""
 	var full := r.register(id, local_id, data)
 	if full == "": logger.error(r.last_error)
@@ -130,6 +180,11 @@ func override(registry_name: String, full_id: String, data: Dictionary) -> bool:
 	if r == null:
 		logger.error("no registry \"%s\"" % registry_name)
 		return false
+	data = local_paths(data)
+	var bad := script_problem(data)
+	if bad != "":
+		logger.error("%s %s: %s" % [registry_name, full_id, bad])
+		return false
 	var ok := r.override(id, full_id, data)
 	if not ok: logger.error(r.last_error)
 	return ok
@@ -138,6 +193,11 @@ func patch(registry_name: String, full_id: String, fields: Dictionary) -> bool:
 	var r := registry(registry_name)
 	if r == null:
 		logger.error("no registry \"%s\"" % registry_name)
+		return false
+	fields = local_paths(fields)
+	var bad := script_problem(fields)
+	if bad != "":
+		logger.error("%s %s: %s" % [registry_name, full_id, bad])
 		return false
 	var ok := r.patch(id, full_id, fields)
 	if not ok: logger.error(r.last_error)

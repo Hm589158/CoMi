@@ -18,13 +18,13 @@ func kill(target: Actor, killer: Actor = null) -> void:
 	target.take_damage(1e9, killer, false, "", true, false)
 
 ## A blast at `pos`: full damage within `full_range`, falling to `min_percent` at `radius`;
-## hits enemies of `attacker`'s team (everyone if attacker is null). Shows the game's explosion.
+## hits the enemies of `attacker` (factions; everyone if attacker is null). Shows the game's explosion.
 func blast(pos: Vector3, damage_amount: float, radius: float, attacker: Actor = null, min_percent := 0.4, weapon := "") -> int:
 	var tree := Mods.get_tree()
-	var team: int = attacker.team if is_instance_valid(attacker) else -1
+	var by := is_instance_valid(attacker)
 	var hit := 0
 	for a in tree.get_nodes_in_group("actors"):
-		if not a.alive or (team >= 0 and a.team == team and a != attacker): continue
+		if not a.alive or (by and a != attacker and not Factions.hostile(attacker, a)): continue
 		var d: float = (a.global_position + Vector3.UP * 0.7).distance_to(pos)
 		if d < radius:
 			a.take_damage(damage_amount * (1.0 - d / radius * (1.0 - min_percent)), attacker, false, weapon, false, true)
@@ -35,4 +35,10 @@ func blast(pos: Vector3, damage_amount: float, radius: float, attacker: Actor = 
 
 ## Whether `a` and `b` would hurt each other.
 func are_enemies(a: Actor, b: Actor) -> bool:
-	return is_instance_valid(a) and is_instance_valid(b) and a.team != b.team
+	return is_instance_valid(a) and is_instance_valid(b) and Factions.hostile(a, b)
+
+func is_alive(a: Actor) -> bool: return is_instance_valid(a) and a.alive
+## A hit with the game's crit roll and damage bonuses of `attacker` (talents, props, modifiers):
+## [damage, crit].
+func roll_hit(attacker: Actor, base: float, can_crit := true) -> Array:
+	return attacker.handle_hit(base, can_crit) if is_instance_valid(attacker) else [base, false]

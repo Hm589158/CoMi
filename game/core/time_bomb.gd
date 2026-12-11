@@ -24,11 +24,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _done: return
 	_t += delta
-	var team: int = shooter.team if is_instance_valid(shooter) else -1
 	if _t >= FUSE:
 		explode(); return
 	for a in get_tree().get_nodes_in_group("actors"):
-		if a.alive and a.team != team and (a.global_position + Vector3.UP * 0.7).distance_to(global_position) < TOUCH_RADIUS:
+		if a.alive and _hostile(a) and (a.global_position + Vector3.UP * 0.7).distance_to(global_position) < TOUCH_RADIUS:
 			explode(); return
 
 func explode() -> void:
@@ -38,14 +37,13 @@ func explode() -> void:
 	var r := float(cfg.max_range)
 	var keep := 1.0 - float(cfg.min_percent)
 	var owner_ok := is_instance_valid(shooter)
-	var team: int = shooter.team if owner_ok else -1
 	var pos := global_position
 	for a in get_tree().get_nodes_in_group("actors"):
-		if not a.alive or a == shooter or a.team == team: continue
+		if not a.alive or a == shooter or not _hostile(a): continue
 		var d: float = (a.global_position + Vector3.UP * 0.7).distance_to(pos)
 		if d < r: a.take_damage(damage * (1.0 - d / r * keep), shooter if owner_ok else null, false, weapon_id, false, true)   # OnHit only: HandleHitInfo ran when it was planted
 	for it in get_tree().get_nodes_in_group("skill_items"):
-		if it.team == team: continue
+		if not _hostile(it): continue
 		var d2: float = it.global_position.distance_to(pos)
 		if d2 < r: it.take_damage(damage * (1.0 - d2 / r * keep), shooter if owner_ok else null)
 	for t in get_tree().get_nodes_in_group("train_targets"):
@@ -58,3 +56,7 @@ func explode() -> void:
 		_fx.reparent(world)
 		_fx.stop()
 	queue_free()
+
+## An enemy of the bomb's owner (factions); everyone when the owner is gone.
+func _hostile(x: Object) -> bool:
+	return not is_instance_valid(shooter) or Factions.hostile(x, shooter)

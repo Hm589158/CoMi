@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 		queue_free(); return
 	var near := false
 	for e in get_tree().get_nodes_in_group("actors"):
-		if e.alive and e.team != owner_actor.team and e.global_position.distance_to(global_position) < TRIGGER:
+		if e.alive and Factions.hostile(e, owner_actor) and e.global_position.distance_to(global_position) < TRIGGER:
 			near = true; break
 	if near or _t > LIFE:
 		_done = true
