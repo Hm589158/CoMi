@@ -350,6 +350,10 @@ layers only.
 - A freed node compares equal to `null` in Godot 4: code holding a fighter a mod may remove checks
   `is_instance_valid` (the bot's target check also looks at its FIGHT state).
 - A fighter that leaves the match is removed from the `actors` group before it is freed.
+- Mods extend the game's classes (the Zombies mod's fighter extends `Actor`): a new member of a
+  base class must not take a name a published mod already uses (`push` clashed with the Zombies
+  fighter and broke its scripts, so the knockback is `knockback_velocity`). The exported build test
+  plays the registry's Zombies package in CI to catch this.
 - Tool scripts compile before the autoloads: host classes reach the `Mods` autoload through
   `GameMods.m()` and load `BotController` by path.
 - Mod scripts may live only in the mod's own folder (`./`), and only in a mod that runs code;

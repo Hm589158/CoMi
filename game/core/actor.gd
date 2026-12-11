@@ -109,7 +109,7 @@ var stat_mods := {}
 var _stat_cache := {}
 var _stat_timed := false
 ## Knockback velocity (api.movement.knockback): added to the walk, fades out.
-var push := Vector3.ZERO
+var knockback_velocity := Vector3.ZERO   # (named so a mod fighter extending Actor keeps its own "push")
 const PUSH_DAMP := 6.0
 
 ## `base` with this fighter's modifiers of `stat` applied (mul first, then add).
@@ -161,7 +161,7 @@ func controlled() -> bool:
 	return stat_mods.has("control") and stat("control", 1.0) <= 0.0
 
 func knockback(v: Vector3) -> void:
-	push += v
+	knockback_velocity += v
 	if v.y > 0.0: velocity.y = maxf(velocity.y, v.y)
 
 ## Whether this fighter and `other` fight each other (factions).
@@ -526,8 +526,8 @@ func _physics_process(delta: float) -> void:
 		jump_request = false
 	else:
 		var mv := move_input.limit_length(1.0) * speed()
-		velocity.x = mv.x + push.x; velocity.z = mv.z + push.z
-		if push != Vector3.ZERO: push = push.move_toward(Vector3.ZERO, PUSH_DAMP * delta * maxf(1.0, push.length()))
+		velocity.x = mv.x + knockback_velocity.x; velocity.z = mv.z + knockback_velocity.z
+		if knockback_velocity != Vector3.ZERO: knockback_velocity = knockback_velocity.move_toward(Vector3.ZERO, PUSH_DAMP * delta * maxf(1.0, knockback_velocity.length()))
 		if is_on_floor() or _wedged:
 			if jump_request:
 				var jv := stat("jump", JUMP_VELOCITY)

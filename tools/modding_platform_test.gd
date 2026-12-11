@@ -247,7 +247,7 @@ func _init() -> void:
 	check(is_equal_approx(p.out_damage_mul(), out0), "modifiers cleared by prefix")
 	api.movement.teleport(p, p.global_position + Vector3(0, 0, 1))
 	api.movement.knockback(enemy, Vector3(6, 0, 0))
-	check(enemy.push.length() > 5.0, "api.movement.knockback")
+	check(enemy.knockback_velocity.length() > 5.0, "api.movement.knockback")
 	# abilities
 	check(api.abilities.grant(p, "arena_plus:blink"), "an ability granted to the player")
 	var role: String = "ability:arena_plus:blink"
