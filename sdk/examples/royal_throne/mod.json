@@ -1,0 +1,23 @@
+{
+  "manifest_version": 1,
+  "id": "royal_throne",
+  "name": "Royal Throne",
+  "version": "1.0.0",
+  "type": "script",
+  "description": "A cinematic royal experience. You are the king on his throne in a great marble hall: the doors open, companies of your guard march in step up the red carpet in ever-changing formations, halt before you, salute, kneel and bow, rise at your sign and march out, and the next company comes in. Hand-built 3D hall and rigged characters (made in code with Three.js, exported to glTF), cinematic lighting, dust in the light shafts, torch fire, a synthesised royal anthem. No combat. Opens from the ROYAL THRONE button on the main menu. Runs code: you must trust it.",
+  "authors": ["CoMI Mod SDK"],
+  "license": "MIT",
+  "game_version": ">=0.19",
+  "api_version": "^1.1",
+  "entry": "main.gd",
+  "network": "client",
+  "data": ["data/content.json"],
+  "settings": [
+    {"key": "soldiers", "type": "int", "default": 12, "min": 4, "max": 24, "label": "Soldiers per company"},
+    {"key": "quality", "type": "enum", "options": ["auto", "low", "medium", "high"], "default": "auto", "label": "Graphics quality"},
+    {"key": "music", "type": "int", "default": 80, "min": 0, "max": 100, "label": "Music volume"},
+    {"key": "camera", "type": "enum", "options": ["cinematic", "king", "free"], "default": "cinematic", "label": "Camera"},
+    {"key": "letterbox", "type": "bool", "default": true, "label": "Cinema bars"}
+  ],
+  "tags": ["cinematic", "showcase", "3d", "example"]
+}

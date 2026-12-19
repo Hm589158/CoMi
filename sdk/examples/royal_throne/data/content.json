@@ -1,0 +1,4 @@
+[
+  {"registry": "screens", "entries": {"hall": {"script": "./hall.gd"}}},
+  {"registry": "menu_entries", "entries": {"open_hall": {"label": "ROYAL THRONE", "screen": "royal_throne:hall", "color": "#8a1a24", "order": 10}}}
+]

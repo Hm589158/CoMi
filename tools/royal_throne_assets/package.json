@@ -1,0 +1,15 @@
+{
+  "name": "royal-throne-assets",
+  "private": true,
+  "type": "module",
+  "description": "Builds the Royal Throne mod's 3D assets (Three.js + GLTFExporter), textures and sounds into sdk/examples/royal_throne",
+  "scripts": {
+    "build": "node src/build.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "jpeg-js": "0.4.4",
+    "pngjs": "7.0.0",
+    "three": "0.187.0"
+  }
+}

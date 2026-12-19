@@ -136,6 +136,9 @@ jobs:
           godot --headless --path . --script tools/modding_reference_mods_test.gd 2>&1 | tee mref.log
           grep -q "MODDING REFERENCE MODS TEST: PASS" mref.log
           ! grep -q "SCRIPT ERROR" mref.log
+          godot --headless --path . --script tools/royal_throne_test.gd 2>&1 | tee royal.log
+          grep -q "ROYAL THRONE TEST: PASS" royal.log
+          ! grep -q "SCRIPT ERROR" royal.log
 
       # Workshop: the registry template's tools (schemas, rules, package checks) and the game's
       # Workshop (index, downloads, integrity, installs, rollback, blocklist) against a local server

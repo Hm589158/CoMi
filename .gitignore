@@ -38,3 +38,6 @@ __pycache__/
 # A local working copy of a mod (Zombies: CoMI-Mod-Registry sources/comi_zombies). The game ships no
 # built-in mods; exports leave mods/ out too.
 /mods/
+node_modules/
+# Royal Throne: imported copies of its sounds and textures are made by `godot --path sdk --import`
+sdk/examples/royal_throne/**/*.import
