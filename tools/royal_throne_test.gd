@@ -1,10 +1,11 @@
 extends SceneTree
 ## Royal Throne (sdk/examples/royal_throne) in the real game: the mod is copied as a plain folder
 ## (no imported assets: its glTF models, textures and sounds are read from the raw files), trusted
-## and booted; its button on the main menu opens the hall; the palace, the king and the guard are
-## built from the glTF files with their animation clips; two full ceremonies run (fast-forwarded):
-## doors, march in formation, halt on the mark, salute, kneel, rise, about-face, march out, doors
-## shut; nobody walks through a wall, a door or another soldier; every formation fits the doors and
+## and booted; its button on the main menu opens the hall; the palace is built from its glTF file
+## in the game's own map textures; the king and the guard are the game's own fighters in the mod's
+## liveries, with the mod's clips, the king crowned and holding his sceptre; two full ceremonies run
+## (fast-forwarded): the sliding doors, march in formation, halt on the mark, salute, kneel, rise,
+## about-face, march out, doors shut; nobody walks through a wall, a door or another soldier; every formation fits the doors and
 ## the nave for 4 to 24 men; the three camera modes; BACK returns to the main menu and everything the
 ## screen changed (audio bus, viewport) is put back; shutting the mod down gives the original game.
 ##   godot --headless --path . --script tools/royal_throne_test.gd [-- <exported .zip or .pck>]
@@ -67,15 +68,28 @@ func _init() -> void:
 	var build_ms := Time.get_ticks_msec() - t0
 	check(api.game.current_screen() == "royal_throne:hall" and hall.ready_to_run, "the hall screen opens and is built (%d ms, models read from the glTF files)" % build_ms)
 	var cer = hall.ceremony
+	while cer._pending > 0 and Time.get_ticks_msec() - t0 < 60000: await process_frame
 	check(hall.find_child("Palace", true, false) != null and hall.find_children("*", "MultiMeshInstance3D", true, false).size() >= 7, "the palace and its instanced columns, pilasters, banners, torches, chandeliers and braziers")
-	check(hall.find_child("DoorL", true, false) != null and hall.find_child("DoorR", true, false) != null, "the great doors")
+	var door_l := hall.find_child("DoorL", true, false) as Node3D
+	check(door_l != null and hall.find_child("DoorR", true, false) != null, "the great doors")
+	var floor_mi := hall.find_child("Hall_Floor", true, false) as MeshInstance3D
+	var game_tex := false
+	if floor_mi:
+		for i in floor_mi.mesh.get_surface_count():
+			var m := floor_mi.mesh.surface_get_material(i) as StandardMaterial3D
+			if m and m.resource_name.begins_with("Game_") and m.albedo_texture and m.albedo_texture.resource_path.begins_with("res://Assets/Texture2D/"): game_tex = true
+	check(game_tex, "the hall wears the game's own map textures")
 	check(cer.soldiers.size() == 16 and cer.guards.size() == 4 and cer.king != null, "the king, four guards of the throne and a company of 16 (the setting)")
 	var ap: AnimationPlayer = cer.soldiers[0].ap
 	var clips := ["march", "mark_time", "stand", "guard_idle", "salute", "kneel", "kneel_idle", "rise"]
 	check(ap != null and clips.all(func(c): return ap.has_animation(c)), "the soldier's clips: %s" % ", ".join(clips))
 	check(cer.king_ap != null and ["sit_idle", "sit_nod", "sit_raise", "sit_greet"].all(func(c): return cer.king_ap.has_animation(c)), "the king's clips: sit_idle, sit_nod, sit_raise, sit_greet")
-	var lod1 := cer.soldiers[0].node.find_child("Body_LOD1", true, false) as GeometryInstance3D
-	check(lod1 != null and lod1.visibility_range_begin > 0.0, "a light body for the distance (LOD1 from %.0f m)" % (lod1.visibility_range_begin if lod1 else 0.0))
+	var dressed := func(n: Node) -> bool:
+		var ms: Array = hall.troops.meshes(n)
+		return not ms.is_empty() and ms.all(func(g): return not (g is MeshInstance3D) or g.name in ["Crown", "Sceptre"] or g.get_surface_override_material(0) is ShaderMaterial)
+	check(dressed.call(cer.soldiers[0].node) and dressed.call(cer.king) and cer.soldiers[0].node.find_child("Rifle", true, false) != null,
+		"the game's fighters in the mod's liveries, the soldiers with their rifles")
+	check(cer.king.find_child("Crown", true, false) != null and cer.king.find_child("Sceptre", true, false) != null, "the king's crown and sceptre")
 	check(AudioServer.get_bus_index("RoyalHall") >= 0 and hall.sound.music.stream != null and hall.sound._streams.size() == 16, "the hall's reverb bus, the anthem and the 16 sounds")
 	check(vp.msaa_3d == Viewport.MSAA_DISABLED and is_equal_approx(vp.scaling_3d_scale, 0.8), "low quality: no MSAA, 80% resolution")
 	# ---- two ceremonies, fast-forwarded
@@ -88,6 +102,8 @@ func _init() -> void:
 	var through_doors := 0
 	var halt_err := 0.0
 	var door_max := 0.0
+	var door_x0 := door_l.position.x if door_l else 0.0
+	var slid := 0.0
 	Engine.time_scale = 6.0
 	t0 = Time.get_ticks_msec()
 	while cer.cycle < 2 and Time.get_ticks_msec() - t0 < 240000:
@@ -98,6 +114,7 @@ func _init() -> void:
 				for s in cer.soldiers: halt_err = maxf(halt_err, s.node.position.distance_to(s.to))
 			if not cer.formation in formations: formations.append(cer.formation)
 		door_max = maxf(door_max, cer.doors)
+		if door_l: slid = maxf(slid, door_x0 - door_l.position.x)
 		if cer.phase in ["enter", "exit"]:
 			for i in cer.soldiers.size():
 				var p: Vector3 = cer.soldiers[i].node.position
@@ -114,7 +131,7 @@ func _init() -> void:
 	check(halt_err < 0.05, "every man halts on his mark (worst %.3f m)" % halt_err)
 	check(outside == 0 and through_doors == 0, "nobody walks through a wall, a column or a door leaf (%d, %d)" % [outside, through_doors])
 	check(worst_gap > 0.75, "nobody walks through another soldier (closest %.2f m)" % worst_gap)
-	check(door_max > 0.99 and cer.doors < 0.5, "the doors open wide and shut again")
+	check(door_max > 0.99 and cer.doors < 0.5 and slid > 2.9, "the doors slide wide open (%.2f m) and shut again" % slid)
 	check(int(cues.get("step", 0)) > 40 and int(cues.get("salute", 0)) >= 1 and int(cues.get("kneel", 0)) >= 1 and int(cues.get("rise", 0)) >= 1
 		and int(cues.get("doors_open", 0)) >= 1 and int(cues.get("doors_close", 0)) >= 1, "the sound cues: %s" % str(cues))
 	# ---- every formation fits the doors and the nave, for any company size

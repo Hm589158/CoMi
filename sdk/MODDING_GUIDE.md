@@ -282,8 +282,10 @@ the player never trusted).
 **Reference mods** built only with this SDK are in [examples/](examples/): `wave_kit` (a library
 service), `shadow_army`, `nemesis`, `tower_defense` and `iron_frontier` (a total conversion). The
 game's test `tools/modding_reference_mods_test.gd` plays every one of them. `royal_throne` is a
-showcase of a mod's own 3D screen: glTF models with skeletal animations (made in code with Three.js,
-read at runtime), its own lights, particles, shaders, sounds and audio bus (`tools/royal_throne_test.gd`).
+showcase of a mod's own 3D screen in the game's style: a glTF hall (made in code with Three.js, read
+at runtime) dressed in the game's own map textures, the game's fighters in dress liveries with
+animation clips built on the game's skeleton, its own lights, particles, shaders, sounds and audio
+bus (`tools/royal_throne_test.gd`).
 
 ## 10. Testing, packaging, troubleshooting
 

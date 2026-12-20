@@ -1,7 +1,7 @@
 extends RefCounted
-## The hall's atmosphere: candle, torch and brazier flames (one MultiMesh of billboards with a
-## flickering shader), light shafts from the clerestory windows, dust floating in the sunbeams,
-## sparks and smoke over the braziers.
+## The hall's atmosphere: the energy flames of the pylons (one MultiMesh of billboards with a
+## flickering shader, tinted by layout.flames.tint), light shafts from the clerestory windows,
+## dust floating in the sunbeams, sparks rising from the pylons.
 
 const FLAME_SHADER := """
 shader_type spatial;
@@ -35,7 +35,7 @@ shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled, skip_vertex_transform;
 uniform sampler2D tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform float energy = 0.18;
-uniform vec4 tint : source_color = vec4(1.0, 0.86, 0.62, 1.0);
+uniform vec4 tint : source_color = vec4(0.92, 0.96, 1.0, 1.0);
 varying float fade;
 varying float seed;
 void vertex() {
@@ -69,7 +69,6 @@ func build(root: Node3D, layout: Dictionary, quality: int, sun_dir: Vector3) -> 
 		for b: Dictionary in layout.braziers:
 			var p := _v3(b.p) + _v3(layout.flames.brazier)
 			_sparks(root, p)
-			_smoke(root, p + Vector3(0, 0.8, 0))
 
 func _tex(rel: String) -> Texture2D:
 	return load_res.call(rel) as Texture2D
@@ -90,12 +89,9 @@ func _flames(root: Node3D, layout: Dictionary, quality: int) -> void:
 		var o := _xf(c)
 		for f: Array in fl.chandelier:
 			spots.append([o * _v3(f) + Vector3(0, -0.04, 0), 0.16])
-	for t: Dictionary in layout.torches:
-		spots.append([_xf(t) * _v3(fl.torch) + Vector3(0, -0.06, 0), 0.75])
 	for b: Dictionary in layout.braziers:
-		spots.append([_xf(b) * _v3(fl.brazier) + Vector3(0, -0.15, 0), 1.7])
-		spots.append([_xf(b) * _v3(fl.brazier) + Vector3(0.18, -0.15, 0.1), 1.2])
-		spots.append([_xf(b) * _v3(fl.brazier) + Vector3(-0.2, -0.15, -0.08), 1.3])
+		spots.append([_xf(b) * _v3(fl.brazier) + Vector3(0, -0.25, 0), 1.1])
+		spots.append([_xf(b) * _v3(fl.brazier) + Vector3(0.06, -0.2, 0.04), 0.7])
 	var quad := QuadMesh.new()
 	quad.size = Vector2(0.5, 1.0)
 	quad.center_offset = Vector3(0, 0.5, 0)
@@ -104,7 +100,9 @@ func _flames(root: Node3D, layout: Dictionary, quality: int) -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = sh
 	mat.set_shader_parameter("tex", _tex("textures/flame.png"))
-	mat.set_shader_parameter("energy", 3.2 if quality > 0 else 2.4)
+	mat.set_shader_parameter("energy", 2.6 if quality > 0 else 2.0)
+	var tint: Array = fl.get("tint", [1.0, 0.78, 0.5])
+	mat.set_shader_parameter("tint", Color(float(tint[0]), float(tint[1]), float(tint[2])))
 	quad.material = mat
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -127,12 +125,15 @@ func _shafts(root: Node3D, layout: Dictionary, sun_dir: Vector3, quality: int) -
 	var hall: Dictionary = layout.hall
 	var nave: float = float(hall.NAVE)
 	for w: Dictionary in layout.windows:
-		var top := Vector3(nave + 0.3, 17.2, float(w.z))
+		var wy: Array = w.get("y", [14.6, 17.8])
+		var top := Vector3(nave + 0.3, lerpf(float(wy[0]), float(wy[1]), 0.65), float(w.z))
 		var len := (top.y - 0.0) / -d.y
 		xs.append([top, len, 2.6])
 		if quality >= 2:
-			var low := Vector3(float(hall.W), 7.0, float(w.z))
-			xs.append([low, 7.0 / -d.y, 1.8])
+			var ay: Array = w.get("aisle", [5.4, 10.4])
+			var ly := lerpf(float(ay[0]), float(ay[1]), 0.6)
+			var low := Vector3(float(hall.W), ly, float(w.z))
+			xs.append([low, ly / -d.y, 1.8])
 	var quad := QuadMesh.new()
 	quad.size = Vector2(1, 1)
 	var sh := Shader.new()
@@ -195,7 +196,7 @@ func _dust(root: Node3D, quality: int) -> void:
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	m.vertex_color_use_as_albedo = true
 	m.albedo_texture = _tex("textures/dust.png")
-	m.albedo_color = Color(1.0, 0.92, 0.78, 0.9)
+	m.albedo_color = Color(0.9, 0.95, 1.0, 0.7)
 	m.disable_receive_shadows = false
 	m.emission_enabled = false
 	q.material = m
@@ -203,7 +204,7 @@ func _dust(root: Node3D, quality: int) -> void:
 	p.visibility_aabb = AABB(Vector3(-9, -9, -30), Vector3(18, 18, 60))
 	root.add_child(p)
 
-# ---------------------------------------------------------------- brazier sparks and smoke
+# ---------------------------------------------------------------- sparks over the pylons
 func _sparks(root: Node3D, at: Vector3) -> void:
 	var p := CPUParticles3D.new()
 	p.name = "Sparks"
@@ -222,8 +223,8 @@ func _sparks(root: Node3D, at: Vector3) -> void:
 	p.scale_amount_min = 0.4
 	p.scale_amount_max = 1.0
 	var grad := Gradient.new()
-	grad.set_color(0, Color(1.0, 0.8, 0.4, 1))
-	grad.set_color(1, Color(1.0, 0.3, 0.05, 0))
+	grad.set_color(0, Color(0.7, 0.95, 1.0, 1))
+	grad.set_color(1, Color(0.2, 0.6, 1.0, 0))
 	p.color_ramp = grad
 	var q := QuadMesh.new()
 	q.size = Vector2(0.03, 0.03)
@@ -234,46 +235,7 @@ func _sparks(root: Node3D, at: Vector3) -> void:
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	m.vertex_color_use_as_albedo = true
 	m.albedo_texture = _tex("textures/dust.png")
-	m.albedo_color = Color(4, 3, 2, 1)
-	q.material = m
-	p.mesh = q
-	root.add_child(p)
-
-func _smoke(root: Node3D, at: Vector3) -> void:
-	var p := CPUParticles3D.new()
-	p.name = "Smoke"
-	p.position = at
-	p.amount = 14
-	p.lifetime = 5.0
-	p.preprocess = 5.0
-	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
-	p.emission_sphere_radius = 0.2
-	p.direction = Vector3.UP
-	p.spread = 12.0
-	p.gravity = Vector3(0, 0.12, 0)
-	p.initial_velocity_min = 0.3
-	p.initial_velocity_max = 0.6
-	p.angular_velocity_min = -20.0
-	p.angular_velocity_max = 20.0
-	p.scale_amount_min = 1.0
-	p.scale_amount_max = 2.2
-	var curve := Curve.new()
-	curve.add_point(Vector2(0, 0.4))
-	curve.add_point(Vector2(1, 2.2))
-	p.scale_amount_curve = curve
-	var grad := Gradient.new()
-	grad.set_color(0, Color(0.5, 0.45, 0.4, 0.0))
-	grad.set_color(1, Color(0.5, 0.45, 0.4, 0.0))
-	grad.add_point(0.2, Color(0.45, 0.4, 0.36, 0.22))
-	p.color_ramp = grad
-	var q := QuadMesh.new()
-	q.size = Vector2(0.9, 0.9)
-	var m := StandardMaterial3D.new()
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	m.vertex_color_use_as_albedo = true
-	m.albedo_texture = _tex("textures/smoke.png")
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(2, 3.4, 4, 1)
 	q.material = m
 	p.mesh = q
 	root.add_child(p)

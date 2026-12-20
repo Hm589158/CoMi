@@ -7,7 +7,7 @@
 //   audio/salute.ogg        gauntlets striking breastplates
 //   audio/kneel.ogg         a rank going down on one knee: armour rattle, knees and halberd butts on stone
 //   audio/rise.ogg          the rank getting up
-//   audio/door_open.ogg, audio/door_close.ogg   latch, creaking hinges, rumbling oak, the boom at the stops
+//   audio/door_open.ogg, audio/door_close.ogg   the sliding blast doors: clunk, seal hiss, servos, rumble
 // The hall echo is added in Godot by a reverb bus; the music carries its own concert-hall reverb.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -359,42 +359,37 @@ function kneel(rise = false) {
   }
   return master(b, -3, 1.0);
 }
+// the blast doors: an unlock clunk and a chirp, the hiss of the seals, the servos whining while
+// the heavy leaves slide into the wall over a low rumble, the clunk at the stops
 function door(open) {
-  const sec = open ? 7.5 : 4.5, r = rng(open ? 1453 : 1492), b = new Buf(sec);
-  // the iron latch and the bar lifting
-  const latch = (t, a) => {
-    b.mix(modal(480, [[1, 0.6, 0.25], [2.7, 0.4, 0.15], [5.1, 0.2, 0.08]], 0.8, r), t, a, -0.15);
-    b.mix(modal(110, [[1, 1, 0.08]], 0.4, r, { glide: 0.3 }), t, a * 0.9, -0.15);
+  const sec = open ? 5.6 : 4.6, r = rng(open ? 1453 : 1492), b = new Buf(sec);
+  const slide = open ? 4.0 : 3.2, t0 = open ? 0.45 : 0.1;
+  const clunk = (t, a) => {
+    b.mix(modal(62, [[1, 1, 0.25], [2.2, 0.4, 0.12]], 0.7, r, { glide: 0.2, glideT: 0.03 }), t, a, 0);
+    b.mix(modal(540, [[1, 0.5, 0.12], [2.9, 0.3, 0.06], [5.3, 0.15, 0.04]], 0.5, r), t, a * 0.35, 0);
   };
-  if (open) { latch(0.05, 0.4); latch(0.38, 0.3); }
-  // creaking hinges: stick-slip impulses through the resonances of the oak leaves, one per leaf
-  const t0 = open ? 0.75 : 0.1, dur = open ? 5.4 : 2.8;
-  for (const [pan, seed] of [[-0.6, 1], [0.6, 2]]) {
-    const rr = rng(seed * (open ? 31 : 37)), x = new Float32Array(Math.ceil((dur + 0.5) * SR));
-    let ph = 0;
-    for (let i = 0; i < x.length; i++) {
-      const t = i / SR, u = t / dur;
-      const f = 55 + 70 * Math.sin(u * Math.PI * (open ? 2.3 : 1.6) + seed) ** 2 + 20 * Math.sin(TAU * 0.9 * t + seed);
-      ph += f * (1 + (rr() - 0.5) * 0.5) / SR;
-      if (ph >= 1) { ph -= 1; x[i] = 1; }
-    }
-    // the leaves swing fast at first and slow down towards their stops; the creak never quite dies before the boom
-    const shape = (t) => { const u = t / dur; return u > 1 ? 0 : Math.min(1, u * 6) * (0.3 + 0.7 * (1 - u) ** 0.6) * (0.55 + 0.45 * Math.sin(TAU * t * 0.37 + seed) ** 2); };
-    const body = new Float32Array(x.length);
-    for (const [f, q, g] of [[310, 6, 1], [720, 8, 0.7], [1350, 10, 0.45], [2400, 12, 0.2]]) {
-      const y = biquad(Float32Array.from(x), 'bp', f * (1 + (rr() - 0.5) * 0.1), q);
-      for (let i = 0; i < y.length; i++) body[i] += y[i] * g;
-    }
-    b.mix(env(body, shape), t0, 0.9, pan);
-    // the weight of the oak: a low rumble on the floor
-    b.mix(env(biquad(noise(dur + 0.5, rr, 'brown'), 'lp', 140), shape), t0, 0.9, pan * 0.5);
+  if (open) {
+    clunk(0.02, 0.5);
+    // a two-tone chirp from the door console
+    for (const [t, f] of [[0.12, 1320], [0.2, 1760]]) b.mix(env(saw(f, 0.07), (x) => Math.min(1, x / 0.004) * Math.exp(-x / 0.03)).map((v) => v * 0.25), t, 0.18, 0);
   }
-  // the leaves reach their stops: a deep boom of oak and iron
-  const boomT = t0 + dur - 0.05;
-  b.mix(modal(48, [[1, 1, 0.9], [1.58, 0.5, 0.5], [2.4, 0.25, 0.3]], 2.5, r, { glide: 0.15, glideT: 0.05 }), boomT, 0.9, 0);
-  b.mix(env(biquad(noise(1.0, r), 'lp', 600), expDecay(0.08)), boomT, 0.45, 0);
-  if (!open) latch(boomT + 0.25, 0.45);
-  return master(b, -2, 1.05);
+  // the seals: a burst of air
+  const hiss = env(biquad(biquad(noise(1.4, r), 'hp', 2200), 'lp', 9000), (t) => Math.min(1, t / 0.02) * Math.exp(-t / 0.35));
+  b.mix(hiss, t0 - 0.2, open ? 0.5 : 0.3, 0);
+  for (const [pan, seed] of [[-0.6, 1], [0.6, 2]]) {
+    const rr = rng(seed * (open ? 41 : 43));
+    const shape = (t) => { const u = t / slide; return u > 1 ? 0 : Math.sin(Math.PI * Math.min(1, u * 1.15)) ** 0.6; };
+    // the servo: a saw that rises as the leaf gains speed, filtered to a whine
+    const n = Math.ceil(slide * SR), x = new Float32Array(n);
+    let ph = 0;
+    for (let i = 0; i < n; i++) { const u = i / n; const f = 90 + 60 * Math.sin(Math.PI * u) + seed * 7; ph = (ph + f / SR) % 1; x[i] = 2 * ph - 1; }
+    b.mix(env(biquad(biquad(x, 'lp', 1400), 'peak', 620, 2, 8), shape), t0, 0.22, pan);
+    // the weight of the leaf: a rumble along its track
+    b.mix(env(biquad(noise(slide, rr, 'brown'), 'lp', 180), shape), t0, 0.9, pan * 0.6);
+    b.mix(env(biquad(noise(slide, rr), 'bp', 2600, 3), (t) => shape(t) * 0.5), t0, 0.06, pan);
+  }
+  clunk(t0 + slide - 0.05, 0.8);
+  return master(reverb(b, { room: 0.8, wet: 0.22 }), -2, 1.05);
 }
 
 export async function buildAudio(out, log) {

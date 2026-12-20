@@ -79,7 +79,7 @@ func _king(delta: float) -> void:
 	if cer.phase in ["rest", "prelude", "open", "close"]:
 		want = Vector3(0, 2.6, 30.0)
 	_look = _look.lerp(want, minf(1.0, delta * 1.5))
-	var eye := head + Vector3(0, 0.02, 0.16)
+	var eye := head + Vector3(0, -0.05, 0.62)
 	var dir := (_look - eye).normalized()
 	var basis := Basis.looking_at(dir, Vector3.UP)
 	basis = basis.rotated(Vector3.UP, clampf(_yaw, -1.4, 1.4))
@@ -162,7 +162,7 @@ func _frame(name: String, u: float) -> Array:
 			return [Vector3(0, 2.3, -4.0).lerp(Vector3(0, 2.5, -9.0), e), Vector3(0, 3.0, -26.0), 42.0]
 		"king_eyes":
 			# through the king's eyes: the whole hall down to the doors, a slow lean forward
-			return [head + Vector3(0, 0.02, 0.16 + 0.1 * e), Vector3(0, 2.4, 30.0), 50.0 - 6.0 * e]
+			return [head + Vector3(0, -0.05, 0.62 + 0.1 * e), Vector3(0, 2.4, 30.0), 50.0 - 6.0 * e]
 		"lead_dolly":
 			# low and in front of the company, moving back with it: they tower over the lens
 			return [Vector3(0.7, 0.6, f - 4.2 - 0.6 * e), Vector3(0, 1.75, f + 1.5), 46.0]
@@ -200,5 +200,5 @@ func _frame(name: String, u: float) -> Array:
 		"crane_exit":
 			return [Vector3(6.6, 1.5 + 7.0 * e, c.z - 4.0), Vector3(0, 1.0, c.z + 2.0), 46.0]
 		"king_watch":
-			return [head + Vector3(0, 0.02, 0.18), Vector3(c.x, 1.4, c.z + 2.0), 46.0]
+			return [head + Vector3(0, -0.05, 0.64), Vector3(c.x, 1.4, c.z + 2.0), 46.0]
 	return [Vector3(0, 3, 0), Vector3(0, 2, -26), 50.0]

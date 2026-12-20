@@ -4,20 +4,16 @@ extends RefCounted
 ## sign, face about and march out; the doors close and the next company forms up. Forever, with a
 ## new formation, size and pace each time. No combat, no goals: a court ceremony.
 ##
-## Every soldier is an instance of models/soldier.glb (rigged, with its clips). They all play the
-## same clip from the same instant, so steps, salutes and genuflections stay in unison; their
-## paths are computed so every man of the company arrives on his mark at the same moment.
+## Every soldier is one of the game's own fighters (troops.gd: a suit of the game on its biped,
+## with the ceremony's clips from drill.gd); each company wears its own suit and rifle. They all
+## play the same clip from the same instant, so steps, salutes and genuflections stay in unison;
+## their paths are computed so every man of the company arrives on his mark at the same moment.
 ## The director tells the others what happens through `cue` (sound, camera, captions).
 
 signal cue(name: String, data: Dictionary)
 
-const MARCH_SPEED := 1.4         # metres per second at speed_scale 1 (stride of the march clip)
-const MARCH_CYCLE := 1.2         # seconds per march cycle (two steps)
-const STEP_AT := [0.3, 0.9]      # foot strikes in the cycle
-const LOOPS := ["march", "mark_time", "stand", "guard_idle", "kneel_idle", "sit_idle"]
 const FORMATIONS := ["column", "deploy", "wedge", "honour", "column4"]
-const COMPANY_NAMES := ["THE FIRST COMPANY", "THE KING'S HALBERDIERS", "THE GUARD OF THE CROWN",
-	"THE SECOND COMPANY", "THE PALACE GUARD", "THE ROYAL LIFEGUARD", "THE COMPANY OF THE GOLDEN LION"]
+const BUILD_PER_FRAME := 3       # a new company is dressed a few men a frame, behind closed doors
 
 class Soldier:
 	var node: Node3D
@@ -32,9 +28,12 @@ var hall: Node3D
 var layout: Dictionary
 var quality := 2
 var company_size := 12
-var soldier_scene: PackedScene
-var king_scene: PackedScene
-var lod_distance := 16.0
+var troops: RefCounted            # troops.gd
+var march_speed := 1.2
+var march_cycle := 0.9
+var step_at: Array = [0.03, 0.48]
+var _pending := 0                 # men of the next company still to be dressed
+var _crowned: Node3D
 
 var soldiers: Array[Soldier] = []
 var guards: Array[Soldier] = []
@@ -48,6 +47,7 @@ var phase_t := 0.0
 var cycle := 0
 var formation := "column"
 var company_name := ""
+var company: Array = []           # troops.COMPANIES entry: suit, weapon, livery, name
 var pace := 1.0
 var doors := 0.0                 # 0 shut .. 1 open
 var _door_target := 0.0
@@ -61,83 +61,112 @@ var _seat := Vector3.ZERO
 var _scheduled: Array = []       # [time in phase, callable]
 var rng := RandomNumberGenerator.new()
 
-func setup(h: Node3D, lay: Dictionary, soldier: PackedScene, king_ps: PackedScene) -> void:
+func setup(h: Node3D, lay: Dictionary, tr: RefCounted, crown: PackedScene = null) -> void:
 	hall = h
 	layout = lay
-	soldier_scene = soldier
-	king_scene = king_ps
+	troops = tr
+	var d: Object = tr.get("drill")
+	march_speed = float(d.get("MARCH_SPEED"))
+	march_cycle = float(d.get("MARCH_CYCLE"))
+	step_at = d.get("STEP_AT")
 	rng.seed = 1215
 	var c: Dictionary = layout.ceremony
 	_halt_z = float(c.halt_z)
 	_enter_z = float(c.enter_z)
 	var seat: Array = layout.throne.seat
 	_seat = Vector3(float(seat[0]), float(seat[1]), float(seat[2]))
-	lod_distance = [9.0, 15.0, 24.0][quality]
-	_make_king()
+	_make_king(crown)
 	for g: Array in c.guards:
-		var s := _make_soldier("Guard")
+		var s := _make_soldier("Guard", str(tr.get("GUARD_SUIT")), str(tr.get("GUARD_WEAPON")), str(tr.get("GUARD_LIVERY")))
 		s.node.position = Vector3(float(g[0]), float(g[1]), float(g[2]))
-		s.node.rotation.y = 0.0
-		_play(s, "guard_idle", 0.0, rng.randf() * 8.0)
+		s.node.rotation.y = PI       # facing the hall
+		_play(s, "guard_idle", 0.0, rng.randf() * 6.0)
 		guards.append(s)
-	for i in company_size:
-		var s := _make_soldier("Guardsman%02d" % i)
-		s.node.visible = false
-		soldiers.append(s)
 	_begin_cycle()
 
 # ---------------------------------------------------------------- the cast
-func _make_soldier(n: String) -> Soldier:
+func _make_soldier(n: String, suit: String, weapon: String, livery: String) -> Soldier:
 	var s := Soldier.new()
-	s.node = soldier_scene.instantiate() as Node3D
+	s.node = troops.call("make", suit, weapon, troops.get("soldier_lib"), livery) as Node3D
 	s.node.name = n
 	hall.add_child(s.node)
 	s.ap = s.node.find_child("AnimationPlayer", true, false) as AnimationPlayer
-	_set_loops(s.ap)
-	_lods(s.node)
+	_shadows(s.node)
 	return s
 
-func _make_king() -> void:
-	king = king_scene.instantiate() as Node3D
+## The king on his throne: his feet on the footstool (layout.throne.seat), his hips on the cushion,
+## the crown on his helmet and the sceptre in his right hand.
+func _make_king(crown: PackedScene) -> void:
+	var th: Dictionary = layout.throne
+	troops.call("make_king_clips", float(th.get("sit_drop", 0.2)), 0.0)
+	king = troops.call("make", str(troops.get("KING_SUIT")), "", troops.get("king_lib"), str(troops.get("KING_LIVERY"))) as Node3D
 	king.name = "King"
 	hall.add_child(king)
-	# the rig's root stands on the footstool (see the asset tool: KING_ROOT)
-	king.position = _seat + Vector3(0, 0.53, 0)
+	king.position = _seat
+	king.rotation.y = PI         # a fighter made by troops faces -Z: the king faces his hall
 	king_ap = king.find_child("AnimationPlayer", true, false) as AnimationPlayer
-	_set_loops(king_ap)
-	_lods(king, 2.0)
+	_shadows(king, true)
 	king_ap.play("sit_idle")
 	king_ap.animation_finished.connect(_king_idle)
 	var sks := king.find_children("*", "Skeleton3D", true, false)
 	_king_skel = sks[0] if not sks.is_empty() else null
-	_king_head_bone = _king_skel.find_bone("Head") if _king_skel else -1
+	_king_head_bone = _king_skel.find_bone("Bip01 Head") if _king_skel else -1
+	if crown and _king_skel:
+		_crown_king(crown)
+
+## The regalia are modelled in the fighter's space (+Y up, +Z ahead). Each is mounted on its bone
+## so that, in the seated pose, it stands as modelled: the crown on top of the helmet, the
+## sceptre upright in the right hand (it then follows the hand's gestures).
+const REGALIA := {
+	"Crown": ["Bip01 HeadNub", Vector3(0.0, 0.32, 0.08), Vector3(-4.0, 0.0, 0.0)],
+	"Sceptre": ["Bip01 R Hand", Vector3(0.0, 0.0, 0.0), Vector3(12.0, 0.0, -8.0)],
+}
+
+func _crown_king(crown: PackedScene) -> void:
+	king_ap.seek(0.0, true)
+	var regalia := crown.instantiate()
+	for part: String in REGALIA:
+		var m := regalia.find_child(part, true, false) as Node3D
+		if m == null: continue
+		m.get_parent().remove_child(m)
+		var spec: Array = REGALIA[part]
+		var ba := BoneAttachment3D.new()
+		ba.name = part + "Mount"
+		_king_skel.add_child(ba)
+		ba.bone_name = spec[0]
+		ba.add_child(m)
+		var pose := _king_skel.get_bone_global_pose(_king_skel.find_bone(spec[0]))
+		var inv := pose.basis.orthonormalized().inverse()
+		var tilt: Vector3 = spec[2]
+		var want := Basis.from_euler(Vector3(deg_to_rad(tilt.x), deg_to_rad(tilt.y), deg_to_rad(tilt.z)))
+		m.transform = Transform3D(inv * want, inv * (spec[1] as Vector3))
+		if part == "Crown": _crowned = m
+	regalia.free()
+	var pal: Object = hall.get("palace")
+	for part: String in REGALIA:
+		var mount := _king_skel.get_node_or_null(part + "Mount")
+		if mount == null: continue
+		if pal: pal.call("tune_materials", mount)
+		_shadows(mount, true)
 
 func _king_idle(_n: StringName) -> void:
 	king_ap.play("sit_idle", 0.6)
 
 ## The king's head in world space (the camera looks at it, or through his eyes).
+## The middle of the king's helmet, in world space (the camera looks at it, or out of his visor).
 func king_head() -> Vector3:
-	if _king_head_bone < 0: return _seat + Vector3(0, 1.8, 0.1)
-	return (_king_skel.global_transform * _king_skel.get_bone_global_pose(_king_head_bone)).origin + Vector3(0, 0.08, 0)
+	if _king_head_bone < 0: return _seat + Vector3(0, 1.4, 0.1)
+	var p := (_king_skel.global_transform * _king_skel.get_bone_global_pose(_king_head_bone)).origin
+	return p + Vector3(0, 0.3, 0)
 
-func _set_loops(ap: AnimationPlayer) -> void:
-	if ap == null: return
-	for n in LOOPS:
-		if ap.has_animation(n):
-			ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR
-
-## Distance LOD: the detailed body near the camera, the light one further away.
-func _lods(n: Node3D, scale := 1.0) -> void:
-	var d := lod_distance * scale
-	for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
-		if mi.name.ends_with("LOD0"):
-			mi.visibility_range_end = d
-			mi.visibility_range_end_margin = 1.0
-		elif mi.name.ends_with("LOD1"):
-			mi.visibility_range_begin = d
-			mi.visibility_range_begin_margin = 1.0
-			if quality < 2: mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if quality == 0: mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+## Shadows: every fighter casts one at high quality, only the king at medium, none at low.
+## The game's suits have one level of detail; far away the rifles are dropped.
+func _shadows(n: Node3D, important := false) -> void:
+	for g: GeometryInstance3D in troops.call("meshes", n):
+		if quality == 0 or (quality == 1 and not important):
+			g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if g.get_parent() and String(g.get_parent().name).begins_with("weapon"):
+			g.visibility_range_end = [18.0, 28.0, 40.0][quality]
 
 func _play(s: Soldier, clip: String, blend := 0.25, at := 0.0, speed := 1.0) -> void:
 	if s.ap == null or not s.ap.has_animation(clip): return
@@ -227,10 +256,28 @@ func path_at(s: Soldier, u: float) -> Vector3:
 	return Vector3(x, 0.0, z)
 
 # ---------------------------------------------------------------- the cycle
+## A new company: the last one's men leave the stage, the new one is dressed in its livery a few
+## men a frame (_dress), then takes its places in the vestibule.
 func _begin_cycle() -> void:
 	formation = FORMATIONS[cycle % FORMATIONS.size()]
-	company_name = COMPANY_NAMES[cycle % COMPANY_NAMES.size()]
+	var companies: Array = troops.get("COMPANIES")
+	company = companies[cycle % companies.size()]
+	company_name = str(company[3])
 	pace = [1.0, 1.0, 1.08, 0.95, 1.04][cycle % 5]
+	for s in soldiers: s.node.queue_free()
+	soldiers.clear()
+	_pending = company_size
+	_set_phase("rest" if cycle > 0 else "prelude")
+
+func _dress() -> void:
+	for k in BUILD_PER_FRAME:
+		if _pending <= 0: break
+		soldiers.append(_make_soldier("Guardsman%02d" % soldiers.size(), str(company[0]), str(company[1]), str(company[2])))
+		soldiers[-1].node.visible = false
+		_pending -= 1
+	if _pending == 0: _form_up()
+
+func _form_up() -> void:
 	var sl := slots(formation, soldiers.size())
 	for i in soldiers.size():
 		var s := soldiers[i]
@@ -243,7 +290,6 @@ func _begin_cycle() -> void:
 		s.node.rotation.y = PI
 		s.node.visible = true
 		_play(s, "stand", 0.0, rng.randf() * 0.2)
-	_set_phase("rest" if cycle > 0 else "prelude")
 
 func _set_phase(p: String) -> void:
 	phase = p
@@ -323,10 +369,11 @@ func _path_time() -> float:
 	var longest := 0.0
 	for s in soldiers:
 		longest = maxf(longest, s.from.distance_to(s.to) + absf(s.from.x - s.to.x) * 0.3)
-	return longest / MARCH_SPEED
+	return longest / march_speed
 
 func process(delta: float) -> void:
 	phase_t += delta
+	if _pending > 0: _dress()
 	for i in range(_scheduled.size() - 1, -1, -1):
 		if phase_t >= float(_scheduled[i][0]):
 			var f: Callable = _scheduled[i][1]
@@ -337,9 +384,9 @@ func process(delta: float) -> void:
 		doors = move_toward(doors, _door_target, delta * _door_speed)
 	match phase:
 		"prelude":
-			if phase_t > 4.0: _set_phase("open")
+			if phase_t > 4.0 and _pending == 0: _set_phase("open")
 		"rest":
-			if phase_t > 3.5: _set_phase("open")
+			if phase_t > 3.5 and _pending == 0: _set_phase("open")
 		"enter":
 			_walk(delta, 1)
 			if _travel >= 1.0: _set_phase("halt")
@@ -370,7 +417,6 @@ func process(delta: float) -> void:
 				_set_phase("close")
 		"close":
 			if doors <= 0.0 and phase_t > 3.4:
-				for s in soldiers: s.node.visible = false
 				cycle += 1
 				_begin_cycle()
 
@@ -394,8 +440,8 @@ func _walk(delta: float, dir: int) -> void:
 func _steps(_delta: float) -> void:
 	var ref := soldiers[0].ap if not soldiers.is_empty() else null
 	if ref == null or not String(ref.current_animation) in ["march", "mark_time"]: return
-	var t := fmod(ref.current_animation_position, MARCH_CYCLE)
-	for s: float in STEP_AT:
+	var t := fmod(ref.current_animation_position, march_cycle)
+	for s: float in step_at:
 		var crossed := (_last_step < s and s <= t) if t >= _last_step else (s > _last_step or s <= t)
 		if _last_step >= 0.0 and crossed:
 			cue.emit("step", {"at": center(), "count": soldiers.size()})

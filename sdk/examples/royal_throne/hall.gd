@@ -1,8 +1,10 @@
 extends Node3D
 ## Royal Throne: the throne hall screen (the "royal_throne:hall" screen of the screens registry,
 ## opened from its button on the main menu). The player is the king on his throne; the companies of
-## his guard come to pay homage (ceremony.gd), filmed by a director (cinema.gd), in a hall built
-## from the mod's own models, textures and sounds (palace.gd, fx.gd, sound.gd).
+## his guard come to pay homage (ceremony.gd), filmed by a director (cinema.gd). The king and his
+## men are the game's own fighters in dress liveries (troops.gd, drill.gd); the hall is built in
+## the game's style from the mod's models and the game's own map textures (palace.gd, fx.gd), with
+## the mod's sounds (sound.gd).
 ##
 ## Settings (mod.json): company size, graphics quality, music volume, camera mode, letterbox.
 ## Everything this screen changes outside itself (the 3D viewport's anti-aliasing and resolution
@@ -19,6 +21,7 @@ var palace: RefCounted
 var ceremony: RefCounted
 var cinema: RefCounted
 var sound: RefCounted
+var troops: RefCounted           # the game's fighters in their liveries (troops.gd)
 var cam: Camera3D
 var layout: Dictionary
 var ready_to_run := false
@@ -126,7 +129,8 @@ func _build_world() -> void:
 	ceremony.set("quality", quality)
 	ceremony.set("company_size", clampi(int(setting("soldiers", 12)), 4, 24))
 	ceremony.connect("cue", _on_cue)
-	ceremony.call("setup", self, layout, res("models/soldier.glb"), res("models/king.glb"))
+	troops = (res("troops.gd") as GDScript).new(res("drill.gd"))
+	ceremony.call("setup", self, layout, troops, res("models/regalia.glb"))
 	cinema = (res("cinema.gd") as GDScript).new()
 	cinema.call("setup", cam, ceremony, str(setting("camera", "cinematic")))
 	_update_ui()
